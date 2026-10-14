@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+
+<html class="h-full bg-surface" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CampusLost | Smart Lost &amp; Found Management System — Easwari Engineering College</title>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Inter for strict brand typography mapping -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS v3 with Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Verbatim Tailwind Configuration -->
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-error": "#ffffff",
+            "secondary": "#4f5c8e",
+            "on-secondary-fixed": "#071747",
+            "on-secondary-container": "#435081",
+            "surface-bright": "#f8f9ff",
+            "tertiary": "#00435d",
+            "surface-dim": "#cbdbf5",
+            "surface-container": "#e5eeff",
+            "on-tertiary-container": "#88d4ff",
+            "primary-container": "#2948c7",
+            "inverse-surface": "#213145",
+            "on-primary-fixed-variant": "#1136b8",
+            "outline": "#757685",
+            "on-tertiary-fixed-variant": "#004c69",
+            "surface-container-low": "#eff4ff",
+            "on-background": "#0b1c30",
+            "on-surface": "#0b1c30",
+            "surface-container-high": "#dce9ff",
+            "tertiary-fixed-dim": "#7bd0ff",
+            "surface": "#f8f9ff",
+            "primary": "#002dad",
+            "error-container": "#ffdad6",
+            "tertiary-container": "#005c7e",
+            "on-primary-fixed": "#001257",
+            "surface-tint": "#3452d0",
+            "on-tertiary": "#ffffff",
+            "outline-variant": "#c5c5d6",
+            "secondary-fixed": "#dce1ff",
+            "background": "#f8f9ff",
+            "on-primary-container": "#bfc8ff",
+            "on-primary": "#ffffff",
+            "inverse-primary": "#b9c3ff",
+            "inverse-on-surface": "#eaf1ff",
+            "primary-fixed-dim": "#b9c3ff",
+            "tertiary-fixed": "#c4e7ff",
+            "primary-fixed": "#dde1ff",
+            "surface-container-lowest": "#ffffff",
+            "on-error-container": "#93000a",
+            "on-surface-variant": "#444654",
+            "on-tertiary-fixed": "#001e2c",
+            "error": "#ba1a1a",
+            "secondary-container": "#b7c4fd",
+            "secondary-fixed-dim": "#b7c4fd",
+            "on-secondary": "#ffffff",
+            "on-secondary-fixed-variant": "#374475",
+            "surface-variant": "#d3e4fe",
+            "surface-container-highest": "#d3e4fe"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "2.5rem",
+            "margin": "2rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "gutter": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "gutter-mobile": "1rem",
+            "margin-mobile": "1rem"
+          },
+          "fontFamily": {
+            "body-sm": ["Inter"],
+            "label-sm": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-md": ["Inter"],
+            "headline-sm": ["Inter"],
+            "display-lg-mobile": ["Inter"],
+            "label-lg": ["Inter"],
+            "headline-lg": ["Inter"],
+            "display-lg": ["Inter"],
+            "body-lg": ["Inter"],
+            "body-md": ["Inter"]
+          },
+          "fontSize": {
+            "body-sm": ["12px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-md": ["22px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "letterSpacing": "-0.005em", "fontWeight": "600" }],
+            "display-lg-mobile": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .material-symbols-fill {
+      font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+    /* Smooth transitions for tabs */
+    .tab-view {
+      transition: opacity 180ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+  </style>
+</head>
+<body class="min-h-full flex flex-col bg-surface text-on-surface antialiased font-body-md text-body-md selection:bg-primary-container selection:text-on-primary">
+<!-- TOP INSTITUTIONAL CONTEXT BAR -->
+<aside aria-label="Campus Custody Notice" class="bg-surface-container-high border-b border-outline-variant/50 px-4 md:px-8 py-1.5 flex flex-wrap items-center justify-between text-label-sm font-label-sm text-on-surface-variant">
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-1.5">
+<span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+<span class="font-semibold text-primary">Easwari Engineering College</span>
+<span class="text-outline">|</span>
+<span class="text-on-surface">Campus Custody Office Active: Admin Block Ground Floor Room 104</span>
+</div>
+<span class="hidden lg:inline-flex items-center gap-1 bg-surface-container-lowest px-2 py-0.5 rounded border border-outline-variant/60 text-label-sm text-secondary font-medium">
+<span class="material-symbols-outlined text-[13px]">schedule</span> Operating Hours: 08:30 AM – 05:00 PM IST
+      </span>
+</div>
+<div class="flex items-center gap-4">
+<a class="hover:text-primary transition-colors flex items-center gap-1" href="tel:+914443923000">
+<span class="material-symbols-outlined text-[14px]">call</span> Security Desk: Ext 404
+      </a>
+<span class="text-outline-variant">|</span>
+<span class="text-on-surface-variant">Central System Node: EEC-CHN-CUSTODY-01</span>
+</div>
+</aside>
+<!-- SHARED COMPONENT: TopNavBar -->
+<header class="w-full sticky top-0 z-40 px-4 md:px-8 border-b border-outline-variant dark:border-outline bg-surface-container-lowest dark:bg-inverse-surface shadow-sm dark:shadow-none">
+<div class="max-w-[1360px] mx-auto flex items-center justify-between h-16 gap-4">
+<!-- Brand & Institutional Identity -->
+<div class="flex items-center gap-3 shrink-0">
+<div class="w-10 h-10 rounded-xl bg-primary-container text-on-primary flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-2xl" data-icon="school">school</span>
+</div>
+<div>
+<div class="text-headline-sm font-headline-sm font-bold text-primary dark:text-inverse-primary flex items-center gap-1.5 leading-none">
+            CampusLost
+            <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-secondary-fixed text-primary text-[11px] font-bold">EEC</span>
+</div>
+<p class="text-label-sm font-label-sm text-on-surface-variant mt-0.5">Lost something? Let's bring it back.</p>
+</div>
+</div>
+<!-- Live Campus Fast Search -->
+<div class="flex-1 max-w-md hidden md:block">
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-outline text-[20px]" data-icon="search">search</span>
+<input class="w-full pl-10 pr-12 py-2 bg-surface-container-low hover:bg-surface-container border border-outline-variant focus:border-primary-container focus:ring-2 focus:ring-secondary-fixed rounded-xl text-body-sm font-body-sm text-on-surface transition-all placeholder:text-outline" id="global-search-input" placeholder="Search calculators, ID cards, lab keys, earbuds, bottles..." type="text"/>
+<kbd class="absolute right-3 px-1.5 py-0.5 text-[10px] font-mono text-outline bg-surface-container-lowest border border-outline-variant rounded">⌘K</kbd>
+</div>
+</div>
+<!-- Trailing Member Profile & Institutional Actions -->
+<div class="flex items-center gap-2.5 shrink-0">
+<button class="bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg px-4 py-2 rounded-xl flex items-center gap-2 shadow-sm transition-all duration-150 active:scale-[0.98]" id="btn-report-header" onclick="switchTab('report-tab')">
+<span class="material-symbols-outlined text-[18px]" data-icon="add_circle">add_circle</span>
+<span class="hidden sm:inline">Report Lost/Found</span>
+</button>
+<!-- Notification Trigger with Badge -->
+<button class="relative p-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container rounded-xl transition-colors" title="Match Notifications">
+<span class="material-symbols-outlined text-[22px]" data-icon="notifications">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-4 h-4 bg-error text-on-error font-label-sm text-[10px] rounded-full flex items-center justify-center font-bold">3</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container rounded-xl transition-colors" title="Custodian Help &amp; Regulations">
+<span class="material-symbols-outlined text-[22px]" data-icon="help_outline">help_outline</span>
+</button>
+<div class="h-6 w-px bg-outline-variant mx-1"></div>
+<!-- Student Badge: Aditya R. (CSE Year III) -->
+<div class="flex items-center gap-2.5 pl-1 cursor-pointer group">
+<div class="w-9 h-9 rounded-full ring-2 ring-primary-container/20 overflow-hidden bg-surface-container-high flex items-center justify-center font-semibold text-primary text-label-md">
+            AR
+          </div>
+<div class="hidden xl:block text-left leading-tight">
+<div class="text-label-md font-label-md text-on-surface group-hover:text-primary transition-colors flex items-center gap-1">
+              Aditya R.
+              <span class="material-symbols-outlined text-[15px] text-emerald-600">verified</span>
+</div>
+<div class="text-label-sm font-label-sm text-on-surface-variant">Dept of CSE, Year III</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Application Horizontal Primary Tabs (Interactive) -->
+<nav aria-label="CampusLost Primary Views" class="max-w-[1360px] mx-auto flex items-center space-x-1 sm:space-x-4 overflow-x-auto border-t border-outline-variant/40 pt-1">
+<button class="tab-nav-btn border-b-2 border-primary text-primary font-label-lg text-label-lg py-2.5 px-3 flex items-center gap-2 whitespace-nowrap transition-colors" id="tab-btn-dashboard" onclick="switchTab('dashboard-tab')">
+<span class="material-symbols-outlined text-[18px]">space_dashboard</span>
+        Student Dashboard
+        <span class="bg-primary text-on-primary text-[10px] px-1.5 py-0.2 rounded-full font-bold">1 Alert</span>
+</button>
+<button class="tab-nav-btn text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg py-2.5 px-3 flex items-center gap-2 whitespace-nowrap transition-colors" id="tab-btn-public" onclick="switchTab('public-tab')">
+<span class="material-symbols-outlined text-[18px]">public</span>
+        Public Portal &amp; Overview
+      </button>
+<button class="tab-nav-btn text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg py-2.5 px-3 flex items-center gap-2 whitespace-nowrap transition-colors" id="tab-btn-search" onclick="switchTab('search-tab')">
+<span class="material-symbols-outlined text-[18px]">manage_search</span>
+        Find What's Missing (Search &amp; Filter)
+      </button>
+<button class="tab-nav-btn text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg py-2.5 px-3 flex items-center gap-2 whitespace-nowrap transition-colors" id="tab-btn-smartmatch" onclick="switchTab('smartmatch-tab')">
+<span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+        Smart Match Center (AI Engine)
+        <span class="w-2 h-2 rounded-full bg-primary-container animate-ping"></span>
+</button>
+<button class="tab-nav-btn text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg py-2.5 px-3 flex items-center gap-2 whitespace-nowrap transition-colors" id="tab-btn-report" onclick="switchTab('report-tab')">
+<span class="material-symbols-outlined text-[18px]">edit_note</span>
+        Report an Item
+      </button>
+<button class="tab-nav-btn text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg py-2.5 px-3 flex items-center gap-2 whitespace-nowrap transition-colors" id="tab-btn-claims" onclick="switchTab('claims-tab')">
+<span class="material-symbols-outlined text-[18px]">fact_check</span>
+        My Claims &amp; Reports
+      </button>
+<button class="tab-nav-btn text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg py-2.5 px-3 flex items-center gap-2 whitespace-nowrap transition-colors" id="tab-btn-terminal" onclick="switchTab('terminal-tab')">
+<span class="material-symbols-outlined text-[18px]">shield_person</span>
+        Staff Custody Terminal
+      </button>
+</nav>
+</header>
+<!-- MAIN APPLICATION CANVAS -->
+<main class="flex-1 max-w-[1360px] w-full mx-auto p-4 md:p-8 space-y-8">
+<!-- ========================================================================= -->
+<!-- 2. STUDENT DASHBOARD VIEW (DEFAULT ACTIVE)                                 -->
+<!-- ========================================================================= -->
+<section class="tab-view space-y-8" id="view-dashboard">
+<!-- Welcome Header Banner -->
+<div class="bg-surface-container-lowest rounded-2xl p-6 md:p-8 border border-outline-variant shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6 relative overflow-hidden">
+<div class="space-y-2 max-w-2xl relative z-10">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container text-primary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">waving_hand</span>
+            Academic Semester Odd 2024-25 | Roll: 310622104018
+          </div>
+<h1 class="text-headline-lg font-headline-lg text-on-surface tracking-tight">
+            Good morning, Aditya R. — Let's help you recover what matters.
+          </h1>
+<p class="text-body-md font-body-md text-on-surface-variant">
+            Your reported Casio calculator has <strong class="text-primary font-semibold">2 algorithmic potential matches</strong> waiting for your review. Security Custody Locker #14B has verified a matching item in the Admin Block.
+          </p>
+</div>
+<!-- Fast Actions Cluster -->
+<div class="flex flex-wrap md:flex-col lg:flex-row items-stretch gap-2.5 shrink-0 relative z-10">
+<button class="px-4 py-2.5 bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg rounded-xl flex items-center justify-center gap-2 shadow-sm transition-all active:scale-[0.98]" onclick="switchTab('report-tab')">
+<span class="material-symbols-outlined text-[18px]">add_task</span>
+            Report Lost Item
+          </button>
+<button class="px-4 py-2.5 bg-surface-container-lowest hover:bg-surface-container-low text-on-surface border border-outline-variant font-label-lg text-label-lg rounded-xl flex items-center justify-center gap-2 transition-all" onclick="switchTab('report-tab')">
+<span class="material-symbols-outlined text-[18px]">volunteer_activism</span>
+            Report Found Item
+          </button>
+<button class="px-3.5 py-2.5 bg-surface-container text-primary hover:bg-surface-container-high font-label-lg text-label-lg rounded-xl flex items-center justify-center gap-1.5 transition-all" onclick="openLockerScannerModal()" title="Scan QR Code on Smart Lockers">
+<span class="material-symbols-outlined text-[18px]">qr_code_scanner</span>
+            Scan QR Locker
+          </button>
+</div>
+</div>
+<!-- 4 Key KPI Metrics Cards Bento Layout -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- KPI 1 -->
+<div class="bg-surface-container-lowest p-5 rounded-xl border border-outline-variant shadow-sm hover:border-primary-container transition-all group cursor-pointer" onclick="switchTab('claims-tab')">
+<div class="flex items-center justify-between mb-3">
+<span class="text-label-md font-label-md text-on-surface-variant">My Open Reports</span>
+<div class="w-8 h-8 rounded-lg bg-surface-container-low text-primary flex items-center justify-center group-hover:bg-primary-container group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">assignment_late</span>
+</div>
+</div>
+<div class="text-headline-lg font-headline-lg text-on-surface font-bold">1 Active</div>
+<div class="flex items-center gap-1.5 mt-2 text-label-sm font-label-sm text-secondary">
+<span class="inline-block w-2 h-2 rounded-full bg-blue-600"></span>
+            Casio fx-991CW Calculator (Audi 2)
+          </div>
+</div>
+<!-- KPI 2 -->
+<div class="bg-surface-container-lowest p-5 rounded-xl border-2 border-primary-container/40 shadow-sm hover:border-primary-container transition-all group cursor-pointer" onclick="switchTab('smartmatch-tab')">
+<div class="flex items-center justify-between mb-3">
+<span class="text-label-md font-label-md text-primary font-semibold">High-Confidence Matches</span>
+<div class="w-8 h-8 rounded-lg bg-primary-container text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+</div>
+</div>
+<div class="text-headline-lg font-headline-lg text-primary font-bold">2 Candidates</div>
+<div class="flex items-center gap-2 mt-2 text-label-sm font-label-sm">
+<span class="px-2 py-0.5 rounded-full bg-purple-100 text-purple-700 font-semibold border border-purple-200">94% Match</span>
+<span class="px-2 py-0.5 rounded-full bg-purple-100 text-purple-700 font-semibold border border-purple-200">88% Match</span>
+</div>
+</div>
+<!-- KPI 3 -->
+<div class="bg-surface-container-lowest p-5 rounded-xl border border-outline-variant shadow-sm hover:border-primary-container transition-all group cursor-pointer" onclick="switchTab('claims-tab')">
+<div class="flex items-center justify-between mb-3">
+<span class="text-label-md font-label-md text-on-surface-variant">Pending Claims</span>
+<div class="w-8 h-8 rounded-lg bg-surface-container-low text-on-surface-variant flex items-center justify-center group-hover:bg-amber-100 group-hover:text-amber-800 transition-colors">
+<span class="material-symbols-outlined text-[18px]">pending_actions</span>
+</div>
+</div>
+<div class="text-headline-lg font-headline-lg text-on-surface font-bold">1 Under Review</div>
+<div class="flex items-center gap-1.5 mt-2 text-label-sm font-label-sm text-amber-700">
+<span class="material-symbols-outlined text-[14px]">shield</span>
+            Custody Officer Review (Locker #14B)
+          </div>
+</div>
+<!-- KPI 4 -->
+<div class="bg-surface-container-lowest p-5 rounded-xl border border-outline-variant shadow-sm hover:border-primary-container transition-all group">
+<div class="flex items-center justify-between mb-3">
+<span class="text-label-md font-label-md text-on-surface-variant">Safely Recovered</span>
+<div class="w-8 h-8 rounded-lg bg-surface-container-low text-emerald-700 flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+</div>
+</div>
+<div class="text-headline-lg font-headline-lg text-on-surface font-bold">2 Items</div>
+<div class="flex items-center gap-1.5 mt-2 text-label-sm font-label-sm text-emerald-700">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+            EEC ID Lanyard &amp; Sandisk 64GB USB
+          </div>
+</div>
+</div>
+<!-- Actionable Smart Match Spotlight Preview -->
+<div class="bg-surface-container-lowest rounded-2xl p-6 border border-outline-variant shadow-sm">
+<div class="flex flex-col lg:flex-row items-start lg:items-center justify-between pb-5 border-b border-outline-variant gap-4">
+<div>
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-0.5 rounded-full text-[12px] font-semibold bg-purple-100 text-purple-800 border border-purple-200 flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-purple-600"></span> Potential Match Identified
+              </span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Ref: #ML-8841</span>
+</div>
+<h2 class="text-headline-md font-headline-md text-on-surface mt-1">High-Confidence Recovery Candidate Ready for Review</h2>
+</div>
+<button class="px-4 py-2 bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md rounded-xl flex items-center gap-2 shadow-sm transition-all" onclick="switchTab('smartmatch-tab')">
+            Open AI Comparison Studio
+            <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-5 items-center">
+<!-- Reported Lost Item Snapshot -->
+<div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant/80">
+<div class="text-label-sm font-label-sm text-primary font-bold uppercase tracking-wider mb-2">You Reported (Missing)</div>
+<div class="flex items-start gap-3">
+<div class="w-14 h-14 rounded-lg bg-surface-container-lowest border border-outline-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-3xl text-secondary">calculate</span>
+</div>
+<div class="space-y-1">
+<div class="font-headline-sm text-headline-sm text-on-surface">Casio fx-991CW Calculator</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant">Mech Block Audi 2 (Row F)</div>
+<div class="text-label-sm font-label-sm text-outline">Reported: Sep 28, 10:15 AM</div>
+</div>
+</div>
+</div>
+<!-- Similarity Gauge Snapshot -->
+<div class="text-center py-2 flex flex-col items-center justify-center">
+<div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-primary-container/10 border-4 border-primary-container text-primary font-bold text-2xl mb-2">
+              94%
+            </div>
+<div class="text-label-md font-label-md text-on-surface font-semibold">EEC Smart-Match Engine</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Physical attributes &amp; timetable proximity match</p>
+</div>
+<!-- Found Item In Custody Snapshot -->
+<div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant/80">
+<div class="text-label-sm font-label-sm text-emerald-700 font-bold uppercase tracking-wider mb-2">Turned In (In Custody)</div>
+<div class="flex items-start gap-3">
+<div class="w-14 h-14 rounded-lg bg-surface-container-lowest border border-outline-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-3xl text-emerald-600">inventory_2</span>
+</div>
+<div class="space-y-1">
+<div class="font-headline-sm text-headline-sm text-on-surface">Casio Scientific Calculator</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant">Admin Block Ground Floor Rm 104</div>
+<div class="text-label-sm font-label-sm text-emerald-800 font-semibold">Locker #14B • Turned in by ECE Student</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Campus Live Feed Cards Row -->
+<div>
+<div class="flex items-center justify-between mb-4">
+<div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Recent Campus Items Under Custody</h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Physical items securely logged by college security &amp; department reps</p>
+</div>
+<button class="text-primary hover:text-primary-container font-label-md text-label-md flex items-center gap-1" onclick="switchTab('search-tab')">
+            Browse All 348 Campus Items <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+<!-- Item Card 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[12px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span> In Campus Custody
+                </span>
+<span class="text-label-sm font-label-sm text-outline">15 mins ago</span>
+</div>
+<div class="flex items-start gap-3">
+<div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-2xl">headphones</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Boat Airdopes 141 (Carbon Black)</h4>
+<p class="text-body-sm font-body-sm text-on-surface-variant">ECE Block Lab 3 — Bench 4</p>
+</div>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Found with custom matte protective case. Handed to security node.</p>
+</div>
+<div class="pt-4 mt-4 border-t border-outline-variant/60 flex items-center justify-between">
+<span class="text-label-sm font-label-sm text-outline">Ref #EEC-9022</span>
+<button class="text-primary hover:text-primary-container font-label-md text-label-md font-semibold flex items-center gap-1" onclick="triggerClaimModal('Boat Airdopes 141', 'ECE Block Lab 3', 'EEC-9022')">
+                Claim Item <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Item Card 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[12px] font-semibold bg-blue-50 text-blue-700 border border-blue-200">
+<span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span> Security Desk Safe
+                </span>
+<span class="text-label-sm font-label-sm text-outline">1 hr ago</span>
+</div>
+<div class="flex items-start gap-3">
+<div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center text-secondary shrink-0">
+<span class="material-symbols-outlined text-2xl">badge</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Anna Univ Student ID Card</h4>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Central Library Turnstile Exit</p>
+</div>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Department of IT. Registration number shielded for student privacy.</p>
+</div>
+<div class="pt-4 mt-4 border-t border-outline-variant/60 flex items-center justify-between">
+<span class="text-label-sm font-label-sm text-outline">Ref #EEC-9018</span>
+<button class="text-primary hover:text-primary-container font-label-md text-label-md font-semibold flex items-center gap-1" onclick="triggerClaimModal('Anna Univ Student ID Card', 'Central Library', 'EEC-9018')">
+                Verify Identity <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Item Card 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[12px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span> Verified Custody
+                </span>
+<span class="text-label-sm font-label-sm text-outline">3 hrs ago</span>
+</div>
+<div class="flex items-start gap-3">
+<div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-2xl">key</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Honda Activa Two-Wheeler Key</h4>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Student Parking Area B</p>
+</div>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Contains genuine tan leather strap with EEC sports token tag.</p>
+</div>
+<div class="pt-4 mt-4 border-t border-outline-variant/60 flex items-center justify-between">
+<span class="text-label-sm font-label-sm text-outline">Ref #EEC-9014</span>
+<button class="text-primary hover:text-primary-container font-label-md text-label-md font-semibold flex items-center gap-1" onclick="triggerClaimModal('Honda Activa Key', 'Student Parking B', 'EEC-9014')">
+                Claim Item <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ========================================================================= -->
+<!-- 1. HERO & PUBLIC LANDING SECTION / OVERVIEW                              -->
+<!-- ========================================================================= -->
+<section class="tab-view hidden space-y-8" id="view-public">
+<!-- Public Hero Section -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-3xl p-8 md:p-12 shadow-sm relative overflow-hidden">
+<div class="max-w-3xl space-y-4">
+<span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary-fixed text-primary font-label-md text-label-md font-semibold">
+<span class="material-symbols-outlined text-[16px]">verified_user</span> Easwari Engineering College Institutional Custody
+          </span>
+<h1 class="text-display-lg font-display-lg text-on-surface tracking-tight leading-tight">
+            Centralized Campus Property &amp; High-Confidence Recovery Network
+          </h1>
+<p class="text-body-lg font-body-lg text-on-surface-variant">
+            Eliminating physical noticeboards and lost WhatsApp groups. CampusLost algorithmically matches lost belongings across engineering laboratories, academic auditoriums, and hostel facilities with strict chain-of-custody verification.
+          </p>
+<div class="pt-4 flex flex-wrap gap-3">
+<button class="px-6 py-3 bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg rounded-xl flex items-center gap-2 shadow-sm transition-all" onclick="switchTab('report-tab')">
+<span class="material-symbols-outlined text-[20px]">add_circle</span> Report Lost or Found Item
+            </button>
+<button class="px-6 py-3 bg-surface-container-low hover:bg-surface-container text-on-surface border border-outline-variant font-label-lg text-label-lg rounded-xl flex items-center gap-2 transition-all" onclick="switchTab('search-tab')">
+<span class="material-symbols-outlined text-[20px]">search</span> Browse Verified Public Custody
+            </button>
+</div>
+</div>
+<!-- Metric Banners Bento Strip -->
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-10 pt-8 border-t border-outline-variant/60">
+<div class="space-y-1">
+<div class="text-headline-lg font-headline-lg text-primary font-bold">348</div>
+<div class="text-label-md font-label-md text-on-surface-variant font-medium">Items Reported This Term</div>
+</div>
+<div class="space-y-1">
+<div class="text-headline-lg font-headline-lg text-emerald-700 font-bold">289</div>
+<div class="text-label-md font-label-md text-on-surface-variant font-medium">Safely Reunited with Owners</div>
+</div>
+<div class="space-y-1">
+<div class="text-headline-lg font-headline-lg text-primary-container font-bold">94%</div>
+<div class="text-label-md font-label-md text-on-surface-variant font-medium">Match Precision Rate</div>
+</div>
+<div class="space-y-1">
+<div class="text-headline-lg font-headline-lg text-on-surface font-bold">4.2 Hours</div>
+<div class="text-label-md font-label-md text-on-surface-variant font-medium">Avg. Return Turnaround</div>
+</div>
+</div>
+</div>
+<!-- 3-Step Campus Recovery Workflow Cards -->
+<div>
+<div class="text-center max-w-xl mx-auto space-y-2 mb-8">
+<h2 class="text-headline-lg font-headline-lg text-on-surface">3-Step Seamless Custody Pipeline</h2>
+<p class="text-body-md font-body-md text-on-surface-variant">Engineered for absolute student privacy, anti-fraud prevention, and rapid physical return.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Step 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-6 shadow-sm hover:border-primary transition-all">
+<div class="w-12 h-12 rounded-xl bg-surface-container text-primary flex items-center justify-center font-bold text-headline-sm mb-4">
+              1
+            </div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface mb-2">Instant Report with Smart Tagging</h3>
+<p class="text-body-md font-body-md text-on-surface-variant">
+              Submit your item report within 60 seconds. Specify secret identifying markers that remain hidden from public view to prevent impostor claims.
+            </p>
+</div>
+<!-- Step 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-6 shadow-sm hover:border-primary transition-all">
+<div class="w-12 h-12 rounded-xl bg-surface-container text-primary flex items-center justify-center font-bold text-headline-sm mb-4">
+              2
+            </div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface mb-2">Automatic Similarity Scoring Algorithm</h3>
+<p class="text-body-md font-body-md text-on-surface-variant">
+              EEC AI correlates time windows, campus academic buildings, item taxonomy, and sensory descriptions to generate real-time match scores.
+            </p>
+</div>
+<!-- Step 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-6 shadow-sm hover:border-primary transition-all">
+<div class="w-12 h-12 rounded-xl bg-surface-container text-primary flex items-center justify-center font-bold text-headline-sm mb-4">
+              3
+            </div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface mb-2">Secure Ownership Verification &amp; Pickup</h3>
+<p class="text-body-md font-body-md text-on-surface-variant">
+              Claimants receive a cryptographically signed handover token. Present your student ID at Admin Block Ground Floor Room 104 for locker unlock.
+            </p>
+</div>
+</div>
+</div>
+<!-- Quick Filter Chips Horizontal Strip -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-6">
+<div class="text-label-md font-label-md text-on-surface-variant font-semibold mb-3">Popular Campus Category Filters:</div>
+<div class="flex flex-wrap gap-2">
+<button class="px-3.5 py-1.5 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md border border-outline-variant transition-colors flex items-center gap-1.5" onclick="filterByChip('Electronics')">
+<span class="material-symbols-outlined text-[16px]">devices</span> Electronics
+          </button>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md border border-outline-variant transition-colors flex items-center gap-1.5" onclick="filterByChip('Scientific Calculators')">
+<span class="material-symbols-outlined text-[16px]">calculate</span> Scientific Calculators
+          </button>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md border border-outline-variant transition-colors flex items-center gap-1.5" onclick="filterByChip('College ID Cards &amp; Lanyards')">
+<span class="material-symbols-outlined text-[16px]">badge</span> College ID Cards &amp; Lanyards
+          </button>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md border border-outline-variant transition-colors flex items-center gap-1.5" onclick="filterByChip('Lab Manuals')">
+<span class="material-symbols-outlined text-[16px]">menu_book</span> Blue Mech Lab Manuals
+          </button>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md border border-outline-variant transition-colors flex items-center gap-1.5" onclick="filterByChip('Earbuds')">
+<span class="material-symbols-outlined text-[16px]">headphones</span> Wireless Earbuds
+          </button>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md border border-outline-variant transition-colors flex items-center gap-1.5" onclick="filterByChip('Bags')">
+<span class="material-symbols-outlined text-[16px]">backpack</span> Bags &amp; Wallets
+          </button>
+</div>
+</div>
+</section>
+<!-- ========================================================================= -->
+<!-- 3. SIGNATURE SMART MATCH CENTER (SIDE-BY-SIDE AI COMPARISON)              -->
+<!-- ========================================================================= -->
+<section class="tab-view hidden space-y-6" id="view-smartmatch">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-800 text-label-sm font-semibold border border-purple-200 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">auto_awesome</span> Similarity Engine v3.4 Active
+            </span>
+<span class="text-label-sm text-outline font-label-sm">Correlation ID: #ML-8841</span>
+</div>
+<h2 class="text-headline-lg font-headline-lg text-on-surface mt-1">Smart Match Verification Studio</h2>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 rounded-xl border border-outline-variant text-body-sm font-body-sm hover:bg-surface-container flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">tune</span> Adjust AI Threshold (90%+)
+          </button>
+<button class="px-3 py-1.5 rounded-xl bg-surface-container text-primary text-body-sm font-body-sm flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">history</span> Next Match Candidate (2 of 2)
+          </button>
+</div>
+</div>
+<!-- Main Comparison Grid: Left (My Report) | Center (AI Engine) | Right (Found Candidate) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+<!-- LEFT COLUMN: Your Lost Report (4 Cols) -->
+<div class="lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-2xl p-6 shadow-sm flex flex-col justify-between">
+<div class="space-y-4">
+<div class="flex items-center justify-between pb-3 border-b border-outline-variant/60">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-blue-600"></span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Your Lost Item</span>
+</div>
+<span class="text-label-sm font-label-sm px-2 py-0.5 rounded bg-surface-container text-primary font-semibold">Report #LST-4412</span>
+</div>
+<!-- Item Primary Detail -->
+<div>
+<h3 class="text-headline-md font-headline-md text-on-surface">Casio fx-991CW Scientific Calculator</h3>
+<p class="text-label-md font-label-md text-primary mt-0.5">Electronics &amp; Academic Tools</p>
+</div>
+<div class="space-y-3 pt-2 text-body-sm font-body-sm">
+<div class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-outline text-[18px]">location_on</span>
+<div>
+<div class="font-semibold text-on-surface">Last Seen Location:</div>
+<div class="text-on-surface-variant">Mechanical Block — Audi 2 (Row F, Seat 14)</div>
+</div>
+</div>
+<div class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-outline text-[18px]">event</span>
+<div>
+<div class="font-semibold text-on-surface">Approximate Date &amp; Time:</div>
+<div class="text-on-surface-variant">Sep 28, 2024 — 10:15 AM (During Heat Transfer Lecture)</div>
+</div>
+</div>
+<div class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-outline text-[18px]">palette</span>
+<div>
+<div class="font-semibold text-on-surface">Visual Appearance:</div>
+<div class="text-on-surface-variant">Black chassis with silver bezel, standard hard slide-on case.</div>
+</div>
+</div>
+<!-- Confidential Feature Note (Private to User) -->
+<div class="p-3 bg-blue-50 border border-blue-200 rounded-xl space-y-1">
+<div class="flex items-center gap-1.5 text-label-sm font-label-sm text-blue-900 font-bold">
+<span class="material-symbols-outlined text-[15px]">lock</span> Secret Identifying Detail (Confidential)
+                </div>
+<p class="text-body-sm font-body-sm text-blue-950">
+                  "Small blue vinyl robotics sticker adhered to the inside battery compartment lid + faint scratch across top-right solar strip."
+                </p>
+</div>
+</div>
+</div>
+<div class="pt-4 mt-4 border-t border-outline-variant/60 text-label-sm font-label-sm text-outline flex items-center justify-between">
+<span>Reporter: Aditya R. (CSE)</span>
+<span class="text-emerald-700 font-semibold">Active &amp; Verified</span>
+</div>
+</div>
+<!-- CENTER COLUMN: AI Match Engine Score Gauge & Factors (4 Cols) -->
+<div class="lg:col-span-4 bg-surface-container-low border-2 border-primary-container/30 rounded-2xl p-6 shadow-sm flex flex-col justify-between text-center relative">
+<div class="space-y-4">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container text-on-primary text-label-sm font-semibold mx-auto">
+<span class="material-symbols-outlined text-[14px]">psychology</span> Algorithmic Confidence Score
+            </div>
+<!-- Big Circular Metric -->
+<div class="py-4">
+<div class="w-32 h-32 rounded-full border-8 border-primary-container bg-surface-container-lowest mx-auto flex flex-col items-center justify-center shadow-inner">
+<span class="text-display-lg font-display-lg text-primary font-extrabold leading-none">94</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider font-semibold">Out of 100</span>
+</div>
+<div class="mt-3 text-label-lg font-label-lg font-bold text-on-surface">High-Confidence Probable Reunited Match</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant max-w-xs mx-auto mt-1">
+                EEC Security algorithms evaluated 4 primary validation vectors.
+              </p>
+</div>
+<!-- Detailed Factor Progress Breakdown -->
+<div class="space-y-3 text-left bg-surface-container-lowest p-4 rounded-xl border border-outline-variant">
+<div>
+<div class="flex justify-between text-label-sm font-label-sm mb-1 font-semibold">
+<span class="text-on-surface">Category Compatibility</span>
+<span class="text-primary">100%</span>
+</div>
+<div class="w-full h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full w-full"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-label-sm font-label-sm mb-1 font-semibold">
+<span class="text-on-surface">Building &amp; Proximity (Mech Block)</span>
+<span class="text-primary">95%</span>
+</div>
+<div class="w-full h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 95%;"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-label-sm font-label-sm mb-1 font-semibold">
+<span class="text-on-surface">Timestamp Alignment (Within 25 min)</span>
+<span class="text-primary">90%</span>
+</div>
+<div class="w-full h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 90%;"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-label-sm font-label-sm mb-1 font-semibold">
+<span class="text-on-surface">Visual / Taxonomy Correlation</span>
+<span class="text-primary">92%</span>
+</div>
+<div class="w-full h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 92%;"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Action Buttons -->
+<div class="pt-4 mt-4 space-y-2">
+<button class="w-full py-2.5 bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg rounded-xl flex items-center justify-center gap-2 shadow-sm transition-all" onclick="triggerVerificationClaim()">
+<span class="material-symbols-outlined text-[18px]">verified</span> Initiate Ownership Verification Claim
+            </button>
+<div class="flex gap-2">
+<button class="flex-1 py-2 bg-surface-container-lowest hover:bg-surface-container border border-outline-variant text-on-surface font-label-md text-label-md rounded-xl transition-all" onclick="alert('Item dismissed from priority list.')">
+                Not My Item
+              </button>
+<button class="flex-1 py-2 bg-surface-container-lowest hover:bg-surface-container border border-outline-variant text-on-surface font-label-md text-label-md rounded-xl transition-all" onclick="alert('Match saved to your watchlist.')">
+                Save for Later
+              </button>
+</div>
+</div>
+</div>
+<!-- RIGHT COLUMN: Candidate Found Item (4 Cols) -->
+<div class="lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-2xl p-6 shadow-sm flex flex-col justify-between">
+<div class="space-y-4">
+<div class="flex items-center justify-between pb-3 border-b border-outline-variant/60">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-emerald-600"></span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Found Item In Custody</span>
+</div>
+<span class="text-label-sm font-label-sm px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold">Custody #CST-1089</span>
+</div>
+<!-- Item Detail -->
+<div>
+<h3 class="text-headline-md font-headline-md text-on-surface">Casio Scientific Calculator (Black/Silver)</h3>
+<p class="text-label-md font-label-md text-emerald-800 font-semibold mt-0.5">Physical Custody: Locker #14B</p>
+</div>
+<div class="space-y-3 pt-2 text-body-sm font-body-sm">
+<div class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-outline text-[18px]">location_on</span>
+<div>
+<div class="font-semibold text-on-surface">Found Location:</div>
+<div class="text-on-surface-variant">Mechanical Block — Staircase Landing Ground Floor</div>
+</div>
+</div>
+<div class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-outline text-[18px]">event</span>
+<div>
+<div class="font-semibold text-on-surface">Turned In Date &amp; Time:</div>
+<div class="text-on-surface-variant">Sep 28, 2024 — 10:40 AM (Turned in by ECE Student)</div>
+</div>
+</div>
+<div class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-outline text-[18px]">shield_person</span>
+<div>
+<div class="font-semibold text-on-surface">Current Custodian Office:</div>
+<div class="text-on-surface-variant">Campus Security Desk — Officer P. Sundaram</div>
+</div>
+</div>
+<!-- Sealed Verification Note -->
+<div class="p-3 bg-amber-50 border border-amber-200 rounded-xl space-y-1">
+<div class="flex items-center gap-1.5 text-label-sm font-label-sm text-amber-900 font-bold">
+<span class="material-symbols-outlined text-[15px]">security</span> Sealed Marker Check Available
+                </div>
+<p class="text-body-sm font-body-sm text-amber-950">
+                  Officer notes indicate an identifying battery door marking exists and will be matched in-person upon claim handover.
+                </p>
+</div>
+</div>
+</div>
+<div class="pt-4 mt-4 border-t border-outline-variant/60 text-label-sm font-label-sm text-outline flex items-center justify-between">
+<span>Location: Admin Block Rm 104</span>
+<span class="text-primary font-semibold">Ready for Claim Handover</span>
+</div>
+</div>
+</div>
+</section>
+<!-- ========================================================================= -->
+<!-- 4. SEARCH & BROWSE ITEMS DIRECTORY                                        -->
+<!-- ========================================================================= -->
+<section class="tab-view hidden space-y-6" id="view-search">
+<!-- Filter Bar & Search Controls -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-6 shadow-sm space-y-4">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+<div>
+<h2 class="text-headline-md font-headline-md text-on-surface">Browse Active Campus Repository</h2>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Live physical inventory managed under Easwari Engineering College Campus Custody protocol.</p>
+</div>
+<!-- Quick Toggle Segment -->
+<div class="inline-flex p-1 bg-surface-container rounded-xl text-label-md font-label-md border border-outline-variant/40 shrink-0">
+<button class="filter-toggle-btn px-4 py-1.5 rounded-lg bg-surface-container-lowest text-primary font-semibold shadow-sm transition-all" onclick="setFilterMode('all', this)">All Items (348)</button>
+<button class="filter-toggle-btn px-4 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface transition-all" onclick="setFilterMode('lost', this)">Lost Only (142)</button>
+<button class="filter-toggle-btn px-4 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface transition-all" onclick="setFilterMode('found', this)">Found &amp; In Custody (206)</button>
+</div>
+</div>
+<!-- Detailed Multi-Dropdown Filter Row -->
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 pt-2">
+<!-- Category -->
+<div>
+<label class="block text-label-sm font-label-sm text-on-surface-variant mb-1 font-semibold">Item Category</label>
+<select class="w-full bg-surface-container-low border border-outline-variant rounded-xl px-3 py-2 text-body-sm text-on-surface focus:border-primary-container">
+<option>All Categories</option>
+<option>Scientific Calculators &amp; Electronics</option>
+<option>College ID Cards &amp; Wallets</option>
+<option>Keys &amp; Vehicle Access</option>
+<option>Textbooks &amp; Laboratory Manuals</option>
+<option>Bags, Umbrellas &amp; Bottles</option>
+</select>
+</div>
+<!-- Building -->
+<div>
+<label class="block text-label-sm font-label-sm text-on-surface-variant mb-1 font-semibold">Campus Building / Zone</label>
+<select class="w-full bg-surface-container-low border border-outline-variant rounded-xl px-3 py-2 text-body-sm text-on-surface focus:border-primary-container">
+<option>All Campus Locations</option>
+<option>Admin Block (Ground Floor Rm 104)</option>
+<option>Mechanical Engineering Block</option>
+<option>ECE / EEE Complex</option>
+<option>Central Library &amp; Research Hall</option>
+<option>Central Computing Facility (CCF)</option>
+<option>Boys Hostel / Girls Hostel</option>
+<option>Main Sports Ground &amp; Canteen</option>
+</select>
+</div>
+<!-- Date Range -->
+<div>
+<label class="block text-label-sm font-label-sm text-on-surface-variant mb-1 font-semibold">Reported Date</label>
+<select class="w-full bg-surface-container-low border border-outline-variant rounded-xl px-3 py-2 text-body-sm text-on-surface focus:border-primary-container">
+<option>Past 7 Days</option>
+<option>Past 24 Hours</option>
+<option>Past 30 Days</option>
+<option>Current Academic Semester</option>
+</select>
+</div>
+<!-- Custody Status -->
+<div>
+<label class="block text-label-sm font-label-sm text-on-surface-variant mb-1 font-semibold">Custody Status</label>
+<select class="w-full bg-surface-container-low border border-outline-variant rounded-xl px-3 py-2 text-body-sm text-on-surface focus:border-primary-container">
+<option>All Active Statuses</option>
+<option>In Campus Custody</option>
+<option>Awaiting Claim</option>
+<option>Potential Match Found</option>
+<option>Reported Lost</option>
+<option>Verified Custody</option>
+</select>
+</div>
+</div>
+</div>
+<!-- 6 Authentic Campus Items Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="items-repository-grid">
+<!-- CARD 1: Found - Casio fx-991EX ClassWiz -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-label-sm font-label-sm font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span> In Campus Custody
+              </span>
+<span class="text-label-sm font-label-sm text-outline">Today, 09:30 AM</span>
+</div>
+<div class="flex items-start gap-3">
+<div class="w-12 h-12 rounded-xl bg-surface-container text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-2xl">calculate</span>
+</div>
+<div>
+<span class="text-label-sm font-label-sm text-secondary font-semibold">Electronics &amp; Gadgets</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Casio fx-991EX ClassWiz</h3>
+</div>
+</div>
+<div class="space-y-1 text-body-sm font-body-sm text-on-surface-variant">
+<div class="flex items-center gap-1 text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-outline">location_on</span>
+                Library 2nd Floor Reading Hall
+              </div>
+<p>Found on Desk #42 near journals rack. Hard plastic cover attached with roll number sticker partially covered.</p>
+</div>
+<div class="p-2.5 bg-surface-container-low rounded-xl text-label-sm font-label-sm text-outline flex items-center gap-2">
+<span class="material-symbols-outlined text-[15px]">privacy_tip</span>
+<span>Identifying mark protected under privacy guard protocol.</span>
+</div>
+</div>
+<div class="pt-4 mt-4 border-t border-outline-variant/60 flex items-center justify-between">
+<span class="text-label-sm font-label-sm text-outline">Locker #08A</span>
+<button class="px-3.5 py-1.5 bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md rounded-xl shadow-sm transition-all" onclick="triggerClaimModal('Casio fx-991EX ClassWiz', 'Library 2nd Floor', 'EEC-ITM-8110')">
+              View Details &amp; Claim
+            </button>
+</div>
+</div>
+<!-- CARD 2: Lost - Blue HydroFlask Bottle -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-label-sm font-label-sm font-semibold bg-blue-50 text-blue-800 border border-blue-200">
+<span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span> Reported
+              </span>
+<span class="text-label-sm font-label-sm text-outline">Yesterday, 04:15 PM</span>
+</div>
+<div class="flex items-start gap-3">
+<div class="w-12 h-12 rounded-xl bg-surface-container text-secondary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-2xl">water_bottle</span>
+</div>
+<div>
+<span class="text-label-sm font-label-sm text-secondary font-semibold">Personal Belongings</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Blue HydroFlask Bottle</h3>
+</div>
+</div>
+<div class="space-y-1 text-body-sm font-body-sm text-on-surface-variant">
+<div class="flex items-center gap-1 text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-outline">location_on</span>
+                Main Sports Ground (Spectator Stand)
+              </div>
+<p>750ml cobalt blue insulated water bottle with EEC Rover Scouts badge sticker adhered to the bottom base.</p>
+</div>
+<div class="p-2.5 bg-surface-container-low rounded-xl text-label-sm font-label-sm text-outline flex items-center gap-2">
+<span class="material-symbols-outlined text-[15px]">info</span>
+<span>Reporter searching — reward of gratitude offered.</span>
+</div>
+</div>
+<div class="pt-4 mt-4 border-t border-outline-variant/60 flex items-center justify-between">
+<span class="text-label-sm font-label-sm text-outline">Ref #LST-3391</span>
+<button class="px-3.5 py-1.5 bg-surface-container hover:bg-surface-container-high text-primary font-label-md text-label-md rounded-xl transition-all" onclick="triggerFoundReportPrefill('Blue HydroFlask Bottle')">
+              I Found This
+            </button>
+</div>
+</div>
+<!-- CARD 3: Found - Boat Airdopes 141 in carbon case -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-label-sm font-label-sm font-semibold bg-amber-50 text-amber-800 border border-amber-200">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span> Awaiting Claim
+              </span>
+<span class="text-label-sm font-label-sm text-outline">Sep 27, 02:40 PM</span>
+</div>
+<div class="flex items-start gap-3">
+<div class="w-12 h-12 rounded-xl bg-surface-container text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-2xl">headphones</span>
+</div>
+<div>
+<span class="text-label-sm font-label-sm text-secondary font-semibold">Audio &amp; Accessories</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Boat Airdopes 141</h3>
+</div>
+</div>
+<div class="space-y-1 text-body-sm font-body-sm text-on-surface-variant">
+<div class="flex items-center gap-1 text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-outline">location_on</span>
+                ECE Block Lab 3 (VLSI Laboratory)
+              </div>
+<p>Turned in inside dark carbon-texture protective case. Both earbuds fully operational and sanitized.</p>
+</div>
+<div class="p-2.5 bg-surface-container-low rounded-xl text-label-sm font-label-sm text-outline flex items-center gap-2">
+<span class="material-symbols-outlined text-[15px]">lock</span>
+<span>Requires Bluetooth pairing verification on site.</span>
+</div>
+</div>
+<div class="pt-4 mt-4 border-t border-outline-variant/60 flex items-center justify-between">
+<span class="text-label-sm font-label-sm text-outline">Locker #19C</span>
+<button class="px-3.5 py-1.5 bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md rounded-xl shadow-sm transition-all" onclick="triggerClaimModal('Boat Airdopes 141', 'ECE Block Lab 3', 'EEC-ITM-8109')">
+              View Details &amp; Claim
+            </button>
+</div>
+</div>
+<!-- CARD 4: Found - Anna University / EEC Student ID Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-label-sm font-label-sm font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span> At Security Desk
+              </span>
+<span class="text-label-sm font-label-sm text-outline">Sep 27, 11:20 AM</span>
+</div>
+<div class="flex items-start gap-3">
+<div class="w-12 h-12 rounded-xl bg-surface-container text-secondary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-2xl">badge</span>
+</div>
+<div>
+<span class="text-label-sm font-label-sm text-secondary font-semibold">Institutional Credentials</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Anna University Student ID</h3>
+</div>
+</div>
+<div class="space-y-1 text-body-sm font-body-sm text-on-surface-variant">
+<div class="flex items-center gap-1 text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-outline">location_on</span>
+                Admin Block Entrance Foyer
+              </div>
+<p>Belongs to: <strong>Aditya K.</strong> (Dept of Information Technology, Batch 2022-26). Blue lanyard intact.</p>
+</div>
+<div class="p-2.5 bg-surface-container-low rounded-xl text-label-sm font-label-sm text-outline flex items-center gap-2">
+<span class="material-symbols-outlined text-[15px]">verified_user</span>
+<span>Registration numbers redacted for student privacy.</span>
+</div>
+</div>
+<div class="pt-4 mt-4 border-t border-outline-variant/60 flex items-center justify-between">
+<span class="text-label-sm font-label-sm text-outline">Main Desk Custody</span>
+<button class="px-3.5 py-1.5 bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md rounded-xl shadow-sm transition-all" onclick="triggerClaimModal('Student ID: Aditya K.', 'Admin Block', 'EEC-ITM-8104')">
+              Verify &amp; Collect
+            </button>
+</div>
+</div>
+<!-- CARD 5: Lost - HP Laptop Charger 65W USB-C -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-label-sm font-label-sm font-semibold bg-purple-50 text-purple-800 border border-purple-200">
+<span class="w-1.5 h-1.5 rounded-full bg-purple-600"></span> Potential Match Found
+              </span>
+<span class="text-label-sm font-label-sm text-outline">Sep 26, 05:00 PM</span>
+</div>
+<div class="flex items-start gap-3">
+<div class="w-12 h-12 rounded-xl bg-surface-container text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-2xl">power</span>
+</div>
+<div>
+<span class="text-label-sm font-label-sm text-secondary font-semibold">Computing Hardware</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">HP Laptop Charger 65W Type-C</h3>
+</div>
+</div>
+<div class="space-y-1 text-body-sm font-body-sm text-on-surface-variant">
+<div class="flex items-center gap-1 text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-outline">location_on</span>
+                Central Computing Facility Rm 204
+              </div>
+<p>Black braided power cable with velcro strap. Reported missing during Python Data Structures lab practical.</p>
+</div>
+<div class="p-2.5 bg-purple-50 rounded-xl text-label-sm font-label-sm text-purple-900 flex items-center gap-2">
+<span class="material-symbols-outlined text-[15px]">auto_awesome</span>
+<span>Matched with item turned in at CCF Tech Helpdesk.</span>
+</div>
+</div>
+<div class="pt-4 mt-4 border-t border-outline-variant/60 flex items-center justify-between">
+<span class="text-label-sm font-label-sm text-outline">Ref #LST-3388</span>
+<button class="px-3.5 py-1.5 bg-surface-container-high hover:bg-surface-container text-primary font-label-md text-label-md rounded-xl transition-all" onclick="switchTab('smartmatch-tab')">
+              Review Match
+            </button>
+</div>
+</div>
+<!-- CARD 6: Found - Honda Activa Key with Leather Tag -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-label-sm font-label-sm font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span> Verified Custody
+              </span>
+<span class="text-label-sm font-label-sm text-outline">Sep 26, 01:10 PM</span>
+</div>
+<div class="flex items-start gap-3">
+<div class="w-12 h-12 rounded-xl bg-surface-container text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-2xl">vpn_key</span>
+</div>
+<div>
+<span class="text-label-sm font-label-sm text-secondary font-semibold">Vehicle Access</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Honda Activa Key &amp; Fob</h3>
+</div>
+</div>
+<div class="space-y-1 text-body-sm font-body-sm text-on-surface-variant">
+<div class="flex items-center gap-1 text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-outline">location_on</span>
+                Student Parking Lot B (Two Wheeler Bay)
+              </div>
+<p>Key attached to brown leather fob with small brass ring. Secured in Admin Block Lockbox.</p>
+</div>
+<div class="p-2.5 bg-surface-container-low rounded-xl text-label-sm font-label-sm text-outline flex items-center gap-2">
+<span class="material-symbols-outlined text-[15px]">security</span>
+<span>Vehicle registration plate confirmation required.</span>
+</div>
+</div>
+<div class="pt-4 mt-4 border-t border-outline-variant/60 flex items-center justify-between">
+<span class="text-label-sm font-label-sm text-outline">Locker #02D</span>
+<button class="px-3.5 py-1.5 bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md rounded-xl shadow-sm transition-all" onclick="triggerClaimModal('Honda Activa Key', 'Parking Bay B', 'EEC-ITM-8098')">
+              View Details &amp; Claim
+            </button>
+</div>
+</div>
+</div>
+</section>
+<!-- ========================================================================= -->
+<!-- 5. REPORT ITEM GUIDED WORKFLOW (INTERACTIVE INTAKE FLOW)                  -->
+<!-- ========================================================================= -->
+<section class="tab-view hidden space-y-6" id="view-report">
+<div class="max-w-3xl mx-auto space-y-6">
+<div class="text-center space-y-1">
+<h2 class="text-headline-lg font-headline-lg text-on-surface">Campus Item Intake &amp; Notification Portal</h2>
+<p class="text-body-md font-body-md text-on-surface-variant">Official record logging for Easwari Engineering College Property Custody Division.</p>
+</div>
+<!-- Mode Toggle Switcher: Lost vs Found -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-2 flex gap-2 shadow-sm">
+<button class="flex-1 py-3 px-4 rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-sm transition-all" id="btn-mode-lost" onclick="toggleReportMode('lost')">
+<span class="material-symbols-outlined text-[20px]">search</span> I Lost Something on Campus
+          </button>
+<button class="flex-1 py-3 px-4 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label-lg text-label-lg flex items-center justify-center gap-2 transition-all" id="btn-mode-found" onclick="toggleReportMode('found')">
+<span class="material-symbols-outlined text-[20px]">volunteer_activism</span> I Found an Unattended Item
+          </button>
+</div>
+<!-- Intake Form Container -->
+<form class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-6 md:p-8 shadow-sm space-y-6" onsubmit="handleFormSubmission(event)">
+<div class="space-y-4">
+<h3 class="font-headline-sm text-headline-sm text-on-surface border-b border-outline-variant/60 pb-2">1. Item Taxonomy &amp; Details</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-1">Item Title / Designation *</label>
+<input class="w-full h-11 px-3.5 bg-surface-container-lowest border border-outline-variant focus:border-primary-container focus:ring-2 focus:ring-secondary-fixed rounded-xl text-body-md" id="report-title-input" placeholder="e.g. Casio Scientific Calculator fx-991CW" required="" type="text"/>
+</div>
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-1">Primary Category *</label>
+<select class="w-full h-11 px-3 bg-surface-container-lowest border border-outline-variant focus:border-primary-container focus:ring-2 focus:ring-secondary-fixed rounded-xl text-body-md" required="">
+<option value="">Select campus category...</option>
+<option>Scientific Calculators &amp; Electronics</option>
+<option>Student ID Cards &amp; Wallets</option>
+<option>Keys &amp; Vehicle Access</option>
+<option>Audio Gear &amp; Earbuds</option>
+<option>Academic Books &amp; Lab Manuals</option>
+<option>Bags, Umbrellas &amp; Bottles</option>
+</select>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-1">Brand or Manufacturer</label>
+<input class="w-full h-11 px-3.5 bg-surface-container-lowest border border-outline-variant focus:border-primary-container focus:ring-2 focus:ring-secondary-fixed rounded-xl text-body-md" placeholder="e.g. Casio, Boat, Apple, Wildcraft" type="text"/>
+</div>
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-1">Color Palette Tags</label>
+<div class="flex flex-wrap gap-2 pt-1">
+<span class="px-2.5 py-1 rounded-lg border border-outline-variant text-label-sm font-label-sm cursor-pointer hover:bg-surface-container" onclick="this.classList.toggle('bg-primary-container'); this.classList.toggle('text-on-primary')">Black</span>
+<span class="px-2.5 py-1 rounded-lg border border-outline-variant text-label-sm font-label-sm cursor-pointer hover:bg-surface-container" onclick="this.classList.toggle('bg-primary-container'); this.classList.toggle('text-on-primary')">Silver/Grey</span>
+<span class="px-2.5 py-1 rounded-lg border border-outline-variant text-label-sm font-label-sm cursor-pointer hover:bg-surface-container" onclick="this.classList.toggle('bg-primary-container'); this.classList.toggle('text-on-primary')">Navy Blue</span>
+<span class="px-2.5 py-1 rounded-lg border border-outline-variant text-label-sm font-label-sm cursor-pointer hover:bg-surface-container" onclick="this.classList.toggle('bg-primary-container'); this.classList.toggle('text-on-primary')">White</span>
+<span class="px-2.5 py-1 rounded-lg border border-outline-variant text-label-sm font-label-sm cursor-pointer hover:bg-surface-container" onclick="this.classList.toggle('bg-primary-container'); this.classList.toggle('text-on-primary')">Red/Burgundy</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Location & Timestamps -->
+<div class="space-y-4">
+<h3 class="font-headline-sm text-headline-sm text-on-surface border-b border-outline-variant/60 pb-2">2. Campus Geographic Coordinates</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-1">Campus Facility / Building *</label>
+<select class="w-full h-11 px-3 bg-surface-container-lowest border border-outline-variant focus:border-primary-container rounded-xl text-body-md" required="">
+<option value="">Choose academic facility...</option>
+<option>Mechanical Engineering Block</option>
+<option>ECE / EEE Complex</option>
+<option>Civil &amp; Architecture Block</option>
+<option>Central Library Complex</option>
+<option>Central Computing Facility (CCF)</option>
+<option>Admin Block &amp; Custody Office</option>
+<option>Auditorium 1 / Audi 2</option>
+<option>Hostel Block &amp; Mess Foyer</option>
+</select>
+</div>
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-1">Specific Room / Floor / Landmark</label>
+<input class="w-full h-11 px-3.5 bg-surface-container-lowest border border-outline-variant focus:border-primary-container rounded-xl text-body-md" placeholder="e.g. Audi 2, Row F or Lab 3 Bench 4" type="text"/>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-1">Date of Incident / Discovery *</label>
+<input class="w-full h-11 px-3.5 bg-surface-container-lowest border border-outline-variant focus:border-primary-container rounded-xl text-body-md" required="" type="date" value="2024-09-28"/>
+</div>
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-1">Approximate Time Window</label>
+<select class="w-full h-11 px-3 bg-surface-container-lowest border border-outline-variant focus:border-primary-container rounded-xl text-body-md">
+<option>Morning (08:30 AM - 11:00 AM)</option>
+<option>Mid-Day Lecture (11:00 AM - 01:30 PM)</option>
+<option>Afternoon Practical (01:30 PM - 03:30 PM)</option>
+<option>Evening Extracurricular (03:30 PM - 05:30 PM)</option>
+</select>
+</div>
+</div>
+</div>
+<!-- Public vs Confidential Markers -->
+<div class="space-y-4">
+<h3 class="font-headline-sm text-headline-sm text-on-surface border-b border-outline-variant/60 pb-2">3. Verification Evidence &amp; Secret Markers</h3>
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-1">Public Item Overview (Visible on Public Feed)</label>
+<textarea class="w-full px-3.5 py-2.5 bg-surface-container-lowest border border-outline-variant focus:border-primary-container rounded-xl text-body-md" placeholder="General description visible to all students and staff members..." rows="2"></textarea>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-low border border-primary-container/30 space-y-2">
+<div class="flex items-center gap-2 text-label-md font-label-md text-primary font-semibold">
+<span class="material-symbols-outlined text-[18px]">lock</span>
+                Private Identifying Feature (Anti-Fraud Guard)
+              </div>
+<p class="text-body-sm font-body-sm text-on-surface-variant">
+<strong>Confidential:</strong> Kept strictly secret from public feeds and general users. Only physical custody officers verify this during handover.
+              </p>
+<input class="w-full h-11 px-3.5 bg-surface-container-lowest border border-outline-variant focus:border-primary-container rounded-xl text-body-md" placeholder="e.g. Specific scratch on battery lid / Nick on right ear tip / Engraved initials 'AR'" type="text"/>
+</div>
+<!-- Upload Area -->
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-1">Photo Evidence / Reference Image (Optional)</label>
+<div class="border-2 border-dashed border-outline-variant rounded-2xl p-6 text-center hover:border-primary-container transition-colors cursor-pointer bg-surface-container-lowest">
+<span class="material-symbols-outlined text-4xl text-outline mb-1">cloud_upload</span>
+<div class="text-label-md font-label-md font-semibold text-on-surface">Click to upload or drag photo here</div>
+<div class="text-body-sm font-body-sm text-outline">PNG, JPG or HEIC up to 10MB</div>
+</div>
+</div>
+</div>
+<!-- Submit Bar -->
+<div class="pt-4 border-t border-outline-variant/60 flex items-center justify-between">
+<button class="px-5 py-2.5 rounded-xl border border-outline-variant text-on-surface font-label-lg text-label-lg hover:bg-surface-container transition-colors" onclick="switchTab('dashboard-tab')" type="button">
+              Cancel
+            </button>
+<button class="px-6 py-2.5 rounded-xl bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg shadow-sm flex items-center gap-2 transition-all" type="submit">
+<span class="material-symbols-outlined text-[20px]">send</span> Publish Item Report to Custody Node
+            </button>
+</div>
+</form>
+</div>
+</section>
+<!-- ========================================================================= -->
+<!-- 6. MY CLAIMS & REPORTS                                                    -->
+<!-- ========================================================================= -->
+<section class="tab-view hidden space-y-6" id="view-claims">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<h2 class="text-headline-lg font-headline-lg text-on-surface">My Claims &amp; Active Reports</h2>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Live audit ledger of items reported by Aditya R. (CSE Dept)</p>
+</div>
+<button class="px-4 py-2 bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md rounded-xl flex items-center gap-2" onclick="switchTab('report-tab')">
+<span class="material-symbols-outlined text-[18px]">add</span> Report Another Item
+        </button>
+</div>
+<!-- Active Claims Table / Cards -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-2xl overflow-hidden shadow-sm">
+<div class="p-4 border-b border-outline-variant bg-surface-container-low flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm text-on-surface">Open Custody Handover Tickets</span>
+<span class="text-label-sm font-label-sm text-secondary font-semibold">1 Active Claim Under Investigation</span>
+</div>
+<div class="divide-y divide-outline-variant/60">
+<!-- Claim 1 -->
+<div class="p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+<div class="flex items-start gap-4">
+<div class="w-14 h-14 rounded-2xl bg-surface-container text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-3xl">calculate</span>
+</div>
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-0.5 rounded-full text-label-sm font-label-sm font-semibold bg-amber-100 text-amber-800">
+                    Security Verification Pending
+                  </span>
+<span class="text-label-sm text-outline">Ticket: #EEC-CLM-7729</span>
+</div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Casio fx-991CW Calculator</h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant">
+                  Match correlation with candidate found at Mechanical Block Staircase. Handover custody assigned to Officer P. Sundaram.
+                </p>
+<div class="flex items-center gap-4 text-label-sm font-label-sm text-outline pt-1">
+<span>Physical Locker: <strong>Admin Block #14B</strong></span>
+<span>Handover Verification Code: <strong class="font-mono text-primary font-bold">7729-AUTH</strong></span>
+</div>
+</div>
+</div>
+<!-- Handover Progress Pipeline Stepper -->
+<div class="flex items-center gap-2 shrink-0">
+<button class="px-4 py-2 bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md rounded-xl flex items-center gap-2 transition-all" onclick="switchTab('terminal-tab')">
+<span class="material-symbols-outlined text-[18px]">verified</span> View Verification Token
+              </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Past Reunited History -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-6 shadow-sm space-y-4">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Successfully Reunited Campus History</h3>
+<div class="space-y-3">
+<div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-emerald-600">check_circle</span>
+<div>
+<div class="font-semibold text-on-surface">Easwari College ID Card (Aditya R.)</div>
+<div class="text-body-sm text-outline">Recovered Aug 12, 2024 at Central Library Circulation Desk</div>
+</div>
+</div>
+<span class="text-label-sm font-label-sm text-emerald-800 bg-emerald-100 px-2.5 py-1 rounded-full font-semibold">Handover Closed</span>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-emerald-600">check_circle</span>
+<div>
+<div class="font-semibold text-on-surface">Sandisk Ultra 64GB USB Drive (Red Tag)</div>
+<div class="text-body-sm text-outline">Recovered Jul 24, 2024 at Central Computing Facility Lab 1</div>
+</div>
+</div>
+<span class="text-label-sm font-label-sm text-emerald-800 bg-emerald-100 px-2.5 py-1 rounded-full font-semibold">Handover Closed</span>
+</div>
+</div>
+</div>
+</section>
+<!-- ========================================================================= -->
+<!-- 7. STAFF CUSTODY TERMINAL (SECURITY DESK HANDOVER)                        -->
+<!-- ========================================================================= -->
+<section class="tab-view hidden space-y-6" id="view-terminal">
+<div class="bg-surface-container-lowest border-2 border-primary-container/30 rounded-3xl p-6 md:p-8 shadow-sm space-y-6">
+<div class="flex flex-col md:flex-row md:items-center justify-between pb-6 border-b border-outline-variant gap-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-xl bg-primary-container text-on-primary flex items-center justify-center font-bold">
+<span class="material-symbols-outlined text-2xl">shield</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-headline-md text-headline-md text-on-surface font-bold">Staff Custody &amp; Handover Terminal</span>
+<span class="bg-secondary-fixed text-primary px-2 py-0.5 rounded text-label-sm font-bold">Officer Node</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Admin Block Ground Floor Room 104 • Terminal Authorized: P. Sundaram (Sr. Custody Guard)</p>
+</div>
+</div>
+<div class="text-right">
+<div class="text-label-sm font-label-sm text-outline">Digital Handover Session</div>
+<div class="text-label-lg font-label-lg font-mono text-primary font-bold">SESSION #EEC-8891-LIVE</div>
+</div>
+</div>
+<!-- Token Check Terminal Input -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="md:col-span-2 space-y-4">
+<div class="space-y-2">
+<label class="block text-label-lg font-label-lg text-on-surface font-semibold">Enter Student Claimant Verification Token</label>
+<div class="flex gap-2">
+<input class="flex-1 h-12 px-4 font-mono font-bold text-headline-sm bg-surface-container-low border border-primary-container/50 rounded-xl focus:ring-2 focus:ring-primary-container uppercase text-primary" id="terminal-token-input" type="text" value="EEC-CLM-7729"/>
+<button class="px-6 py-2 bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg rounded-xl shadow-sm transition-all flex items-center gap-2" onclick="executeTerminalVerification()">
+<span class="material-symbols-outlined text-[20px]">search_check</span> Fetch Claim Record
+                </button>
+</div>
+<p class="text-body-sm text-outline">Token generated by student mobile app upon approving Smart Match correlation.</p>
+</div>
+<!-- Claimant Identity Verification Snapshot -->
+<div class="bg-surface-container-low p-5 rounded-2xl border border-outline-variant space-y-4">
+<div class="flex items-center justify-between pb-3 border-b border-outline-variant/60">
+<span class="font-headline-sm text-headline-sm text-on-surface">Verified Claimant Identity</span>
+<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-label-sm font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">check</span> Biometric Campus ID Confirmed
+                </span>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-4 text-body-sm font-body-sm">
+<div>
+<div class="text-label-sm text-outline">Student Name:</div>
+<div class="font-bold text-on-surface">Aditya R.</div>
+</div>
+<div>
+<div class="text-label-sm text-outline">Roll / Reg Number:</div>
+<div class="font-mono font-bold text-on-surface">310622104018</div>
+</div>
+<div>
+<div class="text-label-sm text-outline">Department &amp; Year:</div>
+<div class="font-bold text-on-surface">CSE — Year III</div>
+</div>
+<div>
+<div class="text-label-sm text-outline">College Email:</div>
+<div class="text-on-surface">aditya.r@easwari.ac.in</div>
+</div>
+<div>
+<div class="text-label-sm text-outline">Phone Number:</div>
+<div class="text-on-surface">+91 98402 •••••</div>
+</div>
+<div>
+<div class="text-label-sm text-outline">Handover Locker:</div>
+<div class="font-bold text-primary">Locker #14B (Ground Floor)</div>
+</div>
+</div>
+</div>
+<!-- Physical Checklist for Security Officer -->
+<div class="p-5 bg-surface-container-lowest rounded-2xl border border-outline-variant space-y-3">
+<div class="font-headline-sm text-headline-sm text-on-surface">Security Custodian Handover Checklist</div>
+<div class="space-y-2 text-body-sm">
+<label class="flex items-center gap-3 p-2 rounded-lg hover:bg-surface-container-low cursor-pointer">
+<input checked="" class="w-4 h-4 rounded text-primary-container focus:ring-primary-container" type="checkbox"/>
+<span>Physical inspection: Claimant described blue vinyl sticker on battery door accurately.</span>
+</label>
+<label class="flex items-center gap-3 p-2 rounded-lg hover:bg-surface-container-low cursor-pointer">
+<input checked="" class="w-4 h-4 rounded text-primary-container focus:ring-primary-container" type="checkbox"/>
+<span>Student physically tapped EEC RFID smart ID badge on terminal node reader.</span>
+</label>
+<label class="flex items-center gap-3 p-2 rounded-lg hover:bg-surface-container-low cursor-pointer">
+<input class="w-4 h-4 rounded text-primary-container focus:ring-primary-container" type="checkbox"/>
+<span>Locker #14B electronic magnetic latch opened and empty confirmation received.</span>
+</label>
+</div>
+</div>
+</div>
+<!-- Locker Status & Confirm Action -->
+<div class="space-y-4">
+<div class="bg-surface-container-low p-5 rounded-2xl border border-outline-variant text-center space-y-3">
+<div class="w-16 h-16 rounded-2xl bg-primary-container text-on-primary flex items-center justify-center mx-auto shadow-sm">
+<span class="material-symbols-outlined text-3xl">lock_open</span>
+</div>
+<div class="font-headline-sm text-headline-sm text-on-surface">Smart Locker #14B</div>
+<p class="text-body-sm text-on-surface-variant">Item Ready: Casio fx-991CW Calculator (Mech Block)</p>
+<div class="p-3 bg-surface-container-lowest rounded-xl font-mono text-headline-sm text-primary font-bold">
+                UNLOCK PIN: 4892
+              </div>
+</div>
+<button class="w-full py-4 bg-emerald-700 hover:bg-emerald-800 text-white font-label-lg text-label-lg rounded-2xl flex items-center justify-center gap-2 shadow-md transition-all active:scale-[0.99]" onclick="confirmTerminalHandover()">
+<span class="material-symbols-outlined text-[22px]">verified</span>
+              Confirm Physical Return &amp; Issue Receipt
+            </button>
+<p class="text-[11px] text-center text-outline">
+              Action triggers tamper-evident cryptographic signature in college custody blockchain log.
+            </p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- ========================================================================= -->
+<!-- MODAL: FAST CLAIM / VERIFY POPUP DIALOG                                    -->
+<!-- ========================================================================= -->
+<div class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" id="claim-modal">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-5 animate-in fade-in zoom-in-95 duration-150">
+<div class="flex items-center justify-between pb-3 border-b border-outline-variant/60">
+<div class="flex items-center gap-2 text-primary font-headline-sm text-headline-sm font-semibold">
+<span class="material-symbols-outlined">verified</span> Initiate Ownership Claim
+        </div>
+<button class="p-1 text-outline hover:text-on-surface rounded-lg" onclick="closeClaimModal()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="space-y-3">
+<div>
+<div class="text-label-sm text-outline">Claiming Property:</div>
+<div class="font-headline-sm text-headline-sm text-on-surface font-bold" id="modal-item-title">Item Title</div>
+<div class="text-body-sm text-on-surface-variant" id="modal-item-loc">Location</div>
+</div>
+<div class="p-3 bg-surface-container-low rounded-xl border border-outline-variant/80 text-body-sm space-y-1">
+<div class="font-semibold text-primary flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">security</span> Anti-Fraud Protection Protocol
+          </div>
+<p class="text-outline">To prevent unauthorized claims, describe a unique physical identifier (scratch, serial digits, inside contents) that wasn't displayed publicly.</p>
+</div>
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-1">Your Secret Identifying Proof *</label>
+<textarea class="w-full px-3.5 py-2 bg-surface-container-lowest border border-outline-variant rounded-xl text-body-md focus:border-primary-container" placeholder="e.g. There is a sticker under the battery flap / Lock code is 4028 / Initial on cable..." required="" rows="3"></textarea>
+</div>
+</div>
+<div class="pt-3 border-t border-outline-variant/60 flex items-center justify-end gap-3">
+<button class="px-4 py-2 border border-outline-variant rounded-xl text-label-md font-label-md hover:bg-surface-container" onclick="closeClaimModal()">Cancel</button>
+<button class="px-5 py-2 bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md rounded-xl shadow-sm" onclick="submitClaimProof()">Submit Claim for Review</button>
+</div>
+</div>
+</div>
+<!-- MODAL: QR LOCKER SCANNER SIMULATION -->
+<div class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" id="locker-scanner-modal">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 text-center">
+<div class="flex justify-between items-center pb-2 border-b border-outline-variant/60">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Campus Custody QR Scanner</span>
+<button class="text-outline hover:text-on-surface" onclick="closeLockerScannerModal()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="w-48 h-48 mx-auto rounded-2xl bg-surface-container-high border-2 border-dashed border-primary flex flex-col items-center justify-center p-4 relative">
+<span class="material-symbols-outlined text-5xl text-primary animate-pulse">qr_code_scanner</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant mt-2">Align camera with locker QR plaque</span>
+</div>
+<p class="text-body-sm text-outline">Scan the dynamic QR code displayed on the e-ink screen of Admin Block Lockers #01 to #30.</p>
+<button class="w-full py-2.5 bg-primary-container text-on-primary font-label-md rounded-xl" onclick="alert('Locker #14B detected. Please proceed to verification tab.'); closeLockerScannerModal(); switchTab('smartmatch-tab');">
+        Simulate Successful QR Scan
+      </button>
+</div>
+</div>
+<!-- SHARED COMPONENT: Footer -->
+<footer class="w-full border-t border-outline-variant dark:border-outline py-8 px-4 md:px-8 bg-surface-container-lowest dark:bg-inverse-surface mt-auto">
+<div class="max-w-[1360px] mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-primary-container text-on-primary flex items-center justify-center font-bold text-sm">
+<span class="material-symbols-outlined text-[18px]">security</span>
+</div>
+<div>
+<span class="text-headline-sm font-headline-sm font-semibold text-primary dark:text-inverse-primary">CampusLost</span>
+<p class="text-body-sm font-body-sm text-on-surface-variant">© 2025 University Campus Safety &amp; Property Custody Division. All rights reserved.</p>
+</div>
+</div>
+<nav aria-label="Institutional Links" class="flex flex-wrap items-center gap-4 text-label-sm font-label-sm">
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-inverse-primary transition-colors" href="#custody-policy" onclick="alert('Easwari Engineering College Custody Protocol v4.1 applies to all faculty and enrolled students.'); return false;">Custody Policy</a>
+<span class="text-outline-variant">•</span>
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-inverse-primary transition-colors" href="#privacy-guard" onclick="alert('Privacy Guard Protocol: Identifying marks and registration numbers are strictly concealed from non-custodial viewers.'); return false;">Privacy Guard Protocol</a>
+<span class="text-outline-variant">•</span>
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-inverse-primary transition-colors" href="#report-fraud" onclick="alert('False ownership claims result in disciplinary committee review under Section 14 of Student Code of Conduct.'); return false;">Report Fraud</a>
+<span class="text-outline-variant">•</span>
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-inverse-primary transition-colors" href="#campus-lockers" onclick="alert('Custody Lockers are located in Admin Block Ground Floor Room 104 and Central Library Entrance.'); return false;">Campus Lockers Directory</a>
+<span class="text-outline-variant">•</span>
+<a class="text-red-700 font-bold hover:underline" href="#emergency">Emergency Dispatch</a>
+</nav>
+</div>
+</footer>
+<!-- SCRIPT FOR VIEW SWITCHING & INTERACTIVE LOGIC -->
+<script>
+    // Tab switching handler
+    function switchTab(tabId) {
+      // List of all view IDs
+      const views = {
+        'dashboard-tab': 'view-dashboard',
+        'public-tab': 'view-public',
+        'search-tab': 'view-search',
+        'smartmatch-tab': 'view-smartmatch',
+        'report-tab': 'view-report',
+        'claims-tab': 'view-claims',
+        'terminal-tab': 'view-terminal'
+      };
+
+      // Hide all views
+      Object.values(views).forEach(vId => {
+        const el = document.getElementById(vId);
+        if (el) el.classList.add('hidden');
+      });
+
+      // Show selected view
+      const targetView = document.getElementById(views[tabId]);
+      if (targetView) {
+        targetView.classList.remove('hidden');
+      }
+
+      // Update button styling
+      const buttons = document.querySelectorAll('.tab-nav-btn');
+      buttons.forEach(btn => {
+        btn.classList.remove('border-b-2', 'border-primary', 'text-primary');
+        btn.classList.add('text-on-surface-variant');
+      });
+
+      const activeBtn = document.getElementById('tab-btn-' + tabId.replace('-tab', ''));
+      if (activeBtn) {
+        activeBtn.classList.remove('text-on-surface-variant');
+        activeBtn.classList.add('border-b-2', 'border-primary', 'text-primary');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Modal Helpers
+    function triggerClaimModal(title, loc, ref) {
+      document.getElementById('modal-item-title').textContent = title + ' (' + ref + ')';
+      document.getElementById('modal-item-loc').textContent = 'Found at: ' + loc;
+      document.getElementById('claim-modal').classList.remove('hidden');
+    }
+
+    function closeClaimModal() {
+      document.getElementById('claim-modal').classList.add('hidden');
+    }
+
+    function submitClaimProof() {
+      alert('Your ownership evidence has been logged under reference #EEC-CLM-7730. Campus Security Officer P. Sundaram will review your evidence within 2 hours.');
+      closeClaimModal();
+      switchTab('claims-tab');
+    }
+
+    function openLockerScannerModal() {
+      document.getElementById('locker-scanner-modal').classList.remove('hidden');
+    }
+
+    function closeLockerScannerModal() {
+      document.getElementById('locker-scanner-modal').classList.add('hidden');
+    }
+
+    function triggerVerificationClaim() {
+      alert('Verification Initiated: Verification Token #EEC-CLM-7729 has been generated. Ready for Staff Custody Terminal Handover.');
+      switchTab('terminal-tab');
+    }
+
+    function triggerFoundReportPrefill(title) {
+      switchTab('report-tab');
+      toggleReportMode('found');
+      const input = document.getElementById('report-title-input');
+      if (input) input.value = title;
+    }
+
+    function toggleReportMode(mode) {
+      const btnLost = document.getElementById('btn-mode-lost');
+      const btnFound = document.getElementById('btn-mode-found');
+
+      if (mode === 'lost') {
+        btnLost.className = 'flex-1 py-3 px-4 rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-sm transition-all';
+        btnFound.className = 'flex-1 py-3 px-4 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label-lg text-label-lg flex items-center justify-center gap-2 transition-all';
+      } else {
+        btnFound.className = 'flex-1 py-3 px-4 rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-sm transition-all';
+        btnLost.className = 'flex-1 py-3 px-4 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label-lg text-label-lg flex items-center justify-center gap-2 transition-all';
+      }
+    }
+
+    function filterByChip(term) {
+      switchTab('search-tab');
+      const searchBox = document.getElementById('global-search-input');
+      if (searchBox) searchBox.value = term;
+    }
+
+    function setFilterMode(type, btn) {
+      const parent = btn.parentElement;
+      const allBtns = parent.querySelectorAll('.filter-toggle-btn');
+      allBtns.forEach(b => {
+        b.className = 'filter-toggle-btn px-4 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface transition-all';
+      });
+      btn.className = 'filter-toggle-btn px-4 py-1.5 rounded-lg bg-surface-container-lowest text-primary font-semibold shadow-sm transition-all';
+    }
+
+    function handleFormSubmission(e) {
+      e.preventDefault();
+      alert('Report published successfully! AI Smart-Match Engine is actively cross-referencing repository records.');
+      switchTab('dashboard-tab');
+    }
+
+    function executeTerminalVerification() {
+      const token = document.getElementById('terminal-token-input').value;
+      alert('Token ' + token + ' verified. Locker #14B unlocked. Handover readiness 100%.');
+    }
+
+    function confirmTerminalHandover() {
+      alert('Handover Complete! Digital receipt generated & sent to aditya.r@easwari.ac.in. Item status updated to RETURNED.');
+      switchTab('dashboard-tab');
+    }
+  </script>
+</body></html>
