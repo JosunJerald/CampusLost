@@ -1,31 +1,35 @@
 import React, { useState } from 'react';
 import {
   Users,
-  Shield,
   Layers,
-  AlertTriangle,
-  CheckCircle,
-  Clock,
   Activity,
   BarChart3,
-  Search,
   Trash2,
   Eye,
   EyeOff,
-  UserCheck,
   ShieldAlert,
+  Key,
+  Copy,
+  Check,
+  PlusCircle,
+  Clock,
+  ShieldCheck,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { StatusBadge } from '../components/StatusBadge';
-import { DEMO_USERS } from '../data/mockData';
-import { User, ItemReport } from '../types';
+import { storageService } from '../services/storageService';
+import { authService } from '../services/authService';
+import { User, ItemReport, AdminInvitation } from '../types';
 
 export const AdminDashboardPage: React.FC = () => {
   const { items, updateItem, deleteItem, claims, currentUser } = useApp();
 
   const [activeTab, setActiveTab] = useState<'overview' | 'users' | 'moderation' | 'categories' | 'audit'>('overview');
-  const [userList, setUserList] = useState<User[]>(DEMO_USERS);
-  const [filterQuery, setFilterQuery] = useState('');
+  const [userList, setUserList] = useState<User[]>(() => storageService.getUsers());
+  const [invitations, setInvitations] = useState<AdminInvitation[]>(() => storageService.getAdminInvitations());
+  const [generatedCode, setGeneratedCode] = useState<string | null>(null);
+  const [copiedCode, setCopiedCode] = useState(false);
+  const [provisioningLoading, setProvisioningLoading] = useState(false);
 
   if (!currentUser) return null;
 
@@ -44,6 +48,23 @@ export const AdminDashboardPage: React.FC = () => {
   const handleToggleModeration = (item: ItemReport) => {
     const nextStatus = item.moderationStatus === 'hidden' ? 'approved' : 'hidden';
     updateItem(item.id, { moderationStatus: nextStatus });
+  };
+
+  const handleGenerateInvitation = async () => {
+    setProvisioningLoading(true);
+    const res = await authService.provisionAdminInvitation(currentUser.name, 'Dean Office Provisioning');
+    setProvisioningLoading(false);
+    if (res.success && res.inviteCode) {
+      setGeneratedCode(res.inviteCode);
+      setCopiedCode(false);
+      setInvitations(storageService.getAdminInvitations());
+    }
+  };
+
+  const handleCopyCode = (code: string) => {
+    navigator.clipboard.writeText(code);
+    setCopiedCode(true);
+    setTimeout(() => setCopiedCode(false), 2000);
   };
 
   const auditEvents = [
@@ -80,37 +101,37 @@ export const AdminDashboardPage: React.FC = () => {
   return (
     <div className="space-y-6 pb-16">
       {/* Header */}
-      <section className="bg-surface-container-lowest border border-outline-variant rounded-2xl p-6 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <section className="bg-[#151D32] border border-[#29324C] rounded-3xl p-6 sm:p-8 shadow-2xl flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full bg-secondary text-white text-[11px] font-bold">
+            <span className="px-2.5 py-0.5 rounded-full bg-[#8B5CF6]/20 border border-[#8B5CF6]/35 text-[#C4B5FD] text-[11px] font-bold">
               Administrator Console
             </span>
-            <span className="text-xs text-outline font-mono">Easwari Campus Node 01</span>
+            <span className="text-xs text-[#22D3EE] font-mono">Easwari Campus Node 01</span>
           </div>
-          <h1 className="text-2xl font-bold text-on-surface mt-1">
+          <h1 className="text-2xl font-bold text-[#F5F7FF] mt-1">
             System Administration &amp; Moderation
           </h1>
-          <p className="text-xs text-on-surface-variant">
+          <p className="text-xs text-[#A7B2CE]">
             Platform governance, user authorization, listing moderation, and audit history.
           </p>
         </div>
 
         <div className="flex items-center gap-2 text-xs">
-          <div className="px-3 py-1.5 bg-surface-container rounded-xl font-medium">
-            Active Admin: <strong>{currentUser.name}</strong>
+          <div className="px-3 py-1.5 bg-[#1B2540] border border-[#29324C] rounded-xl text-[#A7B2CE] font-medium">
+            Active Admin: <strong className="text-[#F5F7FF]">{currentUser.name}</strong>
           </div>
         </div>
       </section>
 
       {/* Admin Tabs */}
-      <div className="border-b border-outline-variant flex gap-4 text-xs font-bold overflow-x-auto">
+      <div className="border-b border-[#29324C] flex gap-4 text-xs font-bold overflow-x-auto">
         <button
           onClick={() => setActiveTab('overview')}
           className={`pb-3 flex items-center gap-2 border-b-2 whitespace-nowrap transition-all ${
             activeTab === 'overview'
-              ? 'border-primary text-primary'
-              : 'border-transparent text-on-surface-variant hover:text-on-surface'
+              ? 'border-[#8B5CF6] text-[#8B5CF6] font-bold'
+              : 'border-transparent text-[#A7B2CE] hover:text-[#F5F7FF]'
           }`}
         >
           <BarChart3 className="w-4 h-4" />
@@ -121,8 +142,8 @@ export const AdminDashboardPage: React.FC = () => {
           onClick={() => setActiveTab('users')}
           className={`pb-3 flex items-center gap-2 border-b-2 whitespace-nowrap transition-all ${
             activeTab === 'users'
-              ? 'border-primary text-primary'
-              : 'border-transparent text-on-surface-variant hover:text-on-surface'
+              ? 'border-[#8B5CF6] text-[#8B5CF6] font-bold'
+              : 'border-transparent text-[#A7B2CE] hover:text-[#F5F7FF]'
           }`}
         >
           <Users className="w-4 h-4" />
@@ -133,8 +154,8 @@ export const AdminDashboardPage: React.FC = () => {
           onClick={() => setActiveTab('moderation')}
           className={`pb-3 flex items-center gap-2 border-b-2 whitespace-nowrap transition-all ${
             activeTab === 'moderation'
-              ? 'border-primary text-primary'
-              : 'border-transparent text-on-surface-variant hover:text-on-surface'
+              ? 'border-[#8B5CF6] text-[#8B5CF6] font-bold'
+              : 'border-transparent text-[#A7B2CE] hover:text-[#F5F7FF]'
           }`}
         >
           <ShieldAlert className="w-4 h-4" />
@@ -145,8 +166,8 @@ export const AdminDashboardPage: React.FC = () => {
           onClick={() => setActiveTab('categories')}
           className={`pb-3 flex items-center gap-2 border-b-2 whitespace-nowrap transition-all ${
             activeTab === 'categories'
-              ? 'border-primary text-primary'
-              : 'border-transparent text-on-surface-variant hover:text-on-surface'
+              ? 'border-[#8B5CF6] text-[#8B5CF6] font-bold'
+              : 'border-transparent text-[#A7B2CE] hover:text-[#F5F7FF]'
           }`}
         >
           <Layers className="w-4 h-4" />
@@ -157,8 +178,8 @@ export const AdminDashboardPage: React.FC = () => {
           onClick={() => setActiveTab('audit')}
           className={`pb-3 flex items-center gap-2 border-b-2 whitespace-nowrap transition-all ${
             activeTab === 'audit'
-              ? 'border-primary text-primary'
-              : 'border-transparent text-on-surface-variant hover:text-on-surface'
+              ? 'border-[#8B5CF6] text-[#8B5CF6] font-bold'
+              : 'border-transparent text-[#A7B2CE] hover:text-[#F5F7FF]'
           }`}
         >
           <Activity className="w-4 h-4" />
@@ -170,106 +191,224 @@ export const AdminDashboardPage: React.FC = () => {
       {activeTab === 'overview' && (
         <section className="space-y-6">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="bg-surface-container-lowest p-5 rounded-2xl border border-outline-variant shadow-sm space-y-1">
-              <span className="text-xs text-on-surface-variant font-semibold">Total Logged Items</span>
-              <div className="text-3xl font-extrabold text-primary">{totalItems}</div>
-              <p className="text-[11px] text-outline">Across all campus departments</p>
+            <div className="bg-[#151D32] p-5 rounded-3xl border border-[#29324C] shadow-2xl space-y-1">
+              <span className="text-xs text-[#A7B2CE] font-semibold">Total Logged Items</span>
+              <div className="text-3xl font-extrabold text-[#8B5CF6]">{totalItems}</div>
+              <p className="text-[11px] text-[#A7B2CE]">Across all campus departments</p>
             </div>
 
-            <div className="bg-surface-container-lowest p-5 rounded-2xl border border-outline-variant shadow-sm space-y-1">
-              <span className="text-xs text-on-surface-variant font-semibold">In Physical Custody</span>
-              <div className="text-3xl font-extrabold text-emerald-700">{inCustodyCount}</div>
-              <p className="text-[11px] text-outline">Secured in Room 104 lockers</p>
+            <div className="bg-[#151D32] p-5 rounded-3xl border border-[#29324C] shadow-2xl space-y-1">
+              <span className="text-xs text-[#A7B2CE] font-semibold">In Physical Custody</span>
+              <div className="text-3xl font-extrabold text-[#34D399]">{inCustodyCount}</div>
+              <p className="text-[11px] text-[#A7B2CE]">Secured in Room 104 lockers</p>
             </div>
 
-            <div className="bg-surface-container-lowest p-5 rounded-2xl border border-outline-variant shadow-sm space-y-1">
-              <span className="text-xs text-on-surface-variant font-semibold">Open Claims Pending</span>
-              <div className="text-3xl font-extrabold text-amber-700">{pendingClaimsCount}</div>
-              <p className="text-[11px] text-outline">Awaiting physical verification</p>
+            <div className="bg-[#151D32] p-5 rounded-3xl border border-[#29324C] shadow-2xl space-y-1">
+              <span className="text-xs text-[#A7B2CE] font-semibold">Open Claims Pending</span>
+              <div className="text-3xl font-extrabold text-[#FBBF24]">{pendingClaimsCount}</div>
+              <p className="text-[11px] text-[#A7B2CE]">Awaiting physical verification</p>
             </div>
 
-            <div className="bg-surface-container-lowest p-5 rounded-2xl border border-outline-variant shadow-sm space-y-1">
-              <span className="text-xs text-on-surface-variant font-semibold">Resolved / Reunited</span>
-              <div className="text-3xl font-extrabold text-secondary">{resolvedCount}</div>
-              <p className="text-[11px] text-outline">Demonstration return rate: 83%</p>
+            <div className="bg-[#151D32] p-5 rounded-3xl border border-[#29324C] shadow-2xl space-y-1">
+              <span className="text-xs text-[#A7B2CE] font-semibold">Resolved / Reunited</span>
+              <div className="text-3xl font-extrabold text-[#22D3EE]">{resolvedCount}</div>
+              <p className="text-[11px] text-[#A7B2CE]">Demonstration return rate: 83%</p>
             </div>
           </div>
 
           {/* Quick Notice */}
-          <div className="p-4 bg-surface-container-low border border-outline-variant rounded-2xl text-xs text-on-surface-variant">
-            <strong>Demonstration Architecture:</strong> Platform analytics and logs are computed dynamically from active frontend demonstration records.
+          <div className="p-4 bg-[#151D32] border border-[#29324C] rounded-2xl text-xs text-[#A7B2CE]">
+            <strong className="text-[#F5F7FF]">Demonstration Architecture:</strong> Platform analytics and logs are computed dynamically from active frontend demonstration records.
           </div>
         </section>
       )}
 
-      {/* 2. USERS MANAGEMENT */}
+      {/* 2. USERS MANAGEMENT & INVITATION PROVISIONING */}
       {activeTab === 'users' && (
-        <section className="bg-surface-container-lowest border border-outline-variant rounded-2xl p-6 shadow-sm space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-outline-variant/60">
-            <div>
-              <h2 className="text-base font-bold text-on-surface">Campus Accounts</h2>
-              <p className="text-xs text-on-surface-variant">
-                Predefined demonstration identities for students, security staff, and administrators.
-              </p>
-            </div>
-          </div>
-
-          <div className="divide-y divide-outline-variant/60 text-xs">
-            {userList.map((user) => (
-              <div key={user.id} className="py-3.5 flex items-center justify-between gap-4">
-                <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-xs">
-                    {user.name.substring(0, 2)}
-                  </div>
-                  <div>
-                    <div className="font-bold text-on-surface flex items-center gap-2">
-                      {user.name}
-                      <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-surface-container text-primary">
-                        {user.role}
-                      </span>
-                    </div>
-                    <div className="text-on-surface-variant text-[11px]">
-                      {user.email} • {user.department}
-                    </div>
-                  </div>
+        <div className="space-y-6">
+          {/* Admin Invitation Provisioning Card */}
+          <section className="bg-[#151D32] border border-[#29324C] rounded-3xl p-6 shadow-2xl space-y-5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#29324C]">
+              <div>
+                <div className="flex items-center gap-2">
+                  <Key className="w-5 h-5 text-[#FBBF24]" />
+                  <h2 className="text-base font-bold text-[#F5F7FF]">
+                    Administrator Provisioning &amp; Invitation Tokens
+                  </h2>
                 </div>
-
-                <div className="text-right text-[11px] text-outline">
-                  {user.rollNumber ? `Roll: ${user.rollNumber}` : `Staff ID: ${user.staffId}`}
-                </div>
+                <p className="text-xs text-[#A7B2CE] mt-0.5">
+                  Generate cryptographically hashed, single-use invitation codes required for new administrator registration.
+                </p>
               </div>
-            ))}
-          </div>
-        </section>
+
+              <button
+                type="button"
+                onClick={handleGenerateInvitation}
+                disabled={provisioningLoading}
+                className="px-4 py-2.5 bg-[#8B5CF6] hover:bg-[#7C3AED] text-white text-xs font-semibold rounded-xl flex items-center gap-2 shadow-md shadow-violet-950/40 transition-all shrink-0 self-start sm:self-auto disabled:opacity-50"
+              >
+                <PlusCircle className="w-4 h-4" />
+                <span>{provisioningLoading ? 'Generating...' : 'Generate Admin Invite Code'}</span>
+              </button>
+            </div>
+
+            {/* Newly Generated Code Modal/Banner */}
+            {generatedCode && (
+              <div className="p-4 bg-[#8B5CF6]/15 border border-[#8B5CF6]/40 rounded-2xl space-y-2 animate-in fade-in zoom-in-95">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold text-[#C4B5FD] flex items-center gap-1.5">
+                    <ShieldCheck className="w-4 h-4 text-[#34D399]" />
+                    One-Time Administrator Invitation Code Generated:
+                  </span>
+                  <span className="text-[11px] text-[#A7B2CE]">Single-use token</span>
+                </div>
+                <div className="flex items-center gap-3 bg-[#0B1020] p-3 rounded-xl border border-[#29324C]">
+                  <code className="text-base font-mono font-bold text-[#22D3EE] tracking-wider select-all">
+                    {generatedCode}
+                  </code>
+                  <button
+                    type="button"
+                    onClick={() => handleCopyCode(generatedCode)}
+                    className="ml-auto px-3 py-1.5 bg-[#1B2540] hover:bg-[#222D4D] text-xs font-semibold text-[#F5F7FF] rounded-lg border border-[#29324C] flex items-center gap-1.5 transition-all"
+                  >
+                    {copiedCode ? (
+                      <>
+                        <Check className="w-3.5 h-3.5 text-[#34D399]" />
+                        <span className="text-[#34D399]">Copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-3.5 h-3.5" />
+                        <span>Copy Code</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+                <p className="text-[11px] text-[#A7B2CE]">
+                  Provide this code to the authorized administrator. Only its SHA-256 cryptographic hash is stored in browser state to prevent plaintext exposure.
+                </p>
+              </div>
+            )}
+
+            {/* Issued Invitations Feed */}
+            <div className="space-y-2">
+              <h3 className="text-xs font-bold text-[#F5F7FF] uppercase tracking-wider text-[11px]">
+                Issued Invitation Tokens ({invitations.length})
+              </h3>
+              {invitations.length === 0 ? (
+                <p className="text-xs text-[#A7B2CE] italic py-2">
+                  No invitation codes currently provisioned. Click &ldquo;Generate Admin Invite Code&rdquo; above to authorize a new administrator.
+                </p>
+              ) : (
+                <div className="divide-y divide-[#29324C] border border-[#29324C] rounded-2xl overflow-hidden bg-[#1B2540]/40 text-xs">
+                  {invitations.map((inv) => (
+                    <div key={inv.id} className="p-3 flex items-center justify-between gap-3">
+                      <div className="space-y-0.5">
+                        <div className="font-mono text-[#F5F7FF] font-semibold flex items-center gap-2">
+                          <span>Token #{inv.id}</span>
+                          {inv.isUsed ? (
+                            <span className="text-[10px] bg-rose-500/20 text-rose-300 px-2 py-0.5 rounded-full font-bold">
+                              Consumed by {inv.usedByEmail}
+                            </span>
+                          ) : (
+                            <span className="text-[10px] bg-[#34D399]/20 text-[#34D399] px-2 py-0.5 rounded-full font-bold">
+                              Active / Available
+                            </span>
+                          )}
+                        </div>
+                        <div className="text-[11px] text-[#A7B2CE]">
+                          Created by {inv.createdBy} • {new Date(inv.createdAt).toLocaleDateString()}
+                        </div>
+                      </div>
+
+                      <div className="text-right text-[11px] text-[#A7B2CE] font-mono">
+                        Hash: {inv.codeHash.substring(0, 10)}...
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </section>
+
+          {/* User Accounts List */}
+          <section className="bg-[#151D32] border border-[#29324C] rounded-3xl p-6 shadow-2xl space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-[#29324C]">
+              <div>
+                <h2 className="text-base font-bold text-[#F5F7FF]">Registered Campus Accounts</h2>
+                <p className="text-xs text-[#A7B2CE]">
+                  Active student, custody staff, and administrative identities in local storage.
+                </p>
+              </div>
+            </div>
+
+            <div className="divide-y divide-[#29324C] text-xs">
+              {userList.map((user) => (
+                <div key={user.id} className="py-3.5 flex items-center justify-between gap-4">
+                  <div className="flex items-center gap-3">
+                    <div className="w-9 h-9 rounded-full bg-[#8B5CF6]/20 border border-[#8B5CF6]/30 text-[#C4B5FD] flex items-center justify-center font-bold text-xs">
+                      {user.name.substring(0, 2)}
+                    </div>
+                    <div>
+                      <div className="font-bold text-[#F5F7FF] flex items-center gap-2">
+                        {user.name}
+                        <span className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded-full border ${
+                          user.role === 'admin'
+                            ? 'bg-[#FBBF24]/15 border-[#FBBF24]/30 text-[#FBBF24]'
+                            : user.role === 'staff'
+                            ? 'bg-[#22D3EE]/15 border-[#22D3EE]/30 text-[#22D3EE]'
+                            : 'bg-[#1B2540] border-[#29324C] text-[#A7B2CE]'
+                        }`}>
+                          {user.role}
+                        </span>
+                      </div>
+                      <div className="text-[#A7B2CE] text-[11px]">
+                        {user.email} • {user.department}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="text-right text-[11px] text-[#A7B2CE] font-mono">
+                    {user.rollNumber
+                      ? `Roll: ${user.rollNumber}`
+                      : user.adminId
+                      ? `Admin ID: ${user.adminId}`
+                      : `Staff ID: ${user.staffId}`}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        </div>
       )}
 
       {/* 3. ITEM MODERATION */}
       {activeTab === 'moderation' && (
-        <section className="bg-surface-container-lowest border border-outline-variant rounded-2xl p-6 shadow-sm space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-outline-variant/60">
+        <section className="bg-[#151D32] border border-[#29324C] rounded-3xl p-6 shadow-2xl space-y-4">
+          <div className="flex items-center justify-between pb-3 border-b border-[#29324C]">
             <div>
-              <h2 className="text-base font-bold text-on-surface">Repository Moderation Feed</h2>
-              <p className="text-xs text-on-surface-variant">
+              <h2 className="text-base font-bold text-[#F5F7FF]">Repository Moderation Feed</h2>
+              <p className="text-xs text-[#A7B2CE]">
                 Screen listings, moderate suspicious descriptions, or toggle visibility.
               </p>
             </div>
           </div>
 
-          <div className="divide-y divide-outline-variant/60 text-xs">
+          <div className="divide-y divide-[#29324C] text-xs">
             {items.map((item) => (
               <div key={item.id} className="py-3.5 flex items-center justify-between gap-4">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
-                    <span className="font-mono font-bold text-primary">{item.id}</span>
+                    <span className="font-mono font-bold text-[#8B5CF6]">{item.id}</span>
                     <StatusBadge status={item.status} size="sm" />
                     {item.moderationStatus === 'hidden' && (
-                      <span className="bg-rose-100 text-rose-800 text-[10px] px-2 py-0.5 rounded font-bold">
+                      <span className="bg-rose-500/15 border border-rose-500/30 text-rose-300 text-[10px] px-2 py-0.5 rounded font-bold">
                         Hidden from Public Feed
                       </span>
                     )}
                   </div>
-                  <div className="font-bold text-on-surface">{item.title}</div>
-                  <div className="text-[11px] text-on-surface-variant">
+                  <div className="font-bold text-[#F5F7FF]">{item.title}</div>
+                  <div className="text-[11px] text-[#A7B2CE]">
                     {item.building} • Reporter: {item.reporterName} ({item.reporterRole})
                   </div>
                 </div>
@@ -277,21 +416,21 @@ export const AdminDashboardPage: React.FC = () => {
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => handleToggleModeration(item)}
-                    className="px-3 py-1.5 border border-outline-variant hover:bg-surface-container rounded-xl flex items-center gap-1 font-semibold"
+                    className="px-3 py-1.5 border border-[#29324C] hover:bg-[#1B2540] text-[#F5F7FF] rounded-xl flex items-center gap-1 font-semibold transition-colors"
                   >
                     {item.moderationStatus === 'hidden' ? (
                       <>
-                        <Eye className="w-3.5 h-3.5 text-emerald-600" /> Restore
+                        <Eye className="w-3.5 h-3.5 text-[#34D399]" /> Restore
                       </>
                     ) : (
                       <>
-                        <EyeOff className="w-3.5 h-3.5 text-outline" /> Hide
+                        <EyeOff className="w-3.5 h-3.5 text-[#A7B2CE]" /> Hide
                       </>
                     )}
                   </button>
                   <button
                     onClick={() => deleteItem(item.id)}
-                    className="p-1.5 text-outline hover:text-rose-600 rounded-lg hover:bg-rose-50"
+                    className="p-1.5 text-[#627299] hover:text-[#F87171] rounded-lg hover:bg-rose-500/10 transition-colors"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
@@ -304,10 +443,10 @@ export const AdminDashboardPage: React.FC = () => {
 
       {/* 4. CATEGORIES */}
       {activeTab === 'categories' && (
-        <section className="bg-surface-container-lowest border border-outline-variant rounded-2xl p-6 shadow-sm space-y-4">
-          <div className="pb-3 border-b border-outline-variant/60">
-            <h2 className="text-base font-bold text-on-surface">Category Distribution</h2>
-            <p className="text-xs text-on-surface-variant">
+        <section className="bg-[#151D32] border border-[#29324C] rounded-3xl p-6 shadow-2xl space-y-4">
+          <div className="pb-3 border-b border-[#29324C]">
+            <h2 className="text-base font-bold text-[#F5F7FF]">Category Distribution</h2>
+            <p className="text-xs text-[#A7B2CE]">
               Item distribution by academic taxonomy group.
             </p>
           </div>
@@ -316,16 +455,16 @@ export const AdminDashboardPage: React.FC = () => {
             {Object.entries(categoryDistribution).map(([cat, count]) => {
               const pct = Math.round((count / totalItems) * 100);
               return (
-                <div key={cat} className="space-y-1 text-xs">
+                <div key={cat} className="space-y-1.5 text-xs">
                   <div className="flex justify-between font-semibold">
-                    <span className="text-on-surface">{cat}</span>
-                    <span className="text-primary font-bold">
+                    <span className="text-[#F5F7FF]">{cat}</span>
+                    <span className="text-[#22D3EE] font-bold font-mono">
                       {count} items ({pct}%)
                     </span>
                   </div>
-                  <div className="w-full h-2 bg-surface-container rounded-full overflow-hidden">
+                  <div className="w-full h-2 bg-[#0B1020] rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-primary-container rounded-full"
+                      className="h-full bg-gradient-to-r from-[#8B5CF6] to-[#22D3EE] rounded-full transition-all duration-300"
                       style={{ width: `${pct}%` }}
                     />
                   </div>
@@ -338,12 +477,12 @@ export const AdminDashboardPage: React.FC = () => {
 
       {/* 5. AUDIT LOG */}
       {activeTab === 'audit' && (
-        <section className="bg-surface-container-lowest border border-outline-variant rounded-2xl p-6 shadow-sm space-y-4">
-          <div className="pb-3 border-b border-outline-variant/60">
-            <h2 className="text-base font-bold text-on-surface">
+        <section className="bg-[#151D32] border border-[#29324C] rounded-3xl p-6 shadow-2xl space-y-4">
+          <div className="pb-3 border-b border-[#29324C]">
+            <h2 className="text-base font-bold text-[#F5F7FF]">
               Tamper-Evident System Audit Ledger
             </h2>
-            <p className="text-xs text-on-surface-variant">
+            <p className="text-xs text-[#A7B2CE]">
               Chronological log of property claims, tokens, handovers, and custodial actions.
             </p>
           </div>
@@ -352,15 +491,15 @@ export const AdminDashboardPage: React.FC = () => {
             {auditEvents.map((ev) => (
               <div
                 key={ev.id}
-                className="p-3 bg-surface-container-low rounded-xl border border-outline-variant/60 flex items-start justify-between gap-4"
+                className="p-3.5 bg-[#1B2540] rounded-2xl border border-[#29324C] flex items-start justify-between gap-4"
               >
                 <div className="space-y-0.5">
-                  <div className="font-bold text-on-surface">{ev.action}</div>
-                  <div className="text-[11px] text-on-surface-variant">
-                    Actor: <strong className="text-primary">{ev.actor}</strong> • Target: {ev.target}
+                  <div className="font-bold text-[#F5F7FF]">{ev.action}</div>
+                  <div className="text-[11px] text-[#A7B2CE]">
+                    Actor: <strong className="text-[#8B5CF6]">{ev.actor}</strong> • Target: {ev.target}
                   </div>
                 </div>
-                <span className="text-[11px] text-outline shrink-0">{ev.timestamp}</span>
+                <span className="text-[11px] text-[#22D3EE] font-mono shrink-0">{ev.timestamp}</span>
               </div>
             ))}
           </div>

@@ -3,28 +3,22 @@ import { Link, useSearchParams, useLocation, useNavigate } from 'react-router-do
 import {
   FileText,
   ShieldCheck,
-  Clock,
   Sparkles,
   AlertCircle,
   Trash2,
-  Edit3,
-  ExternalLink,
   CheckCircle2,
-  XCircle,
-  HelpCircle,
   Receipt,
   PlusCircle,
   MapPin,
-  ChevronRight,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { StatusBadge } from '../components/StatusBadge';
 import { ItemDetailModal } from '../components/ItemDetailModal';
 import { RecoveryReceiptModal } from '../components/RecoveryReceiptModal';
-import { ItemReport, Claim, HandoverReceipt } from '../types';
+import { ItemReport, HandoverReceipt } from '../types';
 
 export const MyReportsPage: React.FC = () => {
-  const { currentUser, items, claims, updateItem, deleteItem, receipts, updateClaim } = useApp();
+  const { currentUser, items, claims, deleteItem, receipts, updateClaim } = useApp();
   const location = useLocation();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -101,17 +95,17 @@ export const MyReportsPage: React.FC = () => {
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-on-surface">
+          <h1 className="text-2xl font-bold text-[#F5F7FF]">
             My Campus Reports &amp; Claims
           </h1>
-          <p className="text-xs text-on-surface-variant">
+          <p className="text-xs text-[#A7B2CE]">
             Track, update, and manage your property reports and active ownership claims.
           </p>
         </div>
 
         <Link
           to="/report"
-          className="px-4 py-2 bg-primary-container hover:bg-primary text-on-primary text-xs font-semibold rounded-xl flex items-center gap-1.5 shadow-sm self-start sm:self-auto"
+          className="px-4 py-2 bg-[#8B5CF6] hover:bg-[#7C3AED] text-white text-xs font-semibold rounded-xl flex items-center gap-1.5 shadow-md shadow-violet-950/40 self-start sm:self-auto transition-all"
         >
           <PlusCircle className="w-4 h-4" />
           Report Another Item
@@ -119,13 +113,13 @@ export const MyReportsPage: React.FC = () => {
       </div>
 
       {/* Tabs */}
-      <div className="border-b border-outline-variant flex gap-4 text-xs font-bold">
+      <div className="border-b border-[#29324C] flex gap-4 text-xs font-bold">
         <button
           onClick={() => handleTabChange('reports')}
           className={`pb-3 flex items-center gap-2 border-b-2 transition-all ${
             activeTab === 'reports'
-              ? 'border-primary text-primary'
-              : 'border-transparent text-on-surface-variant hover:text-on-surface'
+              ? 'border-[#8B5CF6] text-[#8B5CF6] font-bold'
+              : 'border-transparent text-[#A7B2CE] hover:text-[#F5F7FF]'
           }`}
         >
           <FileText className="w-4 h-4" />
@@ -136,8 +130,8 @@ export const MyReportsPage: React.FC = () => {
           onClick={() => handleTabChange('claims')}
           className={`pb-3 flex items-center gap-2 border-b-2 transition-all ${
             activeTab === 'claims'
-              ? 'border-primary text-primary'
-              : 'border-transparent text-on-surface-variant hover:text-on-surface'
+              ? 'border-[#8B5CF6] text-[#8B5CF6] font-bold'
+              : 'border-transparent text-[#A7B2CE] hover:text-[#F5F7FF]'
           }`}
         >
           <ShieldCheck className="w-4 h-4" />
@@ -149,19 +143,19 @@ export const MyReportsPage: React.FC = () => {
       {activeTab === 'reports' && (
         <div className="space-y-6">
           {/* Lost Reports Section */}
-          <div className="bg-surface-container-lowest border border-outline-variant rounded-2xl overflow-hidden shadow-sm">
-            <div className="p-4 bg-surface-container-low border-b border-outline-variant flex items-center justify-between">
-              <span className="font-bold text-sm text-on-surface">
+          <div className="bg-[#151D32] border border-[#29324C] rounded-3xl overflow-hidden shadow-2xl">
+            <div className="p-4 bg-[#1B2540] border-b border-[#29324C] flex items-center justify-between">
+              <span className="font-bold text-sm text-[#F5F7FF]">
                 Lost Items Reported by Me ({lostReports.length})
               </span>
-              <span className="text-[11px] text-outline">
+              <span className="text-[11px] text-[#A7B2CE]">
                 Automated similarity engine cross-references candidate found items
               </span>
             </div>
 
-            <div className="divide-y divide-outline-variant/60">
+            <div className="divide-y divide-[#29324C]">
               {lostReports.length === 0 ? (
-                <div className="text-center py-8 text-xs text-outline">
+                <div className="text-center py-8 text-xs text-[#A7B2CE]">
                   You have not reported any lost items.
                 </div>
               ) : (
@@ -173,41 +167,41 @@ export const MyReportsPage: React.FC = () => {
                     <div className="space-y-1.5 min-w-0">
                       <div className="flex items-center gap-2">
                         <StatusBadge status={item.status} size="sm" />
-                        <span className="text-xs font-mono font-bold text-primary">
+                        <span className="text-xs font-mono font-bold text-[#8B5CF6]">
                           #{item.id}
                         </span>
-                        <span className="text-[11px] text-outline">
+                        <span className="text-[11px] text-[#A7B2CE]">
                           Lost: {item.date} ({item.timeWindow})
                         </span>
                       </div>
-                      <h2 className="font-bold text-sm text-on-surface">{item.title}</h2>
-                      <div className="text-xs text-on-surface-variant flex items-center gap-1">
-                        <MapPin className="w-3.5 h-3.5 text-outline shrink-0" />
+                      <h2 className="font-bold text-sm text-[#F5F7FF]">{item.title}</h2>
+                      <div className="text-xs text-[#A7B2CE] flex items-center gap-1">
+                        <MapPin className="w-3.5 h-3.5 text-[#22D3EE] shrink-0" />
                         <span>
                           {item.building} — {item.specificLocation}
                         </span>
                       </div>
-                      <p className="text-xs text-outline line-clamp-1">{item.description}</p>
+                      <p className="text-xs text-[#A7B2CE] line-clamp-1">{item.description}</p>
                     </div>
 
                     <div className="flex items-center gap-2 shrink-0">
                       <button
                         onClick={() => setSelectedItemForDetails(item)}
-                        className="px-3 py-1.5 border border-outline-variant hover:bg-surface-container text-xs font-semibold rounded-xl"
+                        className="px-3 py-1.5 border border-[#29324C] hover:bg-[#1B2540] text-[#F5F7FF] text-xs font-semibold rounded-xl transition-colors"
                       >
                         Details
                       </button>
 
                       <Link
                         to="/smart-match"
-                        className="px-3 py-1.5 bg-surface-container hover:bg-surface-container-high text-primary text-xs font-semibold rounded-xl flex items-center gap-1"
+                        className="px-3 py-1.5 bg-[#1B2540] hover:bg-[#222D4D] text-[#22D3EE] border border-[#29324C] text-xs font-semibold rounded-xl flex items-center gap-1 transition-colors"
                       >
-                        <Sparkles className="w-3.5 h-3.5" /> Matches
+                        <Sparkles className="w-3.5 h-3.5 text-[#8B5CF6]" /> Matches
                       </Link>
 
                       <button
                         onClick={() => setConfirmDeleteId(item.id)}
-                        className="p-1.5 text-outline hover:text-rose-600 rounded-lg hover:bg-rose-50"
+                        className="p-1.5 text-[#627299] hover:text-[#F87171] rounded-lg hover:bg-rose-500/10 transition-colors"
                         title="Cancel Report"
                       >
                         <Trash2 className="w-4 h-4" />
@@ -220,19 +214,19 @@ export const MyReportsPage: React.FC = () => {
           </div>
 
           {/* Found Reports Section */}
-          <div className="bg-surface-container-lowest border border-outline-variant rounded-2xl overflow-hidden shadow-sm">
-            <div className="p-4 bg-surface-container-low border-b border-outline-variant flex items-center justify-between">
-              <span className="font-bold text-sm text-on-surface">
+          <div className="bg-[#151D32] border border-[#29324C] rounded-3xl overflow-hidden shadow-2xl">
+            <div className="p-4 bg-[#1B2540] border-b border-[#29324C] flex items-center justify-between">
+              <span className="font-bold text-sm text-[#F5F7FF]">
                 Found Items Reported by Me ({foundReports.length})
               </span>
-              <span className="text-[11px] text-outline">
+              <span className="text-[11px] text-[#A7B2CE]">
                 Property awaiting pickup or deposited at Campus Custody
               </span>
             </div>
 
-            <div className="divide-y divide-outline-variant/60">
+            <div className="divide-y divide-[#29324C]">
               {foundReports.length === 0 ? (
-                <div className="text-center py-8 text-xs text-outline">
+                <div className="text-center py-8 text-xs text-[#A7B2CE]">
                   You have not logged any found items.
                 </div>
               ) : (
@@ -244,21 +238,21 @@ export const MyReportsPage: React.FC = () => {
                     <div className="space-y-1.5 min-w-0">
                       <div className="flex items-center gap-2">
                         <StatusBadge status={item.status} size="sm" />
-                        <span className="text-xs font-mono font-bold text-primary">
+                        <span className="text-xs font-mono font-bold text-[#8B5CF6]">
                           #{item.id}
                         </span>
-                        <span className="text-[11px] text-outline">
+                        <span className="text-[11px] text-[#A7B2CE]">
                           Found: {item.date}
                         </span>
                       </div>
-                      <h2 className="font-bold text-sm text-on-surface">{item.title}</h2>
-                      <div className="text-xs text-on-surface-variant flex items-center gap-1">
-                        <MapPin className="w-3.5 h-3.5 text-outline shrink-0" />
+                      <h2 className="font-bold text-sm text-[#F5F7FF]">{item.title}</h2>
+                      <div className="text-xs text-[#A7B2CE] flex items-center gap-1">
+                        <MapPin className="w-3.5 h-3.5 text-[#22D3EE] shrink-0" />
                         <span>
                           {item.building} — {item.specificLocation}
                         </span>
                       </div>
-                      <div className="text-[11px] text-secondary font-medium">
+                      <div className="text-[11px] text-[#22D3EE] font-medium">
                         {item.isHandedToStaff
                           ? `Deposited with Campus Custody (${item.custodyLocker || 'Admin Block Rm 104'})`
                           : 'Currently in reporter possession (Awaiting physical intake)'}
@@ -268,13 +262,13 @@ export const MyReportsPage: React.FC = () => {
                     <div className="flex items-center gap-2 shrink-0">
                       <button
                         onClick={() => setSelectedItemForDetails(item)}
-                        className="px-3 py-1.5 border border-outline-variant hover:bg-surface-container text-xs font-semibold rounded-xl"
+                        className="px-3 py-1.5 border border-[#29324C] hover:bg-[#1B2540] text-[#F5F7FF] text-xs font-semibold rounded-xl transition-colors"
                       >
                         Details
                       </button>
                       <button
                         onClick={() => setConfirmDeleteId(item.id)}
-                        className="p-1.5 text-outline hover:text-rose-600 rounded-lg hover:bg-rose-50"
+                        className="p-1.5 text-[#627299] hover:text-[#F87171] rounded-lg hover:bg-rose-500/10 transition-colors"
                         title="Cancel Report"
                       >
                         <Trash2 className="w-4 h-4" />
@@ -292,28 +286,28 @@ export const MyReportsPage: React.FC = () => {
       {activeTab === 'claims' && (
         <div className="space-y-6">
           {evidenceSuccess && (
-            <div className="p-3 bg-emerald-50 border border-emerald-300 text-emerald-950 text-xs rounded-xl flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+            <div className="p-3 bg-[#34D399]/15 border border-[#34D399]/30 text-[#6EE7B7] text-xs rounded-xl flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 text-[#34D399] shrink-0" />
               <span>{evidenceSuccess}</span>
             </div>
           )}
 
-          <div className="bg-surface-container-lowest border border-outline-variant rounded-2xl overflow-hidden shadow-sm">
-            <div className="p-4 bg-surface-container-low border-b border-outline-variant flex items-center justify-between">
-              <span className="font-bold text-sm text-on-surface">
+          <div className="bg-[#151D32] border border-[#29324C] rounded-3xl overflow-hidden shadow-2xl">
+            <div className="p-4 bg-[#1B2540] border-b border-[#29324C] flex items-center justify-between">
+              <span className="font-bold text-sm text-[#F5F7FF]">
                 Ownership Verification Claims ({userClaims.length})
               </span>
-              <span className="text-[11px] text-outline">
+              <span className="text-[11px] text-[#A7B2CE]">
                 Inspected by Security Custody Desk (Admin Block Rm 104)
               </span>
             </div>
 
-            <div className="divide-y divide-outline-variant/60">
+            <div className="divide-y divide-[#29324C]">
               {userClaims.length === 0 ? (
                 <div className="text-center py-12 space-y-2">
-                  <ShieldCheck className="w-10 h-10 text-outline mx-auto opacity-40" />
-                  <p className="text-xs font-bold text-on-surface">No ownership claims submitted</p>
-                  <p className="text-xs text-on-surface-variant">
+                  <ShieldCheck className="w-10 h-10 text-[#627299] mx-auto opacity-40" />
+                  <p className="text-xs font-bold text-[#F5F7FF]">No ownership claims submitted</p>
+                  <p className="text-xs text-[#A7B2CE]">
                     When you identify your item in the repository, initiate a claim to begin verification.
                   </p>
                 </div>
@@ -323,47 +317,47 @@ export const MyReportsPage: React.FC = () => {
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
                         <StatusBadge status={claim.status} />
-                        <span className="text-xs font-mono font-bold text-primary">
+                        <span className="text-xs font-mono font-bold text-[#8B5CF6]">
                           {claim.id}
                         </span>
-                        <span className="text-xs text-outline">
+                        <span className="text-xs text-[#A7B2CE]">
                           Submitted {new Date(claim.createdAt).toLocaleDateString()}
                         </span>
                       </div>
 
                       {claim.handoverToken && (
-                        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-primary/10 border border-primary/20 text-xs font-mono font-bold text-primary">
+                        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-[#8B5CF6]/15 border border-[#8B5CF6]/30 text-xs font-mono font-bold text-[#C4B5FD]">
                           <span>Token:</span>
-                          <span className="text-sm">{claim.handoverToken}</span>
+                          <span className="text-sm text-[#22D3EE]">{claim.handoverToken}</span>
                         </div>
                       )}
                     </div>
 
                     <div>
-                      <h2 className="text-base font-bold text-on-surface">{claim.itemTitle}</h2>
-                      <div className="text-xs text-on-surface-variant mt-0.5">
+                      <h2 className="text-base font-bold text-[#F5F7FF]">{claim.itemTitle}</h2>
+                      <div className="text-xs text-[#A7B2CE] mt-0.5">
                         Category: {claim.itemCategory} • Location: {claim.itemLocation}
                       </div>
                     </div>
 
                     {/* Timeline stepper */}
-                    <div className="bg-surface-container-low p-4 rounded-xl border border-outline-variant/60 space-y-2">
-                      <div className="text-xs font-bold text-on-surface">Verification Timeline:</div>
-                      <div className="space-y-2 text-xs">
+                    <div className="bg-[#1B2540] p-4 rounded-2xl border border-[#29324C] space-y-2">
+                      <div className="text-xs font-bold text-[#F5F7FF]">Verification Timeline:</div>
+                      <div className="space-y-2.5 text-xs">
                         {claim.timeline.map((event, idx) => (
                           <div key={idx} className="flex items-start gap-2.5">
-                            <span className="w-2 h-2 rounded-full bg-primary mt-1.5 shrink-0" />
+                            <span className="w-2 h-2 rounded-full bg-[#8B5CF6] mt-1.5 shrink-0 shadow-[0_0_6px_rgba(139,92,246,0.8)]" />
                             <div className="flex-1">
                               <div className="flex items-center justify-between">
-                                <span className="font-semibold text-on-surface">{event.title}</span>
-                                <span className="text-[10px] text-outline">
+                                <span className="font-semibold text-[#F5F7FF]">{event.title}</span>
+                                <span className="text-[10px] text-[#A7B2CE] font-mono">
                                   {new Date(event.timestamp).toLocaleTimeString([], {
                                     hour: '2-digit',
                                     minute: '2-digit',
                                   })}
                                 </span>
                               </div>
-                              <p className="text-on-surface-variant text-[11px]">{event.note}</p>
+                              <p className="text-[#A7B2CE] text-[11px]">{event.note}</p>
                             </div>
                           </div>
                         ))}
@@ -372,12 +366,12 @@ export const MyReportsPage: React.FC = () => {
 
                     {/* Additional Evidence requested banner */}
                     {claim.status === 'evidence_requested' && (
-                      <div className="p-4 bg-orange-50 border border-orange-200 rounded-xl space-y-2">
-                        <div className="text-xs font-bold text-orange-950 flex items-center gap-1.5">
-                          <AlertCircle className="w-4 h-4 text-orange-600" />
+                      <div className="p-4 bg-[#FB923C]/15 border border-[#FB923C]/35 rounded-2xl space-y-2">
+                        <div className="text-xs font-bold text-[#FB923C] flex items-center gap-1.5">
+                          <AlertCircle className="w-4 h-4 text-[#FB923C]" />
                           <span>Staff Requested Additional Identifying Details</span>
                         </div>
-                        <p className="text-xs text-orange-900 leading-relaxed">
+                        <p className="text-xs text-[#FDBA74] leading-relaxed">
                           The custody guard requires further proof before approving handover: "
                           {claim.reviewerNotes || 'Please describe any engravings or accessories.'}"
                         </p>
@@ -391,22 +385,22 @@ export const MyReportsPage: React.FC = () => {
                                 if (evidenceError) setEvidenceError(null);
                               }}
                               placeholder="Provide additional identifying information..."
-                              className="w-full p-2.5 text-xs bg-white border border-orange-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-orange-500"
+                              className="w-full p-2.5 text-xs bg-[#151D32] border border-[#FB923C]/40 rounded-xl text-[#F5F7FF] placeholder:text-[#627299] focus:outline-none focus:ring-1 focus:ring-[#FB923C]"
                             />
                             {evidenceError && (
-                              <div className="p-2 rounded-lg bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-center gap-1.5">
+                              <div className="p-2 rounded-lg bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs flex items-center gap-1.5">
                                 <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                                 <span>{evidenceError}</span>
                               </div>
                             )}
                             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                              <span className="text-[10px] text-orange-950/70">
+                              <span className="text-[10px] text-[#A7B2CE]">
                                 Demo submission: updates verification timeline and persists locally in browser storage.
                               </span>
                               <div className="flex gap-2 shrink-0">
                                 <button
                                   onClick={() => handleEvidenceSubmit(claim.id)}
-                                  className="px-3 py-1.5 bg-orange-700 hover:bg-orange-800 text-white text-xs font-semibold rounded-lg transition-colors"
+                                  className="px-3 py-1.5 bg-[#FB923C] hover:bg-[#F97316] text-white text-xs font-semibold rounded-lg transition-colors shadow-sm"
                                 >
                                   Submit Response
                                 </button>
@@ -415,7 +409,7 @@ export const MyReportsPage: React.FC = () => {
                                     setEvidenceResponseClaimId(null);
                                     setEvidenceError(null);
                                   }}
-                                  className="px-3 py-1.5 border border-orange-300 text-xs rounded-lg hover:bg-orange-100 transition-colors"
+                                  className="px-3 py-1.5 border border-[#29324C] text-[#F5F7FF] text-xs rounded-lg hover:bg-[#1B2540] transition-colors"
                                 >
                                   Cancel
                                 </button>
@@ -428,7 +422,7 @@ export const MyReportsPage: React.FC = () => {
                               setEvidenceResponseClaimId(claim.id);
                               setEvidenceError(null);
                             }}
-                            className="px-3 py-1.5 bg-orange-700 text-white text-xs font-semibold rounded-lg hover:bg-orange-800 transition-colors"
+                            className="px-3 py-1.5 bg-[#FB923C] text-white text-xs font-semibold rounded-xl hover:bg-[#F97316] transition-colors shadow-sm"
                           >
                             Provide Additional Details
                           </button>
@@ -438,14 +432,14 @@ export const MyReportsPage: React.FC = () => {
 
                     {/* Approved pickup instructions */}
                     {claim.status === 'approved' && (
-                      <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                      <div className="p-4 bg-[#34D399]/15 border border-[#34D399]/35 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <div className="space-y-1">
-                          <div className="text-xs font-bold text-emerald-950 flex items-center gap-1.5">
-                            <CheckCircle2 className="w-4 h-4 text-emerald-700" />
+                          <div className="text-xs font-bold text-[#34D399] flex items-center gap-1.5">
+                            <CheckCircle2 className="w-4 h-4 text-[#34D399]" />
                             <span>Claim Verified &amp; Approved for Physical Collection</span>
                           </div>
-                          <p className="text-xs text-emerald-900">
-                            Present Token <strong className="font-mono">{claim.handoverToken}</strong>{' '}
+                          <p className="text-xs text-[#A7F3D0]">
+                            Present Token <strong className="font-mono text-[#22D3EE]">{claim.handoverToken}</strong>{' '}
                             along with your Student ID card at Admin Block Room 104 (
                             {claim.custodyLocker || 'Locker #14B'}).
                           </p>
@@ -453,7 +447,7 @@ export const MyReportsPage: React.FC = () => {
 
                         <Link
                           to="/staff"
-                          className="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold rounded-xl shrink-0 transition-colors"
+                          className="px-4 py-2 bg-[#34D399] hover:bg-emerald-500 text-slate-950 font-bold text-xs rounded-xl shrink-0 transition-colors shadow-md"
                         >
                           Simulate Staff Return
                         </Link>
@@ -462,13 +456,13 @@ export const MyReportsPage: React.FC = () => {
 
                     {/* Returned / Voucher */}
                     {claim.status === 'returned' && (
-                      <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between">
+                      <div className="p-4 bg-[#1B2540] border border-[#29324C] rounded-2xl flex items-center justify-between">
                         <div className="space-y-0.5">
-                          <span className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-                            <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                          <span className="text-xs font-bold text-[#F5F7FF] flex items-center gap-1.5">
+                            <CheckCircle2 className="w-4 h-4 text-[#34D399]" />
                             Item Handover Completed &amp; Reunited
                           </span>
-                          <span className="text-[11px] text-slate-500">
+                          <span className="text-[11px] text-[#A7B2CE]">
                             Physical return verified and logged in campus custody records.
                           </span>
                         </div>
@@ -476,9 +470,9 @@ export const MyReportsPage: React.FC = () => {
                         {receipts.length > 0 && (
                           <button
                             onClick={() => setSelectedReceipt(receipts[0])}
-                            className="px-3 py-1.5 bg-surface-container-lowest border border-outline-variant hover:bg-surface-container text-xs font-semibold rounded-xl flex items-center gap-1 text-primary"
+                            className="px-3 py-1.5 bg-[#151D32] border border-[#29324C] hover:bg-[#222D4D] text-xs font-semibold rounded-xl flex items-center gap-1.5 text-[#22D3EE] transition-colors"
                           >
-                            <Receipt className="w-3.5 h-3.5" /> View Receipt
+                            <Receipt className="w-3.5 h-3.5 text-[#8B5CF6]" /> View Receipt
                           </button>
                         )}
                       </div>
@@ -493,22 +487,22 @@ export const MyReportsPage: React.FC = () => {
 
       {/* Confirmation Dialog for Delete/Cancel */}
       {confirmDeleteId && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-surface-container-lowest border border-outline-variant rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-4">
-            <h3 className="font-bold text-base text-on-surface">Cancel this report?</h3>
-            <p className="text-xs text-on-surface-variant leading-relaxed">
+        <div className="fixed inset-0 z-50 bg-[#0B1020]/80 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-[#151D32] border border-[#29324C] rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-4">
+            <h3 className="font-bold text-base text-[#F5F7FF]">Cancel this report?</h3>
+            <p className="text-xs text-[#A7B2CE] leading-relaxed">
               Are you sure you want to remove report #{confirmDeleteId}? This will remove it from search listings and matching algorithms.
             </p>
             <div className="flex items-center justify-end gap-2 pt-2">
               <button
                 onClick={() => setConfirmDeleteId(null)}
-                className="px-3 py-1.5 border border-outline-variant rounded-lg text-xs font-semibold"
+                className="px-3 py-1.5 border border-[#29324C] text-[#F5F7FF] rounded-lg text-xs font-semibold hover:bg-[#1B2540] transition-colors"
               >
                 Keep Report
               </button>
               <button
                 onClick={() => handleDeleteReport(confirmDeleteId)}
-                className="px-3 py-1.5 bg-rose-600 hover:bg-rose-700 text-white rounded-lg text-xs font-semibold"
+                className="px-3 py-1.5 bg-[#F87171] hover:bg-rose-600 text-white rounded-lg text-xs font-semibold transition-colors"
               >
                 Yes, Cancel Report
               </button>

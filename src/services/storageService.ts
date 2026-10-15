@@ -1,4 +1,4 @@
-import { User, ItemReport, Claim, NotificationItem, HandoverReceipt } from '../types';
+import { User, ItemReport, Claim, NotificationItem, HandoverReceipt, AdminInvitation } from '../types';
 import { DEMO_USERS, INITIAL_ITEMS, INITIAL_CLAIMS, INITIAL_NOTIFICATIONS } from '../data/mockData';
 
 const STORAGE_KEYS = {
@@ -8,6 +8,7 @@ const STORAGE_KEYS = {
   CLAIMS: 'campuslost_claims_v1',
   NOTIFICATIONS: 'campuslost_notifications_v1',
   RECEIPTS: 'campuslost_receipts_v1',
+  ADMIN_INVITATIONS: 'campuslost_admin_invitations_v1',
 };
 
 export const storageService = {
@@ -150,6 +151,40 @@ export const storageService = {
     localStorage.setItem(STORAGE_KEYS.RECEIPTS, JSON.stringify(receipts));
   },
 
+  getAdminInvitations(): AdminInvitation[] {
+    const raw = localStorage.getItem(STORAGE_KEYS.ADMIN_INVITATIONS);
+    if (!raw) return [];
+    try {
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  },
+
+  saveAdminInvitations(invites: AdminInvitation[]): void {
+    localStorage.setItem(STORAGE_KEYS.ADMIN_INVITATIONS, JSON.stringify(invites));
+  },
+
+  addAdminInvitation(invite: AdminInvitation): void {
+    const current = this.getAdminInvitations();
+    this.saveAdminInvitations([invite, ...current]);
+  },
+
+  consumeAdminInvitation(codeHash: string, email: string): boolean {
+    const invites = this.getAdminInvitations();
+    const index = invites.findIndex((i) => i.codeHash === codeHash && !i.isUsed);
+    if (index === -1) return false;
+    invites[index] = {
+      ...invites[index],
+      isUsed: true,
+      usedByEmail: email,
+      usedAt: new Date().toISOString(),
+    };
+    this.saveAdminInvitations(invites);
+    return true;
+  },
+
   resetToDefaultData(): void {
     localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(DEMO_USERS));
     localStorage.setItem(STORAGE_KEYS.CURRENT_USER, JSON.stringify(DEMO_USERS[0]));
@@ -157,5 +192,6 @@ export const storageService = {
     localStorage.setItem(STORAGE_KEYS.CLAIMS, JSON.stringify(INITIAL_CLAIMS));
     localStorage.setItem(STORAGE_KEYS.NOTIFICATIONS, JSON.stringify(INITIAL_NOTIFICATIONS));
     localStorage.removeItem(STORAGE_KEYS.RECEIPTS);
+    localStorage.removeItem(STORAGE_KEYS.ADMIN_INVITATIONS);
   },
 };

@@ -6,13 +6,6 @@ import {
   Upload,
   Lock,
   CheckCircle,
-  AlertCircle,
-  ShieldCheck,
-  Building,
-  Calendar,
-  Clock,
-  Sparkles,
-  X,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { ItemCategory, CampusBuilding, ItemType } from '../types';
@@ -162,16 +155,16 @@ export const ReportPage: React.FC = () => {
     <div className="max-w-3xl mx-auto space-y-6 pb-16">
       {/* Page Title */}
       <div className="text-center space-y-1">
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-on-surface">
+        <h1 className="text-2xl sm:text-3xl font-extrabold text-[#F5F7FF]">
           Campus Item Intake &amp; Notification Portal
         </h1>
-        <p className="text-xs sm:text-sm text-on-surface-variant">
+        <p className="text-xs sm:text-sm text-[#A7B2CE]">
           Official record logging for Easwari Engineering College Property Custody Division.
         </p>
       </div>
 
       {/* Mode Switcher Toggle */}
-      <div className="bg-surface-container-lowest border border-outline-variant rounded-2xl p-2 flex gap-2 shadow-sm">
+      <div className="bg-[#151D32] border border-[#29324C] rounded-2xl p-2 flex gap-2 shadow-2xl">
         <button
           type="button"
           onClick={() => {
@@ -180,8 +173,8 @@ export const ReportPage: React.FC = () => {
           }}
           className={`flex-1 py-3 px-4 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all ${
             mode === 'lost'
-              ? 'bg-primary-container text-on-primary shadow-sm'
-              : 'text-on-surface-variant hover:bg-surface-container hover:text-on-surface'
+              ? 'bg-[#8B5CF6] text-white shadow-md shadow-violet-950/40'
+              : 'text-[#A7B2CE] hover:bg-[#1B2540] hover:text-[#F5F7FF]'
           }`}
         >
           <Search className="w-4 h-4" />
@@ -196,8 +189,8 @@ export const ReportPage: React.FC = () => {
           }}
           className={`flex-1 py-3 px-4 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all ${
             mode === 'found'
-              ? 'bg-primary-container text-on-primary shadow-sm'
-              : 'text-on-surface-variant hover:bg-surface-container hover:text-on-surface'
+              ? 'bg-[#8B5CF6] text-white shadow-md shadow-violet-950/40'
+              : 'text-[#A7B2CE] hover:bg-[#1B2540] hover:text-[#F5F7FF]'
           }`}
         >
           <Package className="w-4 h-4" />
@@ -207,27 +200,27 @@ export const ReportPage: React.FC = () => {
 
       {/* Success Notification Banner */}
       {submittedNotice && (
-        <div className="bg-emerald-50 border border-emerald-300 rounded-2xl p-6 space-y-3 animate-in fade-in zoom-in-95">
-          <div className="flex items-center gap-2 text-emerald-900 font-bold text-base">
-            <CheckCircle className="w-6 h-6 text-emerald-600" />
-            <span>
+        <div className="bg-[#34D399]/15 border border-[#34D399]/30 rounded-2xl p-6 space-y-3 animate-in fade-in zoom-in-95">
+          <div className="flex items-center gap-2 text-[#34D399] font-bold text-base">
+            <CheckCircle className="w-6 h-6 text-[#34D399]" />
+            <span className="text-[#F5F7FF]">
               {submittedNotice.type === 'lost' ? 'Lost Item Report' : 'Found Item Record'} Published!
             </span>
           </div>
-          <p className="text-xs text-emerald-950 leading-relaxed">
+          <p className="text-xs text-[#CFFAFE] leading-relaxed">
             Your report has been logged under reference{' '}
-            <strong className="font-mono text-emerald-900">{submittedNotice.id}</strong>. The Smart Match Engine will cross-reference this report with all campus records.
+            <strong className="font-mono text-[#22D3EE]">{submittedNotice.id}</strong>. The Smart Match Engine will cross-reference this report with all campus records.
           </p>
           <div className="pt-2 flex flex-wrap gap-2">
             <button
               onClick={() => navigate('/smart-match')}
-              className="px-4 py-2 bg-emerald-700 text-white text-xs font-semibold rounded-xl hover:bg-emerald-800 transition-colors"
+              className="px-4 py-2 bg-[#8B5CF6] text-white text-xs font-semibold rounded-xl hover:bg-[#7C3AED] transition-colors shadow-md shadow-violet-950/30"
             >
               Check Smart Match Center
             </button>
             <button
               onClick={() => navigate('/my-reports')}
-              className="px-4 py-2 border border-emerald-300 text-emerald-900 text-xs font-semibold rounded-xl hover:bg-emerald-100 transition-colors"
+              className="px-4 py-2 border border-[#29324C] text-[#F5F7FF] text-xs font-semibold rounded-xl hover:bg-[#1B2540] transition-colors"
             >
               View in My Reports
             </button>
@@ -240,7 +233,7 @@ export const ReportPage: React.FC = () => {
                 setSpecificLocation('');
                 setImagePreview(null);
               }}
-              className="px-4 py-2 text-emerald-800 text-xs font-semibold hover:underline"
+              className="px-4 py-2 text-[#22D3EE] text-xs font-semibold hover:underline"
             >
               Log Another Item
             </button>
@@ -251,20 +244,20 @@ export const ReportPage: React.FC = () => {
       {/* Form Container */}
       <form
         onSubmit={handleSubmit}
-        className="bg-surface-container-lowest border border-outline-variant rounded-2xl p-6 sm:p-8 shadow-sm space-y-8"
+        className="bg-[#151D32] border border-[#29324C] rounded-3xl p-6 sm:p-8 shadow-2xl space-y-8"
       >
         {/* Section 1: Taxonomy */}
         <div className="space-y-4">
-          <div className="border-b border-outline-variant/60 pb-2">
-            <h2 className="font-bold text-sm text-on-surface">1. Item Taxonomy &amp; Details</h2>
-            <p className="text-[11px] text-on-surface-variant">
+          <div className="border-b border-[#29324C] pb-2">
+            <h2 className="font-bold text-sm text-[#F5F7FF]">1. Item Taxonomy &amp; Details</h2>
+            <p className="text-[11px] text-[#A7B2CE]">
               Classify the physical characteristics of the {mode} property.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-on-surface mb-1">
+              <label className="block text-xs font-semibold text-[#F5F7FF] mb-1">
                 Item Title / Designation *
               </label>
               <input
@@ -273,21 +266,21 @@ export const ReportPage: React.FC = () => {
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="e.g. Casio Scientific Calculator fx-991CW"
-                className={`w-full h-11 px-3.5 bg-surface-container-lowest border rounded-xl text-xs text-on-surface focus:border-primary focus:ring-1 focus:ring-primary ${
-                  errors.title ? 'border-rose-400' : 'border-outline-variant'
+                className={`w-full h-11 px-3.5 bg-[#1B2540] border rounded-xl text-xs text-[#F5F7FF] placeholder:text-[#627299] focus:border-[#8B5CF6] focus:ring-1 focus:ring-[#8B5CF6] transition-all ${
+                  errors.title ? 'border-rose-500' : 'border-[#29324C]'
                 }`}
               />
-              {errors.title && <span className="text-[11px] text-rose-600">{errors.title}</span>}
+              {errors.title && <span className="text-[11px] text-rose-400">{errors.title}</span>}
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-on-surface mb-1">
+              <label className="block text-xs font-semibold text-[#F5F7FF] mb-1">
                 Primary Category *
               </label>
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value as ItemCategory)}
-                className="w-full h-11 px-3 bg-surface-container-lowest border border-outline-variant rounded-xl text-xs text-on-surface focus:border-primary"
+                className="w-full h-11 px-3 bg-[#1B2540] border border-[#29324C] rounded-xl text-xs text-[#F5F7FF] focus:border-[#8B5CF6] transition-all"
               >
                 {categories.map((c) => (
                   <option key={c} value={c}>
@@ -300,7 +293,7 @@ export const ReportPage: React.FC = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-on-surface mb-1">
+              <label className="block text-xs font-semibold text-[#F5F7FF] mb-1">
                 Brand or Manufacturer
               </label>
               <input
@@ -308,12 +301,12 @@ export const ReportPage: React.FC = () => {
                 value={brand}
                 onChange={(e) => setBrand(e.target.value)}
                 placeholder="e.g. Casio, Boat, Apple, Wildcraft, Decathlon"
-                className="w-full h-11 px-3.5 bg-surface-container-lowest border border-outline-variant rounded-xl text-xs text-on-surface focus:border-primary"
+                className="w-full h-11 px-3.5 bg-[#1B2540] border border-[#29324C] rounded-xl text-xs text-[#F5F7FF] placeholder:text-[#627299] focus:border-[#8B5CF6] transition-all"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-on-surface mb-1">
+              <label className="block text-xs font-semibold text-[#F5F7FF] mb-1">
                 Subcategory / Model Variant
               </label>
               <input
@@ -321,14 +314,14 @@ export const ReportPage: React.FC = () => {
                 value={subcategory}
                 onChange={(e) => setSubcategory(e.target.value)}
                 placeholder="e.g. fx-991CW ClassWiz / 750ml Flask"
-                className="w-full h-11 px-3.5 bg-surface-container-lowest border border-outline-variant rounded-xl text-xs text-on-surface focus:border-primary"
+                className="w-full h-11 px-3.5 bg-[#1B2540] border border-[#29324C] rounded-xl text-xs text-[#F5F7FF] placeholder:text-[#627299] focus:border-[#8B5CF6] transition-all"
               />
             </div>
           </div>
 
           {/* Color Tags */}
           <div>
-            <label className="block text-xs font-semibold text-on-surface mb-1">
+            <label className="block text-xs font-semibold text-[#F5F7FF] mb-1">
               Color Palette Tags
             </label>
             <div className="flex flex-wrap gap-2 pt-1">
@@ -339,10 +332,10 @@ export const ReportPage: React.FC = () => {
                     key={c}
                     type="button"
                     onClick={() => toggleColor(c)}
-                    className={`px-3 py-1 rounded-lg border text-xs font-medium transition-all ${
+                    className={`px-3 py-1.5 rounded-lg border text-xs font-medium transition-all ${
                       isSelected
-                        ? 'bg-primary-container text-on-primary border-primary-container shadow-sm'
-                        : 'bg-surface-container-low text-on-surface-variant border-outline-variant hover:bg-surface-container'
+                        ? 'bg-[#8B5CF6] text-white border-[#8B5CF6] shadow-sm'
+                        : 'bg-[#1B2540] text-[#A7B2CE] border-[#29324C] hover:bg-[#222D4D] hover:text-[#F5F7FF]'
                     }`}
                   >
                     {c}
@@ -355,22 +348,22 @@ export const ReportPage: React.FC = () => {
 
         {/* Section 2: Campus Coordinates */}
         <div className="space-y-4">
-          <div className="border-b border-outline-variant/60 pb-2">
-            <h2 className="font-bold text-sm text-on-surface">2. Campus Geographic Coordinates</h2>
-            <p className="text-[11px] text-on-surface-variant">
+          <div className="border-b border-[#29324C] pb-2">
+            <h2 className="font-bold text-sm text-[#F5F7FF]">2. Campus Geographic Coordinates</h2>
+            <p className="text-[11px] text-[#A7B2CE]">
               Specify the location and timing where the item was {mode}.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-on-surface mb-1">
+              <label className="block text-xs font-semibold text-[#F5F7FF] mb-1">
                 Campus Facility / Building *
               </label>
               <select
                 value={building}
                 onChange={(e) => setBuilding(e.target.value as CampusBuilding)}
-                className="w-full h-11 px-3 bg-surface-container-lowest border border-outline-variant rounded-xl text-xs text-on-surface focus:border-primary"
+                className="w-full h-11 px-3 bg-[#1B2540] border border-[#29324C] rounded-xl text-xs text-[#F5F7FF] focus:border-[#8B5CF6] transition-all"
               >
                 {buildings.map((b) => (
                   <option key={b} value={b}>
@@ -381,7 +374,7 @@ export const ReportPage: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-on-surface mb-1">
+              <label className="block text-xs font-semibold text-[#F5F7FF] mb-1">
                 Specific Room / Floor / Landmark *
               </label>
               <input
@@ -390,19 +383,19 @@ export const ReportPage: React.FC = () => {
                 value={specificLocation}
                 onChange={(e) => setSpecificLocation(e.target.value)}
                 placeholder="e.g. Audi 2, Row F Seat 14 or CAD Lab 2"
-                className={`w-full h-11 px-3.5 bg-surface-container-lowest border rounded-xl text-xs text-on-surface focus:border-primary ${
-                  errors.specificLocation ? 'border-rose-400' : 'border-outline-variant'
+                className={`w-full h-11 px-3.5 bg-[#1B2540] border rounded-xl text-xs text-[#F5F7FF] placeholder:text-[#627299] focus:border-[#8B5CF6] transition-all ${
+                  errors.specificLocation ? 'border-rose-500' : 'border-[#29324C]'
                 }`}
               />
               {errors.specificLocation && (
-                <span className="text-[11px] text-rose-600">{errors.specificLocation}</span>
+                <span className="text-[11px] text-rose-400">{errors.specificLocation}</span>
               )}
             </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-on-surface mb-1">
+              <label className="block text-xs font-semibold text-[#F5F7FF] mb-1">
                 Date of {mode === 'lost' ? 'Loss' : 'Discovery'} *
               </label>
               <input
@@ -410,18 +403,18 @@ export const ReportPage: React.FC = () => {
                 required
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
-                className="w-full h-11 px-3.5 bg-surface-container-lowest border border-outline-variant rounded-xl text-xs text-on-surface focus:border-primary"
+                className="w-full h-11 px-3.5 bg-[#1B2540] border border-[#29324C] rounded-xl text-xs text-[#F5F7FF] focus:border-[#8B5CF6] transition-all"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-on-surface mb-1">
+              <label className="block text-xs font-semibold text-[#F5F7FF] mb-1">
                 Approximate Time Window
               </label>
               <select
                 value={timeWindow}
                 onChange={(e) => setTimeWindow(e.target.value)}
-                className="w-full h-11 px-3 bg-surface-container-lowest border border-outline-variant rounded-xl text-xs text-on-surface focus:border-primary"
+                className="w-full h-11 px-3 bg-[#1B2540] border border-[#29324C] rounded-xl text-xs text-[#F5F7FF] focus:border-[#8B5CF6] transition-all"
               >
                 <option>Morning (08:30 AM - 11:00 AM)</option>
                 <option>Mid-Day Lecture (11:00 AM - 01:30 PM)</option>
@@ -435,32 +428,32 @@ export const ReportPage: React.FC = () => {
 
         {/* Section 3: Staff Handover Check (ONLY for found items) */}
         {mode === 'found' && (
-          <div className="p-4 rounded-xl bg-amber-50/70 border border-amber-200 space-y-3">
+          <div className="p-4 rounded-2xl bg-[#FBBF24]/10 border border-[#FBBF24]/30 space-y-3">
             <div className="flex items-start gap-3">
               <input
                 type="checkbox"
                 id="staff-handover-checkbox"
                 checked={isHandedToStaff}
                 onChange={(e) => setIsHandedToStaff(e.target.checked)}
-                className="w-4 h-4 mt-1 rounded text-primary focus:ring-primary"
+                className="w-4 h-4 mt-1 rounded text-[#8B5CF6] focus:ring-[#8B5CF6] bg-[#1B2540] border-[#29324C]"
               />
               <div>
                 <label
                   htmlFor="staff-handover-checkbox"
-                  className="font-bold text-xs text-amber-950 cursor-pointer block"
+                  className="font-bold text-xs text-[#FBBF24] cursor-pointer block"
                 >
                   I have physically handed over this item to authorized college staff / security
                 </label>
-                <p className="text-[11px] text-amber-900 mt-0.5 leading-relaxed">
+                <p className="text-[11px] text-[#FDE68A] mt-0.5 leading-relaxed">
                   Clearly distinguish between an unattended item you are still holding versus one physically deposited at Admin Block Room 104 or Department Desk.
                 </p>
               </div>
             </div>
 
             {isHandedToStaff && (
-              <div className="pt-2 border-t border-amber-200/80 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div className="pt-2 border-t border-[#FBBF24]/20 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                 <div>
-                  <label className="block font-semibold text-amber-950 mb-1">
+                  <label className="block font-semibold text-[#FBBF24] mb-1">
                     Staff Deposit Location / Desk
                   </label>
                   <input
@@ -468,7 +461,7 @@ export const ReportPage: React.FC = () => {
                     value={custodyLocker}
                     onChange={(e) => setCustodyLocker(e.target.value)}
                     placeholder="e.g. Admin Block Rm 104 or Security Guard Ext 404"
-                    className="w-full h-9 px-3 bg-white border border-amber-300 rounded-lg text-xs"
+                    className="w-full h-9 px-3 bg-[#151D32] border border-[#FBBF24]/40 rounded-lg text-xs text-[#F5F7FF] placeholder:text-[#627299] focus:border-[#FBBF24]"
                   />
                 </div>
               </div>
@@ -478,17 +471,17 @@ export const ReportPage: React.FC = () => {
 
         {/* Section 4: Public vs Confidential Evidence */}
         <div className="space-y-4">
-          <div className="border-b border-outline-variant/60 pb-2">
-            <h2 className="font-bold text-sm text-on-surface">
+          <div className="border-b border-[#29324C] pb-2">
+            <h2 className="font-bold text-sm text-[#F5F7FF]">
               3. Verification Evidence &amp; Secret Markers
             </h2>
-            <p className="text-[11px] text-on-surface-variant">
+            <p className="text-[11px] text-[#A7B2CE]">
               Separate public visible descriptions from secret markers to prevent false claims.
             </p>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-on-surface mb-1">
+            <label className="block text-xs font-semibold text-[#F5F7FF] mb-1">
               Public Description (Visible on campus repository) *
             </label>
             <textarea
@@ -497,22 +490,22 @@ export const ReportPage: React.FC = () => {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="General appearance, brand color, broad location, case cover. Do NOT include secret identifying codes here..."
-              className={`w-full px-3.5 py-2.5 bg-surface-container-lowest border rounded-xl text-xs text-on-surface focus:border-primary ${
-                errors.description ? 'border-rose-400' : 'border-outline-variant'
+              className={`w-full px-3.5 py-2.5 bg-[#1B2540] border rounded-xl text-xs text-[#F5F7FF] placeholder:text-[#627299] focus:border-[#8B5CF6] transition-all ${
+                errors.description ? 'border-rose-500' : 'border-[#29324C]'
               }`}
             />
             {errors.description && (
-              <span className="text-[11px] text-rose-600">{errors.description}</span>
+              <span className="text-[11px] text-rose-400">{errors.description}</span>
             )}
           </div>
 
           {/* Confidential identifying detail */}
-          <div className="p-4 rounded-xl bg-surface-container-low border border-primary-container/30 space-y-2">
-            <div className="flex items-center gap-2 text-xs font-bold text-primary">
-              <Lock className="w-4 h-4" />
+          <div className="p-4 rounded-2xl bg-[#8B5CF6]/10 border border-[#8B5CF6]/30 space-y-2">
+            <div className="flex items-center gap-2 text-xs font-bold text-[#C4B5FD]">
+              <Lock className="w-4 h-4 text-[#8B5CF6]" />
               <span>Private Identifying Clue / Secret Proof * (Anti-Fraud Protection)</span>
             </div>
-            <p className="text-[11px] text-on-surface-variant leading-relaxed">
+            <p className="text-[11px] text-[#A7B2CE] leading-relaxed">
               <strong>Strictly Confidential:</strong> Never displayed on public search feeds. Solely used by custody officers during verification.
             </p>
             <input
@@ -521,21 +514,21 @@ export const ReportPage: React.FC = () => {
               value={privateProof}
               onChange={(e) => setPrivateProof(e.target.value)}
               placeholder="e.g. Blue vinyl sticker inside battery lid / Specific scratch on bottom right / Serial code ends in 4018"
-              className={`w-full h-11 px-3.5 bg-surface-container-lowest border rounded-xl text-xs text-on-surface focus:border-primary ${
-                errors.privateProof ? 'border-rose-400' : 'border-outline-variant'
+              className={`w-full h-11 px-3.5 bg-[#1B2540] border rounded-xl text-xs text-[#F5F7FF] placeholder:text-[#627299] focus:border-[#8B5CF6] transition-all ${
+                errors.privateProof ? 'border-rose-500' : 'border-[#29324C]'
               }`}
             />
             {errors.privateProof && (
-              <span className="text-[11px] text-rose-600">{errors.privateProof}</span>
+              <span className="text-[11px] text-rose-400">{errors.privateProof}</span>
             )}
           </div>
 
           {/* Photo upload */}
           <div>
-            <label className="block text-xs font-semibold text-on-surface mb-1">
+            <label className="block text-xs font-semibold text-[#F5F7FF] mb-1">
               Photo Evidence / Reference Image (Optional)
             </label>
-            <div className="border-2 border-dashed border-outline-variant rounded-2xl p-6 text-center hover:border-primary transition-colors bg-surface-container-low relative">
+            <div className="border-2 border-dashed border-[#29324C] rounded-2xl p-6 text-center hover:border-[#8B5CF6] transition-colors bg-[#1B2540] relative">
               <input
                 type="file"
                 accept="image/*"
@@ -547,15 +540,15 @@ export const ReportPage: React.FC = () => {
                   <img
                     src={imagePreview}
                     alt="Preview"
-                    className="w-32 h-32 object-cover rounded-xl mx-auto border border-outline-variant"
+                    className="w-32 h-32 object-cover rounded-xl mx-auto border border-[#29324C]"
                   />
-                  <div className="text-xs text-primary font-semibold">Image selected. Click to replace.</div>
+                  <div className="text-xs text-[#22D3EE] font-semibold">Image selected. Click to replace.</div>
                 </div>
               ) : (
                 <div className="space-y-1">
-                  <Upload className="w-8 h-8 text-outline mx-auto" />
-                  <div className="text-xs font-bold text-on-surface">Click to select photo or drag here</div>
-                  <div className="text-[10px] text-outline">PNG, JPG, or WEBP up to 10MB</div>
+                  <Upload className="w-8 h-8 text-[#627299] mx-auto" />
+                  <div className="text-xs font-bold text-[#F5F7FF]">Click to select photo or drag here</div>
+                  <div className="text-[10px] text-[#A7B2CE]">PNG, JPG, or WEBP up to 10MB</div>
                 </div>
               )}
             </div>
@@ -563,11 +556,11 @@ export const ReportPage: React.FC = () => {
         </div>
 
         {/* Submit Bar */}
-        <div className="pt-4 border-t border-outline-variant/60 flex items-center justify-between">
+        <div className="pt-4 border-t border-[#29324C] flex items-center justify-between">
           <button
             type="button"
             onClick={() => navigate('/dashboard')}
-            className="px-5 py-2.5 rounded-xl border border-outline-variant text-on-surface text-xs font-semibold hover:bg-surface-container transition-colors"
+            className="px-5 py-2.5 rounded-xl border border-[#29324C] text-[#F5F7FF] text-xs font-semibold hover:bg-[#1B2540] transition-colors"
           >
             Cancel
           </button>
@@ -575,7 +568,7 @@ export const ReportPage: React.FC = () => {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="px-6 py-2.5 rounded-xl bg-primary-container hover:bg-primary text-on-primary text-xs font-bold shadow-sm flex items-center gap-2 transition-all disabled:opacity-50"
+            className="px-6 py-2.5 rounded-xl bg-[#8B5CF6] hover:bg-[#7C3AED] text-white text-xs font-bold shadow-md shadow-violet-950/40 flex items-center gap-2 transition-all disabled:opacity-50 active:scale-[0.98]"
           >
             <CheckCircle className="w-4 h-4" />
             <span>

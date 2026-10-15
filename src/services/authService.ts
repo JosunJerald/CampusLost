@@ -1,6 +1,7 @@
-import { User, UserRole } from '../types';
+import { User, UserRole, AdminInvitation } from '../types';
 import { storageService } from './storageService';
 import { DEMO_USERS } from '../data/mockData';
+import { sha256, generateSecureAdminInviteCode } from '../utils/crypto';
 
 export interface AuthResponse {
   success: boolean;
@@ -140,6 +141,238 @@ export const authService = {
       success: true,
       user: newUser,
       message: 'Registration successful! Demonstration account created and signed in.',
+    };
+  },
+
+  registerStaff(data: {
+    name: string;
+    email: string;
+    staffId: string;
+    department: string;
+    designation: string;
+    password: string;
+    phone?: string;
+  }): AuthResponse {
+    const trimmedName = data.name.trim();
+    const trimmedEmail = data.email.trim().toLowerCase();
+    const trimmedStaffId = data.staffId.trim().toUpperCase();
+    const trimmedDept = data.department.trim();
+    const trimmedDesig = data.designation.trim();
+    const trimmedPassword = (data.password || '').trim();
+
+    // 1. Required fields
+    if (!trimmedName || !trimmedEmail || !trimmedStaffId || !trimmedDept || !trimmedDesig) {
+      return {
+        success: false,
+        message: 'Please fill in all required fields (Full Name, College Email, Staff ID, Department, and Designation).',
+      };
+    }
+
+    // 2. Email format
+    if (!EMAIL_REGEX.test(trimmedEmail)) {
+      return {
+        success: false,
+        message: 'Please enter a valid institutional email address.',
+      };
+    }
+
+    // 3. Password length
+    if (!trimmedPassword || trimmedPassword.length < 6) {
+      return {
+        success: false,
+        message: 'Demonstration password must be at least 6 characters.',
+      };
+    }
+
+    // 4. Duplicate checks
+    const users = storageService.getUsers();
+    if (users.some((u) => u.email.toLowerCase() === trimmedEmail)) {
+      return {
+        success: false,
+        message: 'An account with this institutional email already exists. Please sign in.',
+      };
+    }
+
+    if (users.some((u) => u.staffId && u.staffId.toUpperCase() === trimmedStaffId)) {
+      return {
+        success: false,
+        message: `An account with Staff ID "${trimmedStaffId}" is already registered. Please verify your employee ID.`,
+      };
+    }
+
+    // 5. Create Staff User
+    const newStaff: User = {
+      id: `usr-staff-${Date.now()}`,
+      name: trimmedName,
+      email: trimmedEmail,
+      role: 'staff',
+      department: trimmedDept || 'Campus Security & Property Custody Division',
+      staffId: trimmedStaffId,
+      designation: trimmedDesig,
+      phone: (data.phone || '').trim() || '+91 44 4392 3004',
+      demoPassword: trimmedPassword,
+      notificationPreferences: {
+        email: true,
+        inApp: true,
+        matchAlerts: true,
+        claimUpdates: true,
+      },
+    };
+
+    const updated = [...users, newStaff];
+    storageService.saveUsers(updated);
+
+    return {
+      success: true,
+      user: newStaff,
+      message: `Staff registration successful! Demonstration custody account created for ${trimmedName}. You can now sign in with your credentials.`,
+    };
+  },
+
+  async registerAdmin(data: {
+    name: string;
+    email: string;
+    adminId: string;
+    password: string;
+    inviteCode: string;
+    department?: string;
+  }): Promise<AuthResponse> {
+    const trimmedName = data.name.trim();
+    const trimmedEmail = data.email.trim().toLowerCase();
+    const trimmedAdminId = data.adminId.trim().toUpperCase();
+    const trimmedPassword = (data.password || '').trim();
+    const trimmedInvite = (data.inviteCode || '').trim();
+
+    // 1. Required fields
+    if (!trimmedName || !trimmedEmail || !trimmedAdminId || !trimmedInvite) {
+      return {
+        success: false,
+        message: 'Please complete all required fields including Administrator ID and Admin Invitation Code.',
+      };
+    }
+
+    // 2. Email format
+    if (!EMAIL_REGEX.test(trimmedEmail)) {
+      return {
+        success: false,
+        message: 'Please enter a valid institutional email address.',
+      };
+    }
+
+    // 3. Password length
+    if (!trimmedPassword || trimmedPassword.length < 6) {
+      return {
+        success: false,
+        message: 'Administrator password must be at least 6 characters.',
+      };
+    }
+
+    // 4. Duplicate checks
+    const users = storageService.getUsers();
+    if (users.some((u) => u.email.toLowerCase() === trimmedEmail)) {
+      return {
+        success: false,
+        message: 'An account with this institutional email already exists. Please sign in.',
+      };
+    }
+
+    if (users.some((u) => (u.adminId && u.adminId.toUpperCase() === trimmedAdminId) || (u.staffId && u.staffId.toUpperCase() === trimmedAdminId))) {
+      return {
+        success: false,
+        message: `An account with Administrator ID "${trimmedAdminId}" is already registered.`,
+      };
+    }
+
+    // 5. Cryptographic Invitation Code Validation (SHA-256 verification without plaintext secret in code or storage)
+    const codeHash = await sha256(trimmedInvite);
+    const invites = storageService.getAdminInvitations();
+    const matchedInvite = invites.find((i) => i.codeHash === codeHash);
+
+    if (!matchedInvite) {
+      return {
+        success: false,
+        message: 'Invalid administrator invitation code. Administrator provisioning requires a verified invitation token issued by the Dean / IT Administration.',
+      };
+    }
+
+    if (matchedInvite.isUsed) {
+      return {
+        success: false,
+        message: 'This administrator invitation code has already been consumed and cannot be reused.',
+      };
+    }
+
+    if (new Date(matchedInvite.expiresAt).getTime() < Date.now()) {
+      return {
+        success: false,
+        message: 'This administrator invitation code has expired. Please request a new invitation from the Dean’s Office.',
+      };
+    }
+
+    // 6. Consume invitation token
+    storageService.consumeAdminInvitation(codeHash, trimmedEmail);
+
+    // 7. Create Admin User
+    const newAdmin: User = {
+      id: `usr-admin-${Date.now()}`,
+      name: trimmedName,
+      email: trimmedEmail,
+      role: 'admin',
+      department: (data.department || '').trim() || 'Dean Office / IT Administration',
+      staffId: trimmedAdminId,
+      adminId: trimmedAdminId,
+      designation: 'Campus Administrator',
+      phone: '+91 44 4392 3000',
+      demoPassword: trimmedPassword,
+      notificationPreferences: {
+        email: true,
+        inApp: true,
+        matchAlerts: true,
+        claimUpdates: true,
+      },
+    };
+
+    const updated = [...users, newAdmin];
+    storageService.saveUsers(updated);
+
+    return {
+      success: true,
+      user: newAdmin,
+      message: `Administrator account successfully provisioned for ${trimmedName}! Please sign in to access the Admin Console.`,
+    };
+  },
+
+  async provisionAdminInvitation(
+    adminName: string,
+    label?: string
+  ): Promise<{ success: boolean; inviteCode?: string; message: string }> {
+    const currentUser = storageService.getCurrentUser();
+    if (!currentUser || currentUser.role !== 'admin') {
+      return {
+        success: false,
+        message: 'Unauthorized: Only active administrators can provision new administrator invitations.',
+      };
+    }
+
+    const inviteCode = generateSecureAdminInviteCode();
+    const codeHash = await sha256(inviteCode);
+
+    const invite: AdminInvitation = {
+      id: `inv-${Date.now()}`,
+      codeHash,
+      createdBy: adminName,
+      createdAt: new Date().toISOString(),
+      expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(), // 7 days validity
+      isUsed: false,
+      label: label || 'Admin Provisioning Token',
+    };
+
+    storageService.addAdminInvitation(invite);
+
+    return {
+      success: true,
+      inviteCode,
+      message: 'New single-use administrator invitation code provisioned successfully.',
     };
   },
 

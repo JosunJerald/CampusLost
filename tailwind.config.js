@@ -8,53 +8,64 @@ export default {
   theme: {
     extend: {
       colors: {
-        "on-error": "#ffffff",
-        "secondary": "#4f5c8e",
-        "on-secondary-fixed": "#071747",
-        "on-secondary-container": "#435081",
-        "surface-bright": "#f8f9ff",
-        "tertiary": "#00435d",
-        "surface-dim": "#cbdbf5",
-        "surface-container": "#e5eeff",
-        "on-tertiary-container": "#88d4ff",
-        "primary-container": "#2948c7",
-        "inverse-surface": "#213145",
-        "on-primary-fixed-variant": "#1136b8",
-        "outline": "#757685",
-        "on-tertiary-fixed-variant": "#004c69",
-        "surface-container-low": "#eff4ff",
-        "on-background": "#0b1c30",
-        "on-surface": "#0b1c30",
-        "surface-container-high": "#dce9ff",
-        "tertiary-fixed-dim": "#7bd0ff",
-        "surface": "#f8f9ff",
-        "primary": "#002dad",
-        "error-container": "#ffdad6",
-        "tertiary-container": "#005c7e",
-        "on-primary-fixed": "#001257",
-        "surface-tint": "#3452d0",
-        "on-tertiary": "#ffffff",
-        "outline-variant": "#c5c5d6",
-        "secondary-fixed": "#dce1ff",
-        "background": "#f8f9ff",
-        "on-primary-container": "#bfc8ff",
-        "on-primary": "#ffffff",
-        "inverse-primary": "#b9c3ff",
-        "inverse-on-surface": "#eaf1ff",
-        "primary-fixed-dim": "#b9c3ff",
-        "tertiary-fixed": "#c4e7ff",
-        "primary-fixed": "#dde1ff",
-        "surface-container-lowest": "#ffffff",
-        "on-error-container": "#93000a",
-        "on-surface-variant": "#444654",
-        "on-tertiary-fixed": "#001e2c",
-        "error": "#ba1a1a",
-        "secondary-container": "#b7c4fd",
-        "secondary-fixed-dim": "#b7c4fd",
-        "on-secondary": "#ffffff",
-        "on-secondary-fixed-variant": "#374475",
-        "surface-variant": "#d3e4fe",
-        "surface-container-highest": "#d3e4fe"
+        // SaaS Dark Theme Colors
+        "background": "#0B1020",
+        "on-background": "#F5F7FF",
+        "surface": "#0B1020",
+        "surface-container-lowest": "#151D32", // elevated panels
+        "surface-container-low": "#1B2540",    // secondary surfaces
+        "surface-container": "#1B2540",
+        "surface-container-high": "#222D4D",
+        "surface-container-highest": "#29365C",
+        "surface-bright": "#1F2B49",
+        "surface-dim": "#0B1020",
+        "surface-variant": "#1B2540",
+        "inverse-surface": "#F5F7FF",
+        "inverse-on-surface": "#0B1020",
+
+        // Primary Accent: Vibrant Violet
+        "primary": "#8B5CF6",
+        "primary-container": "#7C3AED",
+        "on-primary": "#FFFFFF",
+        "on-primary-container": "#EDE9FE",
+        "primary-fixed": "#4C1D95",
+        "primary-fixed-dim": "#2E1065",
+        "on-primary-fixed": "#EDE9FE",
+        "on-primary-fixed-variant": "#DDD6FE",
+        "inverse-primary": "#A78BFA",
+        "surface-tint": "#8B5CF6",
+
+        // Secondary Accent: Cyan
+        "secondary": "#22D3EE",
+        "secondary-container": "#0E7490",
+        "on-secondary": "#0B1020",
+        "on-secondary-container": "#CFFAFE",
+        "secondary-fixed": "#164E63",
+        "secondary-fixed-dim": "#083344",
+        "on-secondary-fixed": "#CFFAFE",
+        "on-secondary-fixed-variant": "#A5F3FC",
+
+        // Tertiary: Cyan / Sky variant
+        "tertiary": "#06B6D4",
+        "tertiary-container": "#155E75",
+        "on-tertiary": "#0B1020",
+        "on-tertiary-container": "#E0F2FE",
+        "tertiary-fixed": "#155E75",
+        "tertiary-fixed-dim": "#083344",
+        "on-tertiary-fixed": "#CFFAFE",
+        "on-tertiary-fixed-variant": "#A5F3FC",
+
+        // Text & Borders
+        "on-surface": "#F5F7FF",         // primary text
+        "on-surface-variant": "#A7B2CE", // secondary text
+        "outline": "#627299",            // tertiary / muted text
+        "outline-variant": "#29324C",    // subtle borders
+
+        // Semantic Alerts
+        "error": "#F87171",
+        "error-container": "#450A0A",
+        "on-error": "#FFFFFF",
+        "on-error-container": "#FECACA",
       },
       fontFamily: {
         sans: ["Inter", "sans-serif"],

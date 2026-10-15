@@ -3,9 +3,30 @@
 @tailwind utilities;
 
 @layer base {
-  body {
-    @apply bg-surface text-on-surface font-sans;
+  html {
+    color-scheme: dark;
   }
+  body {
+    @apply bg-background text-on-surface font-sans antialiased;
+    background-color: #0B1020;
+    color: #F5F7FF;
+  }
+}
+
+/* Custom dark scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0B1020;
+}
+::-webkit-scrollbar-thumb {
+  background: #29324C;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3E4B70;
 }
 
 /* Print styling for official campus demonstration handover receipts */
@@ -24,5 +45,6 @@
     margin: 0;
     padding: 20px;
     background: white;
+    color: #0f172a;
   }
 }

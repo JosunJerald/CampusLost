@@ -7,86 +7,86 @@ interface StatusBadgeProps {
 }
 
 export const StatusBadge: React.FC<StatusBadgeProps> = ({ status, size = 'md' }) => {
-  let bg = 'bg-surface-container';
-  let border = 'border-outline-variant';
-  let text = 'text-on-surface';
-  let dot = 'bg-outline';
+  let bg = 'bg-[#1B2540]';
+  let border = 'border-[#29324C]';
+  let text = 'text-[#A7B2CE]';
+  let dot = 'bg-[#627299]';
   let label = status.replace(/_/g, ' ');
 
   switch (status) {
     case 'reported':
     case 'submitted':
-      bg = 'bg-blue-50';
-      border = 'border-blue-200';
-      text = 'text-blue-700';
-      dot = 'bg-blue-600';
+      bg = 'bg-[#22D3EE]/10';
+      border = 'border-[#22D3EE]/30';
+      text = 'text-[#22D3EE]';
+      dot = 'bg-[#22D3EE] shadow-[0_0_8px_rgba(34,211,238,0.5)]';
       label = status === 'submitted' ? 'Claim Submitted' : 'Reported';
       break;
 
     case 'awaiting_intake':
-      bg = 'bg-amber-50';
-      border = 'border-amber-200';
-      text = 'text-amber-800';
-      dot = 'bg-amber-500 animate-pulse';
+      bg = 'bg-[#FBBF24]/10';
+      border = 'border-[#FBBF24]/30';
+      text = 'text-[#FBBF24]';
+      dot = 'bg-[#FBBF24] animate-pulse shadow-[0_0_8px_rgba(251,191,36,0.5)]';
       label = 'Awaiting Intake';
       break;
 
     case 'in_custody':
-      bg = 'bg-emerald-50';
-      border = 'border-emerald-200';
-      text = 'text-emerald-800';
-      dot = 'bg-emerald-600';
+      bg = 'bg-[#34D399]/10';
+      border = 'border-[#34D399]/30';
+      text = 'text-[#34D399]';
+      dot = 'bg-[#34D399] shadow-[0_0_8px_rgba(52,211,153,0.5)]';
       label = 'In Campus Custody';
       break;
 
     case 'potential_match':
-      bg = 'bg-purple-50';
-      border = 'border-purple-200';
-      text = 'text-purple-800';
-      dot = 'bg-purple-600 animate-ping';
+      bg = 'bg-[#8B5CF6]/15';
+      border = 'border-[#8B5CF6]/40';
+      text = 'text-[#C4B5FD]';
+      dot = 'bg-[#8B5CF6] animate-ping shadow-[0_0_8px_rgba(139,92,246,0.6)]';
       label = 'Potential Match Found';
       break;
 
     case 'claim_pending':
     case 'under_review':
-      bg = 'bg-amber-100';
-      border = 'border-amber-300';
-      text = 'text-amber-900';
-      dot = 'bg-amber-600';
+      bg = 'bg-[#FBBF24]/15';
+      border = 'border-[#FBBF24]/40';
+      text = 'text-[#FDE68A]';
+      dot = 'bg-[#FBBF24] shadow-[0_0_8px_rgba(251,191,36,0.5)]';
       label = status === 'under_review' ? 'Under Review' : 'Claim Pending';
       break;
 
     case 'evidence_requested':
-      bg = 'bg-orange-50';
-      border = 'border-orange-200';
-      text = 'text-orange-800';
-      dot = 'bg-orange-600 animate-bounce';
+      bg = 'bg-[#FB923C]/15';
+      border = 'border-[#FB923C]/40';
+      text = 'text-[#FDBA74]';
+      dot = 'bg-[#FB923C] animate-pulse shadow-[0_0_8px_rgba(251,146,60,0.5)]';
       label = 'Evidence Requested';
       break;
 
     case 'ready_for_pickup':
     case 'approved':
-      bg = 'bg-emerald-100';
-      border = 'border-emerald-300';
-      text = 'text-emerald-900';
-      dot = 'bg-emerald-700';
+      bg = 'bg-[#34D399]/15';
+      border = 'border-[#34D399]/40';
+      text = 'text-[#6EE7B7]';
+      dot = 'bg-[#34D399] shadow-[0_0_8px_rgba(52,211,153,0.5)]';
       label = status === 'approved' ? 'Claim Approved' : 'Ready for Pickup';
       break;
 
     case 'returned':
-      bg = 'bg-slate-100';
-      border = 'border-slate-300';
-      text = 'text-slate-700';
-      dot = 'bg-slate-500';
+      bg = 'bg-[#1B2540]';
+      border = 'border-[#29324C]';
+      text = 'text-[#A7B2CE]';
+      dot = 'bg-[#627299]';
       label = 'Returned / Resolved';
       break;
 
     case 'rejected':
     case 'cancelled':
-      bg = 'bg-rose-50';
-      border = 'border-rose-200';
-      text = 'text-rose-800';
-      dot = 'bg-rose-600';
+      bg = 'bg-[#F87171]/15';
+      border = 'border-[#F87171]/35';
+      text = 'text-[#FCA5A5]';
+      dot = 'bg-[#F87171]';
       label = status === 'rejected' ? 'Claim Declined' : 'Cancelled';
       break;
   }
@@ -95,7 +95,7 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({ status, size = 'md' })
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full font-medium border ${bg} ${border} ${text} ${paddingClass} capitalize`}
+      className={`inline-flex items-center gap-1.5 rounded-full font-medium border ${bg} ${border} ${text} ${paddingClass} capitalize backdrop-blur-sm`}
     >
       <span className={`w-1.5 h-1.5 rounded-full ${dot}`} />
       {label}

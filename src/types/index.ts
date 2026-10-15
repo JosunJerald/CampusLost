@@ -8,6 +8,8 @@ export interface User {
   department: string;
   rollNumber?: string;
   staffId?: string;
+  adminId?: string;
+  designation?: string;
   phone?: string;
   avatarUrl?: string;
   demoPassword?: string;
@@ -17,6 +19,18 @@ export interface User {
     matchAlerts: boolean;
     claimUpdates: boolean;
   };
+}
+
+export interface AdminInvitation {
+  id: string;
+  codeHash: string; // SHA-256 hash of the one-time code
+  createdBy: string;
+  createdAt: string;
+  expiresAt: string;
+  isUsed: boolean;
+  usedByEmail?: string;
+  usedAt?: string;
+  label?: string;
 }
 
 export type ItemType = 'lost' | 'found';

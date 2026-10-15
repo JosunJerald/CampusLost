@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { User as UserIcon, Mail, Phone, Lock, Bell, CheckCircle, ShieldCheck, AlertCircle, LogOut } from 'lucide-react';
+import { Lock, Bell, CheckCircle, AlertCircle, LogOut } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { storageService } from '../services/storageService';
 import { authService } from '../services/authService';
@@ -119,15 +119,15 @@ export const ProfilePage: React.FC = () => {
   return (
     <div className="max-w-2xl mx-auto space-y-6 pb-16">
       <div>
-        <h1 className="text-2xl font-bold text-on-surface">Profile &amp; Settings</h1>
-        <p className="text-xs text-on-surface-variant">
+        <h1 className="text-2xl font-bold text-[#F5F7FF]">Profile &amp; Settings</h1>
+        <p className="text-xs text-[#A7B2CE]">
           Manage your demonstration campus credentials and recovery alert preferences.
         </p>
       </div>
 
       {savedSuccess && (
-        <div className="p-4 bg-emerald-50 border border-emerald-300 rounded-xl text-emerald-900 text-xs font-semibold flex items-center gap-2">
-          <CheckCircle className="w-4 h-4 text-emerald-600 shrink-0" />
+        <div className="p-4 bg-[#34D399]/15 border border-[#34D399]/30 rounded-2xl text-[#6EE7B7] text-xs font-semibold flex items-center gap-2">
+          <CheckCircle className="w-4 h-4 text-[#34D399] shrink-0" />
           <span>Profile preferences updated successfully in browser storage!</span>
         </div>
       )}
@@ -135,36 +135,36 @@ export const ProfilePage: React.FC = () => {
       {/* User Information Card */}
       <form
         onSubmit={handleSaveProfile}
-        className="bg-surface-container-lowest border border-outline-variant rounded-2xl p-6 sm:p-8 shadow-sm space-y-6"
+        className="bg-[#151D32] border border-[#29324C] rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6"
       >
-        <div className="flex items-center gap-4 pb-4 border-b border-outline-variant/60">
-          <div className="w-16 h-16 rounded-2xl bg-primary-container text-on-primary flex items-center justify-center font-bold text-xl shadow-sm">
+        <div className="flex items-center gap-4 pb-4 border-b border-[#29324C]">
+          <div className="w-16 h-16 rounded-2xl bg-[#8B5CF6] text-white flex items-center justify-center font-bold text-xl shadow-lg shadow-violet-950/50">
             {name.substring(0, 2).toUpperCase()}
           </div>
           <div>
-            <h2 className="text-base font-bold text-on-surface">{currentUser.name}</h2>
-            <p className="text-xs text-primary font-semibold capitalize">
+            <h2 className="text-base font-bold text-[#F5F7FF]">{currentUser.name}</h2>
+            <p className="text-xs text-[#22D3EE] font-semibold capitalize">
               {currentUser.role} Demonstration Identity
             </p>
-            <p className="text-[11px] text-outline mt-0.5">{currentUser.email}</p>
+            <p className="text-[11px] text-[#A7B2CE] mt-0.5">{currentUser.email}</p>
           </div>
         </div>
 
         <div className="space-y-4 text-xs">
           <div>
-            <label className="block font-semibold text-on-surface mb-1">Display Name *</label>
+            <label className="block font-semibold text-[#F5F7FF] mb-1">Display Name *</label>
             <input
               type="text"
               required
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full h-10 px-3 bg-surface-container-low border border-outline-variant rounded-xl focus:border-primary text-xs"
+              className="w-full h-10 px-3 bg-[#1B2540] border border-[#29324C] rounded-xl focus:border-[#8B5CF6] text-xs text-[#F5F7FF] transition-all"
             />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block font-semibold text-on-surface mb-1">
+              <label className="block font-semibold text-[#F5F7FF] mb-1">
                 Academic Department *
               </label>
               <input
@@ -172,12 +172,12 @@ export const ProfilePage: React.FC = () => {
                 required
                 value={department}
                 onChange={(e) => setDepartment(e.target.value)}
-                className="w-full h-10 px-3 bg-surface-container-low border border-outline-variant rounded-xl focus:border-primary text-xs"
+                className="w-full h-10 px-3 bg-[#1B2540] border border-[#29324C] rounded-xl focus:border-[#8B5CF6] text-xs text-[#F5F7FF] transition-all"
               />
             </div>
 
             <div>
-              <label className="block font-semibold text-on-surface mb-1">
+              <label className="block font-semibold text-[#F5F7FF] mb-1">
                 Roll Number / Staff ID
               </label>
               <input
@@ -185,13 +185,13 @@ export const ProfilePage: React.FC = () => {
                 value={rollNumber}
                 onChange={(e) => setRollNumber(e.target.value)}
                 placeholder="310622104018"
-                className="w-full h-10 px-3 bg-surface-container-low border border-outline-variant rounded-xl focus:border-primary text-xs font-mono"
+                className="w-full h-10 px-3 bg-[#1B2540] border border-[#29324C] rounded-xl focus:border-[#8B5CF6] text-xs font-mono text-[#F5F7FF] transition-all"
               />
             </div>
           </div>
 
           <div>
-            <label className="block font-semibold text-on-surface mb-1">
+            <label className="block font-semibold text-[#F5F7FF] mb-1">
               Contact Phone (Simulated)
             </label>
             <input
@@ -199,34 +199,34 @@ export const ProfilePage: React.FC = () => {
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="+91 98402 •••••"
-              className="w-full h-10 px-3 bg-surface-container-low border border-outline-variant rounded-xl focus:border-primary text-xs"
+              className="w-full h-10 px-3 bg-[#1B2540] border border-[#29324C] rounded-xl focus:border-[#8B5CF6] text-xs text-[#F5F7FF] transition-all"
             />
           </div>
         </div>
 
         {/* Notifications preferences */}
-        <div className="pt-4 border-t border-outline-variant/60 space-y-3">
-          <div className="flex items-center gap-2 font-bold text-xs text-on-surface">
-            <Bell className="w-4 h-4 text-primary" />
+        <div className="pt-4 border-t border-[#29324C] space-y-3">
+          <div className="flex items-center gap-2 font-bold text-xs text-[#F5F7FF]">
+            <Bell className="w-4 h-4 text-[#8B5CF6]" />
             <span>Notification &amp; Match Alerts</span>
           </div>
 
-          <label className="flex items-center gap-3 cursor-pointer text-xs">
+          <label className="flex items-center gap-3 cursor-pointer text-xs text-[#A7B2CE]">
             <input
               type="checkbox"
               checked={notifMatch}
               onChange={(e) => setNotifMatch(e.target.checked)}
-              className="w-4 h-4 rounded text-primary focus:ring-primary"
+              className="w-4 h-4 rounded text-[#8B5CF6] focus:ring-[#8B5CF6] bg-[#1B2540] border-[#29324C]"
             />
             <span>Receive in-app alerts when potential Smart Matches exceed 70% threshold</span>
           </label>
 
-          <label className="flex items-center gap-3 cursor-pointer text-xs">
+          <label className="flex items-center gap-3 cursor-pointer text-xs text-[#A7B2CE]">
             <input
               type="checkbox"
               checked={notifClaim}
               onChange={(e) => setNotifClaim(e.target.checked)}
-              className="w-4 h-4 rounded text-primary focus:ring-primary"
+              className="w-4 h-4 rounded text-[#8B5CF6] focus:ring-[#8B5CF6] bg-[#1B2540] border-[#29324C]"
             />
             <span>Receive status updates and evidence requests regarding submitted claims</span>
           </label>
@@ -235,7 +235,7 @@ export const ProfilePage: React.FC = () => {
         <div className="pt-2 flex justify-end">
           <button
             type="submit"
-            className="px-5 py-2.5 bg-primary-container hover:bg-primary text-on-primary text-xs font-bold rounded-xl shadow-sm transition-all"
+            className="px-5 py-2.5 bg-[#8B5CF6] hover:bg-[#7C3AED] text-white text-xs font-bold rounded-xl shadow-md shadow-violet-950/40 transition-all active:scale-[0.98]"
           >
             Save Profile Settings
           </button>
@@ -243,19 +243,19 @@ export const ProfilePage: React.FC = () => {
       </form>
 
       {/* Password Management Card */}
-      <div className="bg-surface-container-lowest border border-outline-variant rounded-2xl p-6 shadow-sm space-y-4">
+      <div className="bg-[#151D32] border border-[#29324C] rounded-3xl p-6 sm:p-8 shadow-2xl space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <h3 className="font-bold text-sm text-on-surface flex items-center gap-2">
-              <Lock className="w-4 h-4 text-secondary" /> Account Password
+            <h3 className="font-bold text-sm text-[#F5F7FF] flex items-center gap-2">
+              <Lock className="w-4 h-4 text-[#22D3EE]" /> Account Password
             </h3>
-            <p className="text-xs text-on-surface-variant mt-0.5">
+            <p className="text-xs text-[#A7B2CE] mt-0.5">
               Simulated credential settings stored in browser localStorage.
             </p>
           </div>
           <button
             onClick={() => setShowPasswordSection(!showPasswordSection)}
-            className="px-3.5 py-1.5 border border-outline-variant hover:bg-surface-container text-xs font-semibold rounded-xl"
+            className="px-3.5 py-1.5 border border-[#29324C] hover:bg-[#1B2540] text-[#F5F7FF] text-xs font-semibold rounded-xl transition-colors"
           >
             {showPasswordSection ? 'Hide' : 'Change Password'}
           </button>
@@ -263,49 +263,49 @@ export const ProfilePage: React.FC = () => {
 
         {passwordMsg && (
           <div
-            className={`p-3 rounded-xl text-xs flex items-center gap-2 ${
+            className={`p-3.5 rounded-xl text-xs flex items-center gap-2 ${
               passwordMsg.isError
-                ? 'bg-rose-50 border border-rose-200 text-rose-800'
-                : 'bg-emerald-50 border border-emerald-200 text-emerald-900'
+                ? 'bg-rose-500/15 border border-rose-500/30 text-rose-300'
+                : 'bg-[#34D399]/15 border border-[#34D399]/30 text-[#6EE7B7]'
             }`}
           >
             {passwordMsg.isError ? (
-              <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />
+              <AlertCircle className="w-4 h-4 shrink-0 text-rose-400" />
             ) : (
-              <CheckCircle className="w-4 h-4 shrink-0 text-emerald-600" />
+              <CheckCircle className="w-4 h-4 shrink-0 text-[#34D399]" />
             )}
             <span>{passwordMsg.text}</span>
           </div>
         )}
 
         {showPasswordSection && (
-          <form onSubmit={handlePasswordChange} className="pt-3 border-t border-outline-variant/60 space-y-3 text-xs">
+          <form onSubmit={handlePasswordChange} className="pt-3 border-t border-[#29324C] space-y-3 text-xs">
             <div>
-              <label className="block font-semibold mb-1">Current Demonstration Password *</label>
+              <label className="block font-semibold text-[#F5F7FF] mb-1">Current Demonstration Password *</label>
               <input
                 type="password"
                 required
                 value={currentPassword}
                 onChange={(e) => setCurrentPassword(e.target.value)}
                 placeholder="Enter current password"
-                className="w-full h-9 px-3 bg-surface-container-low border border-outline-variant rounded-xl"
+                className="w-full h-10 px-3 bg-[#1B2540] border border-[#29324C] rounded-xl text-xs text-[#F5F7FF] placeholder:text-[#627299] focus:border-[#8B5CF6]"
               />
             </div>
             <div>
-              <label className="block font-semibold mb-1">New Demonstration Password</label>
+              <label className="block font-semibold text-[#F5F7FF] mb-1">New Demonstration Password *</label>
               <input
                 type="password"
                 required
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
                 placeholder="Enter at least 6 characters"
-                className="w-full h-9 px-3 bg-surface-container-low border border-outline-variant rounded-xl"
+                className="w-full h-10 px-3 bg-[#1B2540] border border-[#29324C] rounded-xl text-xs text-[#F5F7FF] placeholder:text-[#627299] focus:border-[#8B5CF6]"
               />
             </div>
             <div className="flex justify-end pt-1">
               <button
                 type="submit"
-                className="px-4 py-2 bg-primary-container hover:bg-primary text-on-primary text-xs font-bold rounded-xl transition-all"
+                className="px-4 py-2 bg-[#8B5CF6] hover:bg-[#7C3AED] text-white text-xs font-bold rounded-xl shadow-md shadow-violet-950/40 transition-all"
               >
                 Update Password
               </button>
@@ -315,16 +315,16 @@ export const ProfilePage: React.FC = () => {
       </div>
 
       {/* Session Card */}
-      <div className="bg-surface-container-lowest border border-outline-variant rounded-2xl p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-[#151D32] border border-[#29324C] rounded-3xl p-6 shadow-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h3 className="font-bold text-sm text-on-surface">Active Demonstration Session</h3>
-          <p className="text-xs text-on-surface-variant mt-0.5">
+          <h3 className="font-bold text-sm text-[#F5F7FF]">Active Demonstration Session</h3>
+          <p className="text-xs text-[#A7B2CE] mt-0.5">
             Signed in as {currentUser.name} ({currentUser.email}).
           </p>
         </div>
         <button
           onClick={handleLogout}
-          className="px-4 py-2 bg-rose-50 border border-rose-200 hover:bg-rose-100 text-rose-700 font-semibold text-xs rounded-xl flex items-center gap-1.5 self-start sm:self-auto transition-colors"
+          className="px-4 py-2 bg-rose-500/10 border border-rose-500/30 hover:bg-rose-500/20 text-rose-300 font-semibold text-xs rounded-xl flex items-center gap-1.5 self-start sm:self-auto transition-colors"
         >
           <LogOut className="w-4 h-4" />
           <span>Sign Out</span>

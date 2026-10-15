@@ -2,9 +2,7 @@ import React, { useState, useMemo, useEffect } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import {
   Search,
-  Filter,
   X,
-  SlidersHorizontal,
   ArrowUpDown,
   RotateCcw,
   PackageOpen,
@@ -13,7 +11,7 @@ import { useApp } from '../context/AppContext';
 import { ItemCard } from '../components/ItemCard';
 import { ItemDetailModal } from '../components/ItemDetailModal';
 import { ClaimModal } from '../components/ClaimModal';
-import { ItemReport, ItemCategory, CampusBuilding, ItemStatus } from '../types';
+import { ItemReport, ItemCategory, CampusBuilding } from '../types';
 
 export const SearchPage: React.FC = () => {
   const { items, currentUser } = useApp();
@@ -166,19 +164,19 @@ export const SearchPage: React.FC = () => {
   return (
     <div className="space-y-6 pb-12">
       {/* FILTER PANEL */}
-      <section className="bg-surface-container-lowest border border-outline-variant rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
+      <section className="bg-[#151D32] border border-[#29324C] rounded-3xl p-5 sm:p-6 shadow-2xl space-y-5">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
-            <h1 className="text-xl sm:text-2xl font-bold text-on-surface">
+            <h1 className="text-xl sm:text-2xl font-bold text-[#F5F7FF]">
               Browse Active Campus Repository
             </h1>
-            <p className="text-xs text-on-surface-variant mt-0.5">
+            <p className="text-xs text-[#A7B2CE] mt-0.5">
               Live physical inventory managed under Easwari Engineering College Campus Custody protocol.
             </p>
           </div>
 
           {/* Type Toggle: All / Lost / Found */}
-          <div className="inline-flex p-1 bg-surface-container rounded-xl text-xs font-semibold border border-outline-variant/40 shrink-0">
+          <div className="inline-flex p-1 bg-[#1B2540] rounded-xl text-xs font-semibold border border-[#29324C] shrink-0">
             <button
               onClick={() => {
                 setTypeFilter('all');
@@ -186,8 +184,8 @@ export const SearchPage: React.FC = () => {
               }}
               className={`px-4 py-2 rounded-lg transition-all ${
                 typeFilter === 'all'
-                  ? 'bg-surface-container-lowest text-primary font-bold shadow-sm'
-                  : 'text-on-surface-variant hover:text-on-surface'
+                  ? 'bg-[#8B5CF6] text-white font-bold shadow-md shadow-violet-950/40'
+                  : 'text-[#A7B2CE] hover:text-[#F5F7FF]'
               }`}
             >
               All Items ({totalCount})
@@ -199,8 +197,8 @@ export const SearchPage: React.FC = () => {
               }}
               className={`px-4 py-2 rounded-lg transition-all ${
                 typeFilter === 'lost'
-                  ? 'bg-surface-container-lowest text-primary font-bold shadow-sm'
-                  : 'text-on-surface-variant hover:text-on-surface'
+                  ? 'bg-[#8B5CF6] text-white font-bold shadow-md shadow-violet-950/40'
+                  : 'text-[#A7B2CE] hover:text-[#F5F7FF]'
               }`}
             >
               Lost Only ({lostCount})
@@ -212,8 +210,8 @@ export const SearchPage: React.FC = () => {
               }}
               className={`px-4 py-2 rounded-lg transition-all ${
                 typeFilter === 'found'
-                  ? 'bg-surface-container-lowest text-primary font-bold shadow-sm'
-                  : 'text-on-surface-variant hover:text-on-surface'
+                  ? 'bg-[#8B5CF6] text-white font-bold shadow-md shadow-violet-950/40'
+                  : 'text-[#A7B2CE] hover:text-[#F5F7FF]'
               }`}
             >
               Found &amp; In Custody ({foundCount})
@@ -223,7 +221,7 @@ export const SearchPage: React.FC = () => {
 
         {/* Live Search Input Bar */}
         <div className="relative">
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-outline w-4 h-4" />
+          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#627299] w-4 h-4" />
           <input
             type="text"
             value={searchQuery}
@@ -232,12 +230,12 @@ export const SearchPage: React.FC = () => {
               setPage(1);
             }}
             placeholder="Search keywords, item title, brand (e.g. Casio, Boat), room, or reference ID..."
-            className="w-full h-11 pl-10 pr-10 bg-surface-container-low border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary rounded-xl text-xs text-on-surface placeholder:text-outline"
+            className="w-full h-11 pl-10 pr-10 bg-[#1B2540] border border-[#29324C] focus:border-[#8B5CF6] focus:ring-1 focus:ring-[#8B5CF6] rounded-xl text-xs text-[#F5F7FF] placeholder:text-[#627299] transition-all"
           />
           {searchQuery && (
             <button
               onClick={() => setSearchQuery('')}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-outline hover:text-on-surface"
+              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#627299] hover:text-[#F5F7FF]"
             >
               <X className="w-4 h-4" />
             </button>
@@ -248,7 +246,7 @@ export const SearchPage: React.FC = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 pt-1">
           {/* Category */}
           <div>
-            <label className="block text-[11px] font-semibold text-on-surface-variant mb-1">
+            <label className="block text-[11px] font-semibold text-[#A7B2CE] mb-1">
               Item Category
             </label>
             <select
@@ -257,7 +255,7 @@ export const SearchPage: React.FC = () => {
                 setCategoryFilter(e.target.value);
                 setPage(1);
               }}
-              className="w-full h-9 bg-surface-container-low border border-outline-variant rounded-xl px-2.5 text-xs text-on-surface focus:border-primary"
+              className="w-full h-9 bg-[#1B2540] border border-[#29324C] rounded-xl px-2.5 text-xs text-[#F5F7FF] focus:border-[#8B5CF6]"
             >
               <option value="all">All Categories</option>
               {categories.map((c) => (
@@ -270,7 +268,7 @@ export const SearchPage: React.FC = () => {
 
           {/* Building / Zone */}
           <div>
-            <label className="block text-[11px] font-semibold text-on-surface-variant mb-1">
+            <label className="block text-[11px] font-semibold text-[#A7B2CE] mb-1">
               Campus Building / Zone
             </label>
             <select
@@ -279,7 +277,7 @@ export const SearchPage: React.FC = () => {
                 setBuildingFilter(e.target.value);
                 setPage(1);
               }}
-              className="w-full h-9 bg-surface-container-low border border-outline-variant rounded-xl px-2.5 text-xs text-on-surface focus:border-primary"
+              className="w-full h-9 bg-[#1B2540] border border-[#29324C] rounded-xl px-2.5 text-xs text-[#F5F7FF] focus:border-[#8B5CF6]"
             >
               <option value="all">All Campus Locations</option>
               {buildings.map((b) => (
@@ -292,7 +290,7 @@ export const SearchPage: React.FC = () => {
 
           {/* Date Window */}
           <div>
-            <label className="block text-[11px] font-semibold text-on-surface-variant mb-1">
+            <label className="block text-[11px] font-semibold text-[#A7B2CE] mb-1">
               Reported Date Window
             </label>
             <select
@@ -301,7 +299,7 @@ export const SearchPage: React.FC = () => {
                 setDateFilter(e.target.value);
                 setPage(1);
               }}
-              className="w-full h-9 bg-surface-container-low border border-outline-variant rounded-xl px-2.5 text-xs text-on-surface focus:border-primary"
+              className="w-full h-9 bg-[#1B2540] border border-[#29324C] rounded-xl px-2.5 text-xs text-[#F5F7FF] focus:border-[#8B5CF6]"
             >
               <option value="all">All Dates</option>
               <option value="24h">Past 24 Hours</option>
@@ -312,7 +310,7 @@ export const SearchPage: React.FC = () => {
 
           {/* Custody Status */}
           <div>
-            <label className="block text-[11px] font-semibold text-on-surface-variant mb-1">
+            <label className="block text-[11px] font-semibold text-[#A7B2CE] mb-1">
               Custody Status
             </label>
             <select
@@ -321,7 +319,7 @@ export const SearchPage: React.FC = () => {
                 setStatusFilter(e.target.value);
                 setPage(1);
               }}
-              className="w-full h-9 bg-surface-container-low border border-outline-variant rounded-xl px-2.5 text-xs text-on-surface focus:border-primary"
+              className="w-full h-9 bg-[#1B2540] border border-[#29324C] rounded-xl px-2.5 text-xs text-[#F5F7FF] focus:border-[#8B5CF6]"
             >
               <option value="all">All Active Statuses</option>
               <option value="in_custody">In Campus Custody</option>
@@ -336,16 +334,16 @@ export const SearchPage: React.FC = () => {
         </div>
 
         {/* Filter bar summary & clear button */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-outline-variant/60 text-xs">
-          <div className="flex items-center gap-2 text-on-surface-variant">
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#29324C] text-xs">
+          <div className="flex items-center gap-2 text-[#A7B2CE]">
             <span>
-              Showing <strong>{filteredItems.length}</strong> matching item
+              Showing <strong className="text-[#F5F7FF]">{filteredItems.length}</strong> matching item
               {filteredItems.length === 1 ? '' : 's'}
             </span>
             {hasActiveFilters && (
               <button
                 onClick={handleClearFilters}
-                className="text-primary hover:underline font-semibold flex items-center gap-1 ml-2"
+                className="text-[#8B5CF6] hover:text-[#A78BFA] hover:underline font-semibold flex items-center gap-1 ml-2"
               >
                 <RotateCcw className="w-3 h-3" /> Clear all filters
               </button>
@@ -354,13 +352,13 @@ export const SearchPage: React.FC = () => {
 
           {/* Sort By Dropdown */}
           <div className="flex items-center gap-2">
-            <span className="text-outline flex items-center gap-1">
-              <ArrowUpDown className="w-3 h-3" /> Sort by:
+            <span className="text-[#A7B2CE] flex items-center gap-1">
+              <ArrowUpDown className="w-3 h-3 text-[#22D3EE]" /> Sort by:
             </span>
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as any)}
-              className="h-8 bg-surface-container-low border border-outline-variant rounded-lg px-2 text-xs text-on-surface font-semibold"
+              className="h-8 bg-[#1B2540] border border-[#29324C] rounded-lg px-2 text-xs text-[#F5F7FF] font-semibold focus:border-[#8B5CF6]"
             >
               <option value="newest">Recently Reported</option>
               <option value="oldest">Oldest First</option>
@@ -372,20 +370,20 @@ export const SearchPage: React.FC = () => {
 
       {/* ITEMS REPOSITORY GRID */}
       {filteredItems.length === 0 ? (
-        <section className="bg-surface-container-lowest border border-outline-variant rounded-2xl p-12 text-center space-y-4">
-          <div className="w-16 h-16 rounded-2xl bg-surface-container text-outline flex items-center justify-center mx-auto">
+        <section className="bg-[#151D32] border border-[#29324C] rounded-3xl p-12 text-center space-y-4 shadow-2xl">
+          <div className="w-16 h-16 rounded-2xl bg-[#1B2540] border border-[#29324C] text-[#22D3EE] flex items-center justify-center mx-auto">
             <PackageOpen className="w-8 h-8" />
           </div>
           <div className="space-y-1">
-            <h3 className="font-bold text-base text-on-surface">No matching campus items found</h3>
-            <p className="text-xs text-on-surface-variant max-w-md mx-auto">
+            <h3 className="font-bold text-base text-[#F5F7FF]">No matching campus items found</h3>
+            <p className="text-xs text-[#A7B2CE] max-w-md mx-auto">
               We couldn't find any items matching your active search terms and filter criteria. Try adjusting your filters or submit a new report.
             </p>
           </div>
           {hasActiveFilters && (
             <button
               onClick={handleClearFilters}
-              className="px-4 py-2 bg-primary-container text-on-primary text-xs font-semibold rounded-xl hover:bg-primary transition-colors"
+              className="px-5 py-2.5 bg-[#8B5CF6] hover:bg-[#7C3AED] text-white text-xs font-semibold rounded-xl shadow-md shadow-violet-950/40 transition-colors"
             >
               Reset Search Filters
             </button>
@@ -412,7 +410,7 @@ export const SearchPage: React.FC = () => {
             <div className="text-center pt-4">
               <button
                 onClick={() => setPage((p) => p + 1)}
-                className="px-6 py-2.5 bg-surface-container hover:bg-surface-container-high text-primary font-bold text-xs rounded-xl transition-all shadow-sm"
+                className="px-6 py-2.5 bg-[#1B2540] hover:bg-[#222D4D] text-[#22D3EE] border border-[#29324C] hover:border-[#22D3EE]/40 font-bold text-xs rounded-xl transition-all shadow-md"
               >
                 Load More Items ({filteredItems.length - paginatedItems.length} remaining)
               </button>

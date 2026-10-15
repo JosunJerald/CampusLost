@@ -1,8 +1,6 @@
 import React from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
-import { InstitutionalBar } from './components/InstitutionalBar';
 import { Navbar } from './components/Navbar';
-import { Footer } from './components/Footer';
 import { ProtectedRoute } from './components/ProtectedRoute';
 
 // Pages
@@ -21,13 +19,10 @@ import { AuthPages } from './pages/AuthPages';
 export const App: React.FC = () => {
   return (
     <div className="min-h-screen flex flex-col bg-surface text-on-surface antialiased">
-      {/* 1. Context Notice Bar */}
-      <InstitutionalBar />
-
-      {/* 2. Top Header Navigation */}
+      {/* Navigation */}
       <Navbar />
 
-      {/* 3. Main Body Canvas */}
+      {/* Main Content */}
       <main className="flex-1 max-w-[1360px] w-full mx-auto p-4 md:p-8">
         <Routes>
           {/* Public Routes */}
@@ -121,9 +116,6 @@ export const App: React.FC = () => {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
-
-      {/* 4. Shared Footer */}
-      <Footer />
     </div>
   );
 };

@@ -5,25 +5,16 @@ import {
   CheckCircle,
   Clock,
   Package,
-  Layers,
   Lock,
-  FileCheck,
-  AlertCircle,
   Key,
-  Printer,
-  ChevronRight,
-  Filter,
-  CheckSquare,
-  Square,
-  AlertTriangle,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { StatusBadge } from '../components/StatusBadge';
 import { RecoveryReceiptModal } from '../components/RecoveryReceiptModal';
-import { Claim, ItemReport, HandoverReceipt } from '../types';
+import { Claim, HandoverReceipt } from '../types';
 
 export const StaffDashboardPage: React.FC = () => {
-  const { currentUser, items, updateItem, claims, updateClaim, receipts, addReceipt } = useApp();
+  const { currentUser, items, updateItem, claims, updateClaim, addReceipt } = useApp();
 
   const [activeStaffTab, setActiveStaffTab] = useState<'terminal' | 'claims' | 'inventory'>(
     'terminal'
@@ -56,9 +47,7 @@ export const StaffDashboardPage: React.FC = () => {
   const pendingClaimsQueue = claims.filter(
     (c) => c.status === 'submitted' || c.status === 'under_review' || c.status === 'evidence_requested'
   );
-  const approvedClaimsQueue = claims.filter((c) => c.status === 'approved');
   const inCustodyItems = items.filter((i) => i.status === 'in_custody' || i.status === 'ready_for_pickup');
-  const awaitingIntakeItems = items.filter((i) => i.status === 'awaiting_intake' && i.type === 'found');
 
   const handleFetchToken = () => {
     const trimmed = tokenInput.trim().toUpperCase();
@@ -184,31 +173,31 @@ export const StaffDashboardPage: React.FC = () => {
   return (
     <div className="space-y-6 pb-16">
       {/* Staff Terminal Banner Header */}
-      <section className="bg-surface-container-lowest border-2 border-primary-container/30 rounded-3xl p-6 sm:p-8 shadow-sm space-y-4">
-        <div className="flex flex-col md:flex-row md:items-center justify-between pb-6 border-b border-outline-variant gap-4">
+      <section className="bg-[#151D32] border border-[#29324C] rounded-3xl p-6 sm:p-8 shadow-2xl space-y-4">
+        <div className="flex flex-col md:flex-row md:items-center justify-between pb-6 border-b border-[#29324C] gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-xl bg-primary-container text-on-primary flex items-center justify-center font-bold shadow-sm">
+            <div className="w-12 h-12 rounded-2xl bg-[#8B5CF6] text-white flex items-center justify-center font-bold shadow-lg shadow-violet-950/50">
               <Shield className="w-6 h-6" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-xl font-bold text-on-surface">
+                <h1 className="text-xl font-bold text-[#F5F7FF]">
                   Staff Custody &amp; Handover Terminal
                 </h1>
-                <span className="bg-secondary-fixed text-primary px-2 py-0.5 rounded text-[11px] font-bold">
+                <span className="bg-[#22D3EE]/15 border border-[#22D3EE]/30 text-[#22D3EE] px-2.5 py-0.5 rounded-full text-[11px] font-bold">
                   Officer Node
                 </span>
               </div>
-              <p className="text-xs text-on-surface-variant">
+              <p className="text-xs text-[#A7B2CE] mt-0.5">
                 Admin Block Ground Floor Room 104 • Terminal Authorized:{' '}
-                <strong>{currentUser.name}</strong> ({currentUser.staffId || 'EEC-SEC-404'})
+                <strong className="text-[#F5F7FF]">{currentUser.name}</strong> ({currentUser.staffId || 'EEC-SEC-404'})
               </p>
             </div>
           </div>
 
           <div className="text-right">
-            <div className="text-[11px] text-outline font-medium">Digital Handover Session</div>
-            <div className="text-xs font-mono font-bold text-primary">SESSION #EEC-8891-LIVE</div>
+            <div className="text-[11px] text-[#A7B2CE] font-medium">Digital Handover Session</div>
+            <div className="text-xs font-mono font-bold text-[#22D3EE]">SESSION #EEC-8891-LIVE</div>
           </div>
         </div>
 
@@ -216,10 +205,10 @@ export const StaffDashboardPage: React.FC = () => {
         <div className="flex flex-wrap items-center gap-2 pt-2 text-xs font-bold">
           <button
             onClick={() => setActiveStaffTab('terminal')}
-            className={`px-4 py-2 rounded-xl transition-all flex items-center gap-2 ${
+            className={`px-4 py-2.5 rounded-xl transition-all flex items-center gap-2 ${
               activeStaffTab === 'terminal'
-                ? 'bg-primary-container text-on-primary shadow-sm'
-                : 'bg-surface-container hover:bg-surface-container-high text-on-surface'
+                ? 'bg-[#8B5CF6] text-white shadow-md shadow-violet-950/40'
+                : 'bg-[#1B2540] hover:bg-[#222D4D] text-[#A7B2CE] hover:text-[#F5F7FF] border border-[#29324C]'
             }`}
           >
             <Key className="w-4 h-4" />
@@ -228,10 +217,10 @@ export const StaffDashboardPage: React.FC = () => {
 
           <button
             onClick={() => setActiveStaffTab('claims')}
-            className={`px-4 py-2 rounded-xl transition-all flex items-center gap-2 ${
+            className={`px-4 py-2.5 rounded-xl transition-all flex items-center gap-2 ${
               activeStaffTab === 'claims'
-                ? 'bg-primary-container text-on-primary shadow-sm'
-                : 'bg-surface-container hover:bg-surface-container-high text-on-surface'
+                ? 'bg-[#8B5CF6] text-white shadow-md shadow-violet-950/40'
+                : 'bg-[#1B2540] hover:bg-[#222D4D] text-[#A7B2CE] hover:text-[#F5F7FF] border border-[#29324C]'
             }`}
           >
             <Clock className="w-4 h-4" />
@@ -240,10 +229,10 @@ export const StaffDashboardPage: React.FC = () => {
 
           <button
             onClick={() => setActiveStaffTab('inventory')}
-            className={`px-4 py-2 rounded-xl transition-all flex items-center gap-2 ${
+            className={`px-4 py-2.5 rounded-xl transition-all flex items-center gap-2 ${
               activeStaffTab === 'inventory'
-                ? 'bg-primary-container text-on-primary shadow-sm'
-                : 'bg-surface-container hover:bg-surface-container-high text-on-surface'
+                ? 'bg-[#8B5CF6] text-white shadow-md shadow-violet-950/40'
+                : 'bg-[#1B2540] hover:bg-[#222D4D] text-[#A7B2CE] hover:text-[#F5F7FF] border border-[#29324C]'
             }`}
           >
             <Package className="w-4 h-4" />
@@ -259,8 +248,8 @@ export const StaffDashboardPage: React.FC = () => {
             {/* Left 8 Cols: Token & Claimant Verification */}
             <div className="lg:col-span-8 space-y-6">
               {/* Token Input */}
-              <div className="bg-surface-container-lowest border border-outline-variant rounded-2xl p-6 shadow-sm space-y-3">
-                <label className="block text-xs font-bold text-on-surface">
+              <div className="bg-[#151D32] border border-[#29324C] rounded-3xl p-6 shadow-2xl space-y-3">
+                <label className="block text-xs font-bold text-[#F5F7FF]">
                   Enter Student Claimant Verification Token
                 </label>
                 <div className="flex gap-2">
@@ -269,79 +258,79 @@ export const StaffDashboardPage: React.FC = () => {
                     value={tokenInput}
                     onChange={(e) => setTokenInput(e.target.value)}
                     placeholder="e.g. 7729-AUTH"
-                    className="flex-1 h-12 px-4 font-mono font-bold text-base bg-surface-container-low border border-primary-container/50 rounded-xl focus:ring-2 focus:ring-primary uppercase text-primary"
+                    className="flex-1 h-12 px-4 font-mono font-bold text-base bg-[#1B2540] border border-[#29324C] rounded-xl focus:ring-2 focus:ring-[#8B5CF6] uppercase text-[#22D3EE] transition-all"
                   />
                   <button
                     onClick={handleFetchToken}
-                    className="px-6 py-2 bg-primary-container hover:bg-primary text-on-primary text-xs font-bold rounded-xl shadow-sm transition-all flex items-center gap-2"
+                    className="px-6 py-2 bg-[#8B5CF6] hover:bg-[#7C3AED] text-white text-xs font-bold rounded-xl shadow-md shadow-violet-950/40 transition-all flex items-center gap-2 active:scale-[0.98]"
                   >
                     <Search className="w-4 h-4" />
                     Fetch Claim Record
                   </button>
                 </div>
-                <p className="text-[11px] text-outline">
-                  Demonstration tokens: <strong>7729-AUTH</strong> (Aditya R. / Casio fx-991CW)
+                <p className="text-[11px] text-[#A7B2CE]">
+                  Demonstration tokens: <strong className="text-[#22D3EE]">7729-AUTH</strong> (Aditya R. / Casio fx-991CW)
                 </p>
               </div>
 
               {/* Claimant Snapshot */}
               {activeClaim && (
-                <div className="bg-surface-container-lowest border border-outline-variant rounded-2xl p-6 shadow-sm space-y-4">
-                  <div className="flex items-center justify-between pb-3 border-b border-outline-variant/60">
-                    <span className="font-bold text-sm text-on-surface">
+                <div className="bg-[#151D32] border border-[#29324C] rounded-3xl p-6 shadow-2xl space-y-4">
+                  <div className="flex items-center justify-between pb-3 border-b border-[#29324C]">
+                    <span className="font-bold text-sm text-[#F5F7FF]">
                       Verified Claimant Identity Snapshot
                     </span>
-                    <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold flex items-center gap-1">
-                      <CheckCircle className="w-3.5 h-3.5 text-emerald-600" />
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#34D399]/15 border border-[#34D399]/30 text-[#6EE7B7] text-xs font-bold flex items-center gap-1">
+                      <CheckCircle className="w-3.5 h-3.5 text-[#34D399]" />
                       Biometric Campus ID Confirmed
                     </span>
                   </div>
 
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 text-xs">
                     <div>
-                      <div className="text-[11px] text-outline font-medium">Student Name:</div>
-                      <div className="font-bold text-on-surface text-sm">
+                      <div className="text-[11px] text-[#A7B2CE] font-medium">Student Name:</div>
+                      <div className="font-bold text-[#F5F7FF] text-sm">
                         {activeClaim.claimantName}
                       </div>
                     </div>
 
                     <div>
-                      <div className="text-[11px] text-outline font-medium">Roll / Reg Number:</div>
-                      <div className="font-mono font-bold text-on-surface">
+                      <div className="text-[11px] text-[#A7B2CE] font-medium">Roll / Reg Number:</div>
+                      <div className="font-mono font-bold text-[#22D3EE]">
                         {activeClaim.claimantRoll}
                       </div>
                     </div>
 
                     <div>
-                      <div className="text-[11px] text-outline font-medium">Department &amp; Year:</div>
-                      <div className="font-bold text-on-surface">{activeClaim.claimantDept}</div>
+                      <div className="text-[11px] text-[#A7B2CE] font-medium">Department &amp; Year:</div>
+                      <div className="font-bold text-[#F5F7FF]">{activeClaim.claimantDept}</div>
                     </div>
 
                     <div>
-                      <div className="text-[11px] text-outline font-medium">College Email:</div>
-                      <div className="text-on-surface">{activeClaim.claimantEmail}</div>
+                      <div className="text-[11px] text-[#A7B2CE] font-medium">College Email:</div>
+                      <div className="text-[#A7B2CE]">{activeClaim.claimantEmail}</div>
                     </div>
 
                     <div>
-                      <div className="text-[11px] text-outline font-medium">Phone Number:</div>
-                      <div className="text-on-surface">{activeClaim.claimantPhone}</div>
+                      <div className="text-[11px] text-[#A7B2CE] font-medium">Phone Number:</div>
+                      <div className="text-[#A7B2CE]">{activeClaim.claimantPhone}</div>
                     </div>
 
                     <div>
-                      <div className="text-[11px] text-outline font-medium">Handover Locker:</div>
-                      <div className="font-bold text-primary">
+                      <div className="text-[11px] text-[#A7B2CE] font-medium">Handover Locker:</div>
+                      <div className="font-bold text-[#8B5CF6]">
                         {activeClaim.custodyLocker || 'Locker #14B'}
                       </div>
                     </div>
                   </div>
 
                   {/* Private Evidence Check */}
-                  <div className="p-3.5 bg-blue-50 border border-blue-200 rounded-xl space-y-1 text-xs">
-                    <div className="font-bold text-blue-900 flex items-center gap-1.5">
-                      <Lock className="w-3.5 h-3.5 text-blue-700" />
+                  <div className="p-3.5 bg-[#22D3EE]/10 border border-[#22D3EE]/30 rounded-xl space-y-1 text-xs">
+                    <div className="font-bold text-[#22D3EE] flex items-center gap-1.5">
+                      <Lock className="w-3.5 h-3.5 text-[#22D3EE]" />
                       Claimant Submitted Secret Evidence:
                     </div>
-                    <p className="text-blue-950 font-medium">
+                    <p className="text-[#CFFAFE] font-medium">
                       "{activeClaim.privateEvidence}"
                     </p>
                   </div>
@@ -349,42 +338,42 @@ export const StaffDashboardPage: React.FC = () => {
               )}
 
               {/* Physical Checklist for Security Officer */}
-              <div className="bg-surface-container-lowest border border-outline-variant rounded-2xl p-6 shadow-sm space-y-3">
-                <div className="font-bold text-sm text-on-surface">
+              <div className="bg-[#151D32] border border-[#29324C] rounded-3xl p-6 shadow-2xl space-y-3">
+                <div className="font-bold text-sm text-[#F5F7FF]">
                   Security Custodian Handover Checklist
                 </div>
 
                 <div className="space-y-2 text-xs">
-                  <label className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-surface-container-low cursor-pointer border border-outline-variant/40">
+                  <label className="flex items-center gap-3 p-3 rounded-xl bg-[#1B2540] hover:bg-[#222D4D] cursor-pointer border border-[#29324C] text-[#A7B2CE] hover:text-[#F5F7FF] transition-colors">
                     <input
                       type="checkbox"
                       checked={checkEvidenceVerified}
                       onChange={(e) => setCheckEvidenceVerified(e.target.checked)}
-                      className="w-4 h-4 rounded text-primary focus:ring-primary"
+                      className="w-4 h-4 rounded text-[#8B5CF6] focus:ring-[#8B5CF6] bg-[#0B1020] border-[#29324C]"
                     />
                     <span>
                       Physical inspection: Claimant accurately described distinctive secret proof (stickers, scratches, marks).
                     </span>
                   </label>
 
-                  <label className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-surface-container-low cursor-pointer border border-outline-variant/40">
+                  <label className="flex items-center gap-3 p-3 rounded-xl bg-[#1B2540] hover:bg-[#222D4D] cursor-pointer border border-[#29324C] text-[#A7B2CE] hover:text-[#F5F7FF] transition-colors">
                     <input
                       type="checkbox"
                       checked={checkRfidTapped}
                       onChange={(e) => setCheckRfidTapped(e.target.checked)}
-                      className="w-4 h-4 rounded text-primary focus:ring-primary"
+                      className="w-4 h-4 rounded text-[#8B5CF6] focus:ring-[#8B5CF6] bg-[#0B1020] border-[#29324C]"
                     />
                     <span>
                       Student physically presented valid Easwari College RFID Student ID Card.
                     </span>
                   </label>
 
-                  <label className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-surface-container-low cursor-pointer border border-outline-variant/40">
+                  <label className="flex items-center gap-3 p-3 rounded-xl bg-[#1B2540] hover:bg-[#222D4D] cursor-pointer border border-[#29324C] text-[#A7B2CE] hover:text-[#F5F7FF] transition-colors">
                     <input
                       type="checkbox"
                       checked={checkLockerOpened}
                       onChange={(e) => setCheckLockerOpened(e.target.checked)}
-                      className="w-4 h-4 rounded text-primary focus:ring-primary"
+                      className="w-4 h-4 rounded text-[#8B5CF6] focus:ring-[#8B5CF6] bg-[#0B1020] border-[#29324C]"
                     />
                     <span>
                       Custody locker opened and empty confirmation recorded in custody log.
@@ -396,31 +385,31 @@ export const StaffDashboardPage: React.FC = () => {
 
             {/* Right 4 Cols: Locker Status & Confirm Action */}
             <div className="lg:col-span-4 space-y-4">
-              <div className="bg-surface-container-low p-6 rounded-2xl border border-outline-variant text-center space-y-3">
-                <div className="w-16 h-16 rounded-2xl bg-primary-container text-on-primary flex items-center justify-center mx-auto shadow-sm">
+              <div className="bg-[#151D32] p-6 rounded-3xl border border-[#29324C] text-center space-y-3 shadow-2xl">
+                <div className="w-16 h-16 rounded-2xl bg-[#8B5CF6] text-white flex items-center justify-center mx-auto shadow-lg shadow-violet-950/40">
                   <Key className="w-8 h-8" />
                 </div>
-                <div className="font-bold text-base text-on-surface">
+                <div className="font-bold text-base text-[#F5F7FF]">
                   {activeClaim?.custodyLocker || 'Smart Locker #14B'}
                 </div>
-                <p className="text-xs text-on-surface-variant">
+                <p className="text-xs text-[#A7B2CE]">
                   Item Ready: {activeClaim?.itemTitle || 'Casio Calculator'}
                 </p>
 
-                <div className="p-3 bg-surface-container-lowest rounded-xl font-mono text-xl text-primary font-bold">
+                <div className="p-3.5 bg-[#1B2540] border border-[#29324C] rounded-xl font-mono text-xl text-[#22D3EE] font-bold">
                   UNLOCK PIN: {activeClaim?.lockerPin || '4892'}
                 </div>
               </div>
 
               <button
                 onClick={handleExecuteHandover}
-                className="w-full py-4 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold rounded-2xl flex items-center justify-center gap-2 shadow-md transition-all active:scale-[0.99]"
+                className="w-full py-4 bg-[#34D399] hover:bg-emerald-400 text-slate-950 text-xs font-extrabold rounded-2xl flex items-center justify-center gap-2 shadow-lg shadow-emerald-950/40 transition-all active:scale-[0.99]"
               >
                 <CheckCircle className="w-5 h-5" />
                 Confirm Physical Return &amp; Issue Receipt
               </button>
 
-              <div className="p-3 bg-surface-container-low rounded-xl text-[11px] text-outline text-center">
+              <div className="p-3.5 bg-[#151D32] border border-[#29324C] rounded-2xl text-[11px] text-[#A7B2CE] text-center">
                 Simulated Handover: updates local demonstration status to RETURNED and issues an official-looking printable receipt.
               </div>
             </div>
@@ -430,19 +419,19 @@ export const StaffDashboardPage: React.FC = () => {
 
       {/* 2. CLAIM REVIEW QUEUE */}
       {activeStaffTab === 'claims' && (
-        <section className="bg-surface-container-lowest border border-outline-variant rounded-2xl overflow-hidden shadow-sm space-y-4 p-6">
-          <div className="flex items-center justify-between pb-3 border-b border-outline-variant/60">
+        <section className="bg-[#151D32] border border-[#29324C] rounded-3xl overflow-hidden shadow-2xl space-y-4 p-6">
+          <div className="flex items-center justify-between pb-3 border-b border-[#29324C]">
             <div>
-              <h2 className="text-base font-bold text-on-surface">
+              <h2 className="text-base font-bold text-[#F5F7FF]">
                 Pending Claim Inspection Queue ({claims.length})
               </h2>
-              <p className="text-xs text-on-surface-variant">
+              <p className="text-xs text-[#A7B2CE]">
                 Review submitted private evidence and compare with custody records before approval.
               </p>
             </div>
           </div>
 
-          <div className="divide-y divide-outline-variant/60">
+          <div className="divide-y divide-[#29324C]">
             {claims.map((claim) => (
               <div
                 key={claim.id}
@@ -451,13 +440,13 @@ export const StaffDashboardPage: React.FC = () => {
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
                     <StatusBadge status={claim.status} size="sm" />
-                    <span className="font-mono text-xs font-bold text-primary">{claim.id}</span>
-                    <span className="text-xs text-outline">
+                    <span className="font-mono text-xs font-bold text-[#8B5CF6]">{claim.id}</span>
+                    <span className="text-xs text-[#A7B2CE]">
                       Claimant: {claim.claimantName} ({claim.claimantRoll})
                     </span>
                   </div>
-                  <h3 className="text-sm font-bold text-on-surface">{claim.itemTitle}</h3>
-                  <p className="text-xs text-on-surface-variant line-clamp-1">
+                  <h3 className="text-sm font-bold text-[#F5F7FF]">{claim.itemTitle}</h3>
+                  <p className="text-xs text-[#A7B2CE] line-clamp-1">
                     Proof clue: "{claim.privateEvidence}"
                   </p>
                 </div>
@@ -465,7 +454,7 @@ export const StaffDashboardPage: React.FC = () => {
                 <div className="flex items-center gap-2 shrink-0">
                   <button
                     onClick={() => setInspectingClaim(claim)}
-                    className="px-4 py-2 bg-primary-container text-on-primary text-xs font-semibold rounded-xl hover:bg-primary transition-colors"
+                    className="px-4 py-2 bg-[#8B5CF6] hover:bg-[#7C3AED] text-white text-xs font-semibold rounded-xl shadow-md shadow-violet-950/40 transition-colors"
                   >
                     Inspect &amp; Decide
                   </button>
@@ -478,32 +467,32 @@ export const StaffDashboardPage: React.FC = () => {
 
       {/* 3. CUSTODY INVENTORY */}
       {activeStaffTab === 'inventory' && (
-        <section className="bg-surface-container-lowest border border-outline-variant rounded-2xl p-6 shadow-sm space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-outline-variant/60">
+        <section className="bg-[#151D32] border border-[#29324C] rounded-3xl p-6 shadow-2xl space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-[#29324C]">
             <div>
-              <h2 className="text-base font-bold text-on-surface">
+              <h2 className="text-base font-bold text-[#F5F7FF]">
                 Campus Custody Locker &amp; Shelf Inventory
               </h2>
-              <p className="text-xs text-on-surface-variant">
+              <p className="text-xs text-[#A7B2CE]">
                 Manage physical locker assignments and intake processing.
               </p>
             </div>
 
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-outline" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#627299]" />
               <input
                 type="text"
                 value={inventorySearch}
                 onChange={(e) => setInventorySearch(e.target.value)}
                 placeholder="Search inventory..."
-                className="pl-9 pr-3 py-1.5 bg-surface-container-low border border-outline-variant rounded-xl text-xs"
+                className="pl-9 pr-3 py-1.5 bg-[#1B2540] border border-[#29324C] rounded-xl text-xs text-[#F5F7FF] placeholder:text-[#627299] focus:border-[#8B5CF6]"
               />
             </div>
           </div>
 
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-surface-container-low text-on-surface-variant font-bold border-b border-outline-variant">
+              <thead className="bg-[#1B2540] text-[#A7B2CE] font-bold border-b border-[#29324C]">
                 <tr>
                   <th className="p-3">Ref ID</th>
                   <th className="p-3">Item Title</th>
@@ -513,7 +502,7 @@ export const StaffDashboardPage: React.FC = () => {
                   <th className="p-3 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-outline-variant/60">
+              <tbody className="divide-y divide-[#29324C]">
                 {items
                   .filter((i) =>
                     inventorySearch
@@ -522,10 +511,10 @@ export const StaffDashboardPage: React.FC = () => {
                       : true
                   )
                   .map((item) => (
-                    <tr key={item.id} className="hover:bg-surface-container-low/50">
-                      <td className="p-3 font-mono font-bold text-primary">{item.id}</td>
-                      <td className="p-3 font-semibold text-on-surface">{item.title}</td>
-                      <td className="p-3 text-on-surface-variant">{item.category}</td>
+                    <tr key={item.id} className="hover:bg-[#1B2540]/60 transition-colors">
+                      <td className="p-3 font-mono font-bold text-[#8B5CF6]">{item.id}</td>
+                      <td className="p-3 font-semibold text-[#F5F7FF]">{item.title}</td>
+                      <td className="p-3 text-[#A7B2CE]">{item.category}</td>
                       <td className="p-3">
                         {assignLockerItemId === item.id ? (
                           <div className="flex items-center gap-1">
@@ -534,24 +523,24 @@ export const StaffDashboardPage: React.FC = () => {
                               value={lockerAssignInput}
                               onChange={(e) => setLockerAssignInput(e.target.value)}
                               placeholder="e.g. Locker #18B"
-                              className="w-28 px-2 py-1 text-xs border border-primary rounded"
+                              className="w-28 px-2 py-1 text-xs bg-[#0B1020] border border-[#8B5CF6] text-[#F5F7FF] rounded"
                             />
                             <button
                               onClick={() => handleAssignLocker(item.id)}
-                              className="px-2 py-1 bg-primary text-white text-[10px] rounded"
+                              className="px-2 py-1 bg-[#8B5CF6] text-white text-[10px] rounded"
                             >
                               Save
                             </button>
                           </div>
                         ) : (
-                          <span className="font-semibold text-primary">
+                          <span className="font-semibold text-[#22D3EE]">
                             {item.custodyLocker || (
                               <button
                                 onClick={() => {
                                   setAssignLockerItemId(item.id);
                                   setLockerAssignInput(item.custodyLocker || 'Locker #');
                                 }}
-                                className="text-outline hover:text-primary underline text-[11px]"
+                                className="text-[#A7B2CE] hover:text-[#22D3EE] underline text-[11px]"
                               >
                                 + Assign Locker
                               </button>
@@ -568,7 +557,7 @@ export const StaffDashboardPage: React.FC = () => {
                             setTokenInput(item.id);
                             setActiveStaffTab('terminal');
                           }}
-                          className="text-xs text-primary font-semibold hover:underline"
+                          className="text-xs text-[#8B5CF6] hover:text-[#A78BFA] font-semibold hover:underline"
                         >
                           Open in Terminal
                         </button>
@@ -583,45 +572,45 @@ export const StaffDashboardPage: React.FC = () => {
 
       {/* INSPECT CLAIM MODAL */}
       {inspectingClaim && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-surface-container-lowest border border-outline-variant rounded-3xl max-w-xl w-full p-6 shadow-2xl space-y-5 my-8">
-            <div className="flex items-center justify-between pb-3 border-b border-outline-variant/60">
+        <div className="fixed inset-0 z-50 bg-[#0B1020]/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+          <div className="bg-[#151D32] border border-[#29324C] rounded-3xl max-w-xl w-full p-6 shadow-2xl space-y-5 my-8">
+            <div className="flex items-center justify-between pb-3 border-b border-[#29324C]">
               <div className="flex items-center gap-2">
-                <Shield className="w-5 h-5 text-primary" />
-                <h3 className="font-bold text-base text-on-surface">
+                <Shield className="w-5 h-5 text-[#8B5CF6]" />
+                <h3 className="font-bold text-base text-[#F5F7FF]">
                   Inspect Ownership Claim #{inspectingClaim.id}
                 </h3>
               </div>
               <button
                 onClick={() => setInspectingClaim(null)}
-                className="p-1 text-outline hover:text-on-surface rounded-lg"
+                className="p-1 text-[#A7B2CE] hover:text-[#F5F7FF] rounded-lg"
               >
                 ✕
               </button>
             </div>
 
             <div className="space-y-3 text-xs">
-              <div className="bg-surface-container-low p-3.5 rounded-xl space-y-1">
-                <div className="text-[11px] text-outline font-semibold">Claimant Details:</div>
-                <div className="font-bold text-on-surface text-sm">
+              <div className="bg-[#1B2540] p-3.5 rounded-xl border border-[#29324C] space-y-1">
+                <div className="text-[11px] text-[#22D3EE] font-semibold">Claimant Details:</div>
+                <div className="font-bold text-[#F5F7FF] text-sm">
                   {inspectingClaim.claimantName} ({inspectingClaim.claimantRoll})
                 </div>
-                <div className="text-on-surface-variant">
+                <div className="text-[#A7B2CE]">
                   {inspectingClaim.claimantDept} • {inspectingClaim.claimantEmail}
                 </div>
               </div>
 
               {/* Secret Evidence submitted by claimant */}
-              <div className="bg-blue-50 border border-blue-200 p-4 rounded-xl space-y-1">
-                <div className="font-bold text-blue-900 flex items-center gap-1.5">
-                  <Lock className="w-4 h-4 text-blue-700" />
+              <div className="bg-[#22D3EE]/10 border border-[#22D3EE]/30 p-4 rounded-xl space-y-1">
+                <div className="font-bold text-[#22D3EE] flex items-center gap-1.5">
+                  <Lock className="w-4 h-4 text-[#22D3EE]" />
                   Claimant's Secret Distinguishing Evidence:
                 </div>
-                <p className="text-blue-950 text-xs leading-relaxed font-medium">
+                <p className="text-[#CFFAFE] text-xs leading-relaxed font-medium">
                   "{inspectingClaim.privateEvidence}"
                 </p>
                 {inspectingClaim.supportingInfo && (
-                  <p className="text-blue-900 text-[11px] pt-1">
+                  <p className="text-[#A5F3FC] text-[11px] pt-1">
                     Supporting Reference: {inspectingClaim.supportingInfo}
                   </p>
                 )}
@@ -629,7 +618,7 @@ export const StaffDashboardPage: React.FC = () => {
 
               {/* Decision reason input */}
               <div className="space-y-1 pt-2">
-                <label className="block font-semibold text-on-surface">
+                <label className="block font-semibold text-[#F5F7FF]">
                   Decision Reason / Officer Remarks (Optional):
                 </label>
                 <textarea
@@ -637,13 +626,13 @@ export const StaffDashboardPage: React.FC = () => {
                   value={decisionNotes}
                   onChange={(e) => setDecisionNotes(e.target.value)}
                   placeholder="e.g. Stickers and scratch markers verified against physical custody locker item."
-                  className="w-full p-2.5 bg-surface-container-low border border-outline-variant rounded-xl text-xs"
+                  className="w-full p-2.5 bg-[#1B2540] border border-[#29324C] rounded-xl text-xs text-[#F5F7FF] placeholder:text-[#627299] focus:border-[#8B5CF6]"
                 />
               </div>
 
               {/* Request more evidence field */}
               <div className="space-y-1 pt-1">
-                <label className="block font-semibold text-on-surface">
+                <label className="block font-semibold text-[#F5F7FF]">
                   Request More Evidence Note:
                 </label>
                 <input
@@ -651,16 +640,16 @@ export const StaffDashboardPage: React.FC = () => {
                   value={requestEvidenceNotes}
                   onChange={(e) => setRequestEvidenceNotes(e.target.value)}
                   placeholder="e.g. Please clarify what color sticker is inside the case."
-                  className="w-full h-9 px-3 bg-surface-container-low border border-outline-variant rounded-xl text-xs"
+                  className="w-full h-9 px-3 bg-[#1B2540] border border-[#29324C] rounded-xl text-xs text-[#F5F7FF] placeholder:text-[#627299] focus:border-[#8B5CF6]"
                 />
               </div>
             </div>
 
             {/* Actions */}
-            <div className="pt-3 border-t border-outline-variant/60 flex flex-wrap items-center justify-between gap-2">
+            <div className="pt-3 border-t border-[#29324C] flex flex-wrap items-center justify-between gap-2">
               <button
                 onClick={() => handleRequestMoreEvidence(inspectingClaim)}
-                className="px-3.5 py-2 bg-orange-100 hover:bg-orange-200 text-orange-900 text-xs font-bold rounded-xl transition-colors"
+                className="px-3.5 py-2 bg-[#FB923C]/15 hover:bg-[#FB923C]/25 text-[#FDBA74] border border-[#FB923C]/30 text-xs font-bold rounded-xl transition-colors"
               >
                 Request More Evidence
               </button>
@@ -668,13 +657,13 @@ export const StaffDashboardPage: React.FC = () => {
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => handleRejectClaim(inspectingClaim)}
-                  className="px-3.5 py-2 bg-rose-50 hover:bg-rose-100 text-rose-800 text-xs font-bold rounded-xl transition-colors"
+                  className="px-3.5 py-2 bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 border border-rose-500/30 text-xs font-bold rounded-xl transition-colors"
                 >
                   Decline Claim
                 </button>
                 <button
                   onClick={() => handleApproveClaim(inspectingClaim)}
-                  className="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold rounded-xl shadow-sm transition-all"
+                  className="px-4 py-2 bg-[#34D399] hover:bg-emerald-400 text-slate-950 text-xs font-extrabold rounded-xl shadow-md transition-all"
                 >
                   Approve Claim &amp; Issue Token
                 </button>
