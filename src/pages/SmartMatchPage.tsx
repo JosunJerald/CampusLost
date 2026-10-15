@@ -279,16 +279,65 @@ export const SmartMatchPage: React.FC = () => {
                   <Sparkles className="w-3.5 h-3.5" /> Calculated Match Confidence
                 </div>
 
-                {/* Big Circular Score Display */}
-                <div className="py-2">
-                  <div className="relative w-32 h-32 rounded-full border-8 border-[#2563EB] bg-blue-50/40 mx-auto flex flex-col items-center justify-center shadow-inner">
-                    <span className="text-4xl font-extrabold text-[#2563EB] leading-none">
-                      <AnimatedCounter value={currentCandidate.score} />
-                    </span>
-                    <span className="text-[10px] font-bold text-[#64748B] uppercase tracking-wider mt-1">
-                      Out of 100
-                    </span>
+                {/* Big Circular Score Display (SVG Radial Gauge) */}
+                <div className="py-2 flex flex-col items-center">
+                  <div className="relative w-36 h-36 mx-auto flex items-center justify-center">
+                    {/* Ambient Glow Aura */}
+                    <div className="absolute inset-2 rounded-full bg-radial from-blue-100/70 via-cyan-50/30 to-transparent blur-md -z-10" />
+
+                    <svg className="w-36 h-36 -rotate-90 transform" viewBox="0 0 150 150">
+                      <defs>
+                        <linearGradient id="smartMatchGaugeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                          <stop offset="0%" stopColor="#2563EB" />
+                          <stop offset="50%" stopColor="#3B82F6" />
+                          <stop offset="100%" stopColor="#06B6D4" />
+                        </linearGradient>
+                        <filter id="gaugeGlowShadow" x="-20%" y="-20%" width="140%" height="140%">
+                          <feDropShadow dx="0" dy="0" stdDeviation="3.5" floodColor="#2563EB" floodOpacity="0.35" />
+                        </filter>
+                      </defs>
+
+                      {/* Background circular track */}
+                      <circle
+                        cx="75"
+                        cy="75"
+                        r="58"
+                        fill="transparent"
+                        stroke="#E2E8F0"
+                        strokeWidth="10"
+                      />
+
+                      {/* Animated circular progress stroke */}
+                      <motion.circle
+                        cx="75"
+                        cy="75"
+                        r="58"
+                        fill="transparent"
+                        stroke="url(#smartMatchGaugeGradient)"
+                        strokeWidth="10"
+                        strokeLinecap="round"
+                        strokeDasharray={364.425}
+                        initial={{ strokeDashoffset: 364.425 }}
+                        animate={{
+                          strokeDashoffset:
+                            364.425 * (1 - Math.max(0, Math.min(100, currentCandidate.score)) / 100),
+                        }}
+                        transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
+                        filter="url(#gaugeGlowShadow)"
+                      />
+                    </svg>
+
+                    {/* Numeric Count-up Center */}
+                    <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                      <span className="text-4xl font-black text-[#0F172A] leading-none tracking-tight">
+                        <AnimatedCounter value={currentCandidate.score} duration={1100} />
+                      </span>
+                      <span className="text-[10px] font-bold text-[#64748B] uppercase tracking-wider mt-1.5">
+                        Out of 100
+                      </span>
+                    </div>
                   </div>
+
                   <div className="mt-3 text-sm font-bold text-[#0F172A]">
                     {currentCandidate.score >= 80
                       ? 'High-Confidence Match Candidate'
@@ -302,72 +351,120 @@ export const SmartMatchPage: React.FC = () => {
                 </div>
 
                 {/* Factor Breakdown Bars */}
-                <div className="space-y-3 text-left bg-slate-50 p-4 rounded-2xl border border-[#E2E8F0]">
-                  <div>
-                    <div className="flex justify-between text-xs mb-1 font-semibold">
-                      <span className="text-[#0F172A]">Category Alignment (35%)</span>
+                <div className="space-y-2.5 text-left bg-slate-50 p-4 rounded-2xl border border-[#E2E8F0]">
+                  {/* Factor 1: Category Alignment */}
+                  <div className="group p-2 -mx-1.5 rounded-xl transition-all duration-200 hover:bg-white hover:border-[#E2E8F0] border border-transparent hover:shadow-xs">
+                    <div className="flex justify-between text-xs mb-1.5 font-semibold">
+                      <span className="text-[#0F172A] group-hover:text-[#2563EB] transition-colors">
+                        Category Alignment (35%)
+                      </span>
                       <span className="text-[#2563EB] font-bold font-mono">
-                        <AnimatedCounter value={currentCandidate.factors.categoryScore} />%
+                        <AnimatedCounter value={currentCandidate.factors.categoryScore} duration={850} />%
                       </span>
                     </div>
-                    <div className="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                    <div
+                      className="w-full h-2.5 bg-slate-200/80 rounded-full overflow-hidden p-0.5 border border-slate-300/40 relative"
+                      role="progressbar"
+                      aria-valuenow={currentCandidate.factors.categoryScore}
+                      aria-valuemin={0}
+                      aria-valuemax={100}
+                      aria-label="Category Alignment: 35% weight"
+                    >
                       <motion.div
-                        className="h-full bg-[#2563EB] rounded-full"
+                        className="h-full bg-gradient-to-r from-[#101F3C] via-[#2563EB] to-[#0284C7] rounded-full relative overflow-hidden group-hover:shadow-[0_0_10px_rgba(37,99,235,0.35)] transition-shadow duration-200"
                         initial={{ width: 0 }}
                         animate={{ width: `${currentCandidate.factors.categoryScore}%` }}
-                        transition={{ duration: 0.6, ease: 'easeOut' }}
-                      />
+                        transition={{ duration: 0.75, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+                      >
+                        <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/30 to-transparent animate-shimmer-sweep pointer-events-none" />
+                      </motion.div>
                     </div>
                   </div>
 
-                  <div>
-                    <div className="flex justify-between text-xs mb-1 font-semibold">
-                      <span className="text-[#0F172A]">Campus Facility Proximity (25%)</span>
+                  {/* Factor 2: Campus Facility Proximity */}
+                  <div className="group p-2 -mx-1.5 rounded-xl transition-all duration-200 hover:bg-white hover:border-[#E2E8F0] border border-transparent hover:shadow-xs">
+                    <div className="flex justify-between text-xs mb-1.5 font-semibold">
+                      <span className="text-[#0F172A] group-hover:text-[#2563EB] transition-colors">
+                        Campus Facility Proximity (25%)
+                      </span>
                       <span className="text-[#2563EB] font-bold font-mono">
-                        <AnimatedCounter value={currentCandidate.factors.locationScore} />%
+                        <AnimatedCounter value={currentCandidate.factors.locationScore} duration={850} />%
                       </span>
                     </div>
-                    <div className="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                    <div
+                      className="w-full h-2.5 bg-slate-200/80 rounded-full overflow-hidden p-0.5 border border-slate-300/40 relative"
+                      role="progressbar"
+                      aria-valuenow={currentCandidate.factors.locationScore}
+                      aria-valuemin={0}
+                      aria-valuemax={100}
+                      aria-label="Campus Facility Proximity: 25% weight"
+                    >
                       <motion.div
-                        className="h-full bg-[#2563EB] rounded-full"
+                        className="h-full bg-gradient-to-r from-[#101F3C] via-[#2563EB] to-[#0284C7] rounded-full relative overflow-hidden group-hover:shadow-[0_0_10px_rgba(37,99,235,0.35)] transition-shadow duration-200"
                         initial={{ width: 0 }}
                         animate={{ width: `${currentCandidate.factors.locationScore}%` }}
-                        transition={{ duration: 0.6, delay: 0.08, ease: 'easeOut' }}
-                      />
+                        transition={{ duration: 0.75, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
+                      >
+                        <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/30 to-transparent animate-shimmer-sweep pointer-events-none" />
+                      </motion.div>
                     </div>
                   </div>
 
-                  <div>
-                    <div className="flex justify-between text-xs mb-1 font-semibold">
-                      <span className="text-[#0F172A]">Timestamp Alignment (20%)</span>
+                  {/* Factor 3: Timestamp Alignment */}
+                  <div className="group p-2 -mx-1.5 rounded-xl transition-all duration-200 hover:bg-white hover:border-[#E2E8F0] border border-transparent hover:shadow-xs">
+                    <div className="flex justify-between text-xs mb-1.5 font-semibold">
+                      <span className="text-[#0F172A] group-hover:text-[#2563EB] transition-colors">
+                        Timestamp Alignment (20%)
+                      </span>
                       <span className="text-[#2563EB] font-bold font-mono">
-                        <AnimatedCounter value={currentCandidate.factors.dateScore} />%
+                        <AnimatedCounter value={currentCandidate.factors.dateScore} duration={850} />%
                       </span>
                     </div>
-                    <div className="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                    <div
+                      className="w-full h-2.5 bg-slate-200/80 rounded-full overflow-hidden p-0.5 border border-slate-300/40 relative"
+                      role="progressbar"
+                      aria-valuenow={currentCandidate.factors.dateScore}
+                      aria-valuemin={0}
+                      aria-valuemax={100}
+                      aria-label="Timestamp Alignment: 20% weight"
+                    >
                       <motion.div
-                        className="h-full bg-[#2563EB] rounded-full"
+                        className="h-full bg-gradient-to-r from-[#101F3C] via-[#2563EB] to-[#0284C7] rounded-full relative overflow-hidden group-hover:shadow-[0_0_10px_rgba(37,99,235,0.35)] transition-shadow duration-200"
                         initial={{ width: 0 }}
                         animate={{ width: `${currentCandidate.factors.dateScore}%` }}
-                        transition={{ duration: 0.6, delay: 0.16, ease: 'easeOut' }}
-                      />
+                        transition={{ duration: 0.75, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
+                      >
+                        <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/30 to-transparent animate-shimmer-sweep pointer-events-none" />
+                      </motion.div>
                     </div>
                   </div>
 
-                  <div>
-                    <div className="flex justify-between text-xs mb-1 font-semibold">
-                      <span className="text-[#0F172A]">Lexical &amp; Brand Overlap (20%)</span>
+                  {/* Factor 4: Lexical & Brand Overlap */}
+                  <div className="group p-2 -mx-1.5 rounded-xl transition-all duration-200 hover:bg-white hover:border-[#E2E8F0] border border-transparent hover:shadow-xs">
+                    <div className="flex justify-between text-xs mb-1.5 font-semibold">
+                      <span className="text-[#0F172A] group-hover:text-[#2563EB] transition-colors">
+                        Lexical &amp; Brand Overlap (20%)
+                      </span>
                       <span className="text-[#2563EB] font-bold font-mono">
-                        <AnimatedCounter value={currentCandidate.factors.textScore} />%
+                        <AnimatedCounter value={currentCandidate.factors.textScore} duration={850} />%
                       </span>
                     </div>
-                    <div className="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                    <div
+                      className="w-full h-2.5 bg-slate-200/80 rounded-full overflow-hidden p-0.5 border border-slate-300/40 relative"
+                      role="progressbar"
+                      aria-valuenow={currentCandidate.factors.textScore}
+                      aria-valuemin={0}
+                      aria-valuemax={100}
+                      aria-label="Lexical & Brand Overlap: 20% weight"
+                    >
                       <motion.div
-                        className="h-full bg-[#2563EB] rounded-full"
+                        className="h-full bg-gradient-to-r from-[#101F3C] via-[#2563EB] to-[#0284C7] rounded-full relative overflow-hidden group-hover:shadow-[0_0_10px_rgba(37,99,235,0.35)] transition-shadow duration-200"
                         initial={{ width: 0 }}
                         animate={{ width: `${currentCandidate.factors.textScore}%` }}
-                        transition={{ duration: 0.6, delay: 0.24, ease: 'easeOut' }}
-                      />
+                        transition={{ duration: 0.75, delay: 0.32, ease: [0.16, 1, 0.3, 1] }}
+                      >
+                        <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/30 to-transparent animate-shimmer-sweep pointer-events-none" />
+                      </motion.div>
                     </div>
                   </div>
                 </div>

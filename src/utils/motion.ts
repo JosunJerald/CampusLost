@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { TargetAndTransition, Transition, Variants } from 'framer-motion';
 
 // Reusable Spring & Ease Timing Configurations
@@ -126,16 +126,23 @@ export const AnimatedCounter: React.FC<AnimatedCounterProps> = ({
   suffix = '',
   className = '',
 }) => {
-  const [displayValue, setDisplayValue] = useState(0);
+  const [displayValue, setDisplayValue] = useState(value);
+  const prevValueRef = useRef(0);
+  const isInitialMount = useRef(true);
 
   useEffect(() => {
     if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setDisplayValue(value);
+      prevValueRef.current = value;
       return;
     }
 
-    if (value === 0) {
-      setDisplayValue(0);
+    const startVal = isInitialMount.current ? 0 : prevValueRef.current;
+    isInitialMount.current = false;
+    const diff = value - startVal;
+
+    if (diff === 0) {
+      setDisplayValue(value);
       return;
     }
 
@@ -144,15 +151,16 @@ export const AnimatedCounter: React.FC<AnimatedCounterProps> = ({
     const updateCounter = (currentTime: number) => {
       const elapsed = currentTime - startTime;
       const progress = Math.min(elapsed / duration, 1);
-      // Cubic ease-out
-      const easeProgress = 1 - Math.pow(1 - progress, 3);
-      const current = Math.round(easeProgress * value);
+      // Quartic ease-out: 1 - (1 - progress)^4
+      const easeProgress = 1 - Math.pow(1 - progress, 4);
+      const current = Math.round(startVal + diff * easeProgress);
       setDisplayValue(current);
 
       if (progress < 1) {
         requestAnimationFrame(updateCounter);
       } else {
         setDisplayValue(value);
+        prevValueRef.current = value;
       }
     };
 

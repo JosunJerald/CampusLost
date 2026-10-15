@@ -513,38 +513,83 @@ export const AdminDashboardPage: React.FC = () => {
 
       {/* 4. CATEGORIES */}
       {activeTab === 'categories' && (
-        <section className="bg-white border border-[#E2E8F0] rounded-2xl sm:rounded-3xl p-6 shadow-xs space-y-4">
-          <div className="pb-3 border-b border-[#E2E8F0]">
-            <h2 className="text-base font-bold text-[#0F172A]">Category Distribution</h2>
-            <p className="text-xs text-[#64748B]">
-              Item distribution by academic taxonomy group.
-            </p>
+        <motion.section
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={springTransition}
+          className="bg-white border border-[#E2E8F0] rounded-2xl sm:rounded-3xl p-6 sm:p-8 shadow-xs space-y-6"
+        >
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#E2E8F0] gap-2">
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="p-1.5 rounded-lg bg-blue-50 text-[#2563EB] border border-blue-100">
+                  <Layers className="w-4 h-4 text-[#2563EB]" />
+                </span>
+                <h2 className="text-base sm:text-lg font-bold text-[#0F172A]">
+                  Category Analytics &amp; Inventory Distribution
+                </h2>
+              </div>
+              <p className="text-xs text-[#64748B] mt-1">
+                Real-time breakdown of campus property inventory by academic classification taxonomy.
+              </p>
+            </div>
+            <div className="text-xs font-semibold text-[#64748B] bg-slate-50 border border-[#E2E8F0] px-3 py-1.5 rounded-xl self-start sm:self-auto shadow-xs">
+              Total Logged: <strong className="text-[#2563EB] font-mono"><AnimatedCounter value={totalItems} /></strong> items
+            </div>
           </div>
 
-          <div className="space-y-3">
-            {Object.entries(categoryDistribution).map(([cat, count]) => {
-              const pct = Math.round((count / totalItems) * 100);
+          <div className="space-y-4">
+            {Object.entries(categoryDistribution).map(([cat, count], idx) => {
+              const pct = totalItems > 0 ? Math.round((count / totalItems) * 100) : 0;
               return (
-                <div key={cat} className="space-y-1.5 text-xs">
-                  <div className="flex justify-between font-semibold">
-                    <span className="text-[#0F172A]">{cat}</span>
-                    <span className="text-[#2563EB] font-bold font-mono">
-                      {count} items ({pct}%)
+                <div
+                  key={cat}
+                  className="group relative p-3 -mx-2 sm:-mx-3 rounded-2xl transition-all duration-200 hover:bg-slate-50/90 border border-transparent hover:border-[#E2E8F0] hover:shadow-xs"
+                >
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs mb-2">
+                    <span className="font-semibold text-[#0F172A] group-hover:text-[#2563EB] transition-colors flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#2563EB] opacity-60 group-hover:opacity-100 group-hover:scale-125 transition-all"></span>
+                      {cat}
                     </span>
+                    <div className="flex items-center gap-2 font-mono text-[11px] sm:text-xs text-right">
+                      <span className="text-[#64748B] font-medium">
+                        <AnimatedCounter value={count} duration={750} /> items
+                      </span>
+                      <span className="text-slate-300 font-sans">•</span>
+                      <span className="text-[#2563EB] font-bold">
+                        <AnimatedCounter value={pct} duration={750} />%
+                      </span>
+                    </div>
                   </div>
-                  <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+
+                  {/* Refined progress track with accessibility */}
+                  <div
+                    className="w-full h-3 bg-slate-100 rounded-full overflow-hidden p-0.5 border border-slate-200/60 shadow-inner relative"
+                    role="progressbar"
+                    aria-valuenow={pct}
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    aria-label={`${cat}: ${count} items, ${pct}% of total`}
+                  >
                     <motion.div
-                      className="h-full bg-[#2563EB] rounded-full"
+                      className="h-full bg-gradient-to-r from-[#101F3C] via-[#1D4ED8] to-[#2563EB] rounded-full relative overflow-hidden group-hover:shadow-[0_0_12px_rgba(37,99,235,0.35)] transition-shadow duration-200"
                       initial={{ width: 0 }}
                       animate={{ width: `${pct}%` }}
-                      transition={{ duration: 0.6, ease: 'easeOut' }}
-                    />
+                      transition={{
+                        duration: 0.8,
+                        delay: idx * 0.06,
+                        ease: [0.16, 1, 0.3, 1],
+                      }}
+                    >
+                      {/* Subtle shimmer sweep overlay */}
+                      <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/25 to-transparent animate-shimmer-sweep pointer-events-none" />
+                    </motion.div>
                   </div>
                 </div>
               );
             })}
           </div>
-        </section>
+        </motion.section>
       )}
 
       {/* 5. AUDIT LOG */}

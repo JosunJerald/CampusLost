@@ -73,6 +73,20 @@
   }
 }
 
+/* Subtle Shimmer & Light Sweep Keyframes for Animated Progress Bars */
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(250%);
+  }
+}
+
+.animate-shimmer-sweep {
+  animation: shimmerSweep 3s infinite ease-in-out;
+}
+
 /* Accessibility: Respect Reduced Motion Preferences */
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {
