@@ -303,7 +303,7 @@ export const AuthPages: React.FC = () => {
     {
       id: 'staff',
       label: 'Staff Sign Up',
-      icon: <Shield className="w-3.5 h-3.5 text-[#22D3EE]" />,
+      icon: <Shield className="w-3.5 h-3.5" />,
       onClick: () => {
         setError(null);
         setSuccessMsg(null);
@@ -313,7 +313,7 @@ export const AuthPages: React.FC = () => {
     {
       id: 'admin',
       label: 'Admin Sign Up',
-      icon: <Key className="w-3.5 h-3.5 text-[#FBBF24]" />,
+      icon: <Key className="w-3.5 h-3.5" />,
       onClick: () => {
         setError(null);
         setSuccessMsg(null);
@@ -326,18 +326,18 @@ export const AuthPages: React.FC = () => {
     <div className="max-w-xl mx-auto my-6 pb-16 space-y-6">
       {/* Header */}
       <div className="text-center space-y-2">
-        <div className="w-12 h-12 rounded-2xl bg-[#8B5CF6] text-white flex items-center justify-center mx-auto shadow-lg shadow-violet-950/50">
+        <div className="w-12 h-12 rounded-2xl bg-[#101F3C] text-white flex items-center justify-center mx-auto shadow-md">
           <GraduationCap className="w-7 h-7" />
         </div>
-        <h1 className="text-2xl font-bold text-[#F5F7FF]">CampusLost Authentication</h1>
-        <p className="text-xs text-[#A7B2CE]">
+        <h1 className="text-2xl font-bold text-[#0F172A]">CampusLost Authentication</h1>
+        <p className="text-xs text-[#64748B]">
           Easwari Engineering College Institutional Access &amp; Role Provisioning
         </p>
       </div>
 
       {/* Framer Motion Segmented Auth Selector (Sign In | Student | Staff | Admin) */}
       {activeTab !== 'forgot' && activeTab !== 'reset' && (
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1.5 bg-[#151D32] border border-[#29324C] rounded-2xl text-xs font-semibold shadow-2xl relative">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1.5 bg-slate-200/70 border border-[#CBD5E1] rounded-2xl text-xs font-semibold shadow-xs relative">
           {tabs.map((tab) => {
             const isActive = activeTab === tab.id;
             return (
@@ -345,18 +345,18 @@ export const AuthPages: React.FC = () => {
                 key={tab.id}
                 type="button"
                 onClick={tab.onClick}
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.97 }}
-                className={`relative py-2.5 px-3 rounded-xl transition-colors duration-150 flex items-center justify-center gap-1.5 text-xs select-none outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] ${
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                className={`relative py-2.5 px-3 rounded-xl transition-colors duration-150 flex items-center justify-center gap-1.5 text-xs select-none outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] ${
                   isActive
                     ? 'text-white font-bold'
-                    : 'text-[#A7B2CE] hover:text-[#F5F7FF] hover:bg-[#1B2540]/60'
+                    : 'text-[#64748B] hover:text-[#0F172A] hover:bg-white/60'
                 }`}
               >
                 {isActive && (
                   <motion.span
                     layoutId="activeAuthTabIndicator"
-                    className="absolute inset-0 bg-[#8B5CF6] rounded-xl shadow-[0_0_20px_rgba(139,92,246,0.5)] border border-violet-400/40 -z-0"
+                    className="absolute inset-0 bg-[#2563EB] rounded-xl shadow-xs -z-0"
                     transition={{ type: 'spring', stiffness: 400, damping: 30 }}
                   />
                 )}
@@ -371,27 +371,27 @@ export const AuthPages: React.FC = () => {
       )}
 
       {/* Main Auth Container */}
-      <div className="bg-[#151D32] border border-[#29324C] rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6">
+      <div className="bg-white border border-[#E2E8F0] rounded-3xl p-6 sm:p-8 shadow-xl space-y-6">
         {/* Error / Success Notifications */}
         {error && (
-          <div className="p-3.5 bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs rounded-xl flex items-start gap-2.5 animate-in fade-in">
-            <AlertCircle className="w-4 h-4 shrink-0 text-rose-400 mt-0.5" />
+          <div className="p-3.5 bg-rose-50 border border-rose-200 text-rose-700 text-xs rounded-xl flex items-start gap-2.5 animate-in fade-in">
+            <AlertCircle className="w-4 h-4 shrink-0 text-rose-600 mt-0.5" />
             <span>{error}</span>
           </div>
         )}
 
         {successMsg && (
-          <div className="p-4 bg-[#34D399]/15 border border-[#34D399]/30 text-[#6EE7B7] text-xs rounded-xl space-y-2 animate-in fade-in">
+          <div className="p-4 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs rounded-xl space-y-2 animate-in fade-in">
             <div className="flex items-center gap-2">
-              <CheckCircle className="w-4 h-4 shrink-0 text-[#34D399]" />
+              <CheckCircle className="w-4 h-4 shrink-0 text-[#15803D]" />
               <span className="font-semibold">{successMsg}</span>
             </div>
             {activeTab !== 'signin' && (
-              <div className="pt-2 border-t border-[#34D399]/20 flex justify-end">
+              <div className="pt-2 border-t border-emerald-200 flex justify-end">
                 <button
                   type="button"
                   onClick={() => setSearchParams({ mode: 'signin' })}
-                  className="px-3.5 py-1.5 bg-[#34D399] text-gray-950 font-bold text-xs rounded-lg hover:bg-[#6EE7B7] transition-all flex items-center gap-1.5 shadow-sm"
+                  className="px-3.5 py-1.5 bg-[#15803D] text-white font-bold text-xs rounded-lg hover:bg-emerald-800 transition-all flex items-center gap-1.5 shadow-xs"
                 >
                   <LogIn className="w-3.5 h-3.5" /> Proceed to Sign In
                 </button>
@@ -413,47 +413,47 @@ export const AuthPages: React.FC = () => {
             {activeTab === 'signin' && (
           <form onSubmit={handleSignIn} className="space-y-4">
             <div>
-              <label className="block text-xs font-semibold text-[#F5F7FF] mb-1">
+              <label className="block text-xs font-semibold text-[#0F172A] mb-1">
                 College Institutional Email
               </label>
               <div className="relative">
-                <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#627299]" />
+                <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94A3B8]" />
                 <input
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="e.g. aditya.r@easwari.ac.in"
-                  className="w-full h-11 pl-10 pr-3 bg-[#1B2540] border border-[#29324C] rounded-xl text-xs text-[#F5F7FF] placeholder:text-[#627299] focus:border-[#8B5CF6] focus:ring-1 focus:ring-[#8B5CF6] transition-all"
+                  className="w-full h-11 pl-10 pr-3 bg-white border border-[#E2E8F0] rounded-xl text-xs text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#2563EB] focus:ring-1 focus:ring-[#2563EB] transition-all"
                 />
               </div>
             </div>
 
             <div>
               <div className="flex items-center justify-between mb-1">
-                <label className="text-xs font-semibold text-[#F5F7FF]">Password</label>
+                <label className="text-xs font-semibold text-[#0F172A]">Password</label>
                 <button
                   type="button"
                   onClick={() => setSearchParams({ mode: 'forgot' })}
-                  className="text-[11px] text-[#8B5CF6] hover:text-[#A78BFA] hover:underline font-semibold"
+                  className="text-[11px] text-[#2563EB] hover:text-[#1D4ED8] hover:underline font-semibold"
                 >
                   Forgot password?
                 </button>
               </div>
               <div className="relative">
-                <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#627299]" />
+                <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94A3B8]" />
                 <input
                   type={showPassword ? 'text' : 'password'}
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter demonstration password"
-                  className="w-full h-11 pl-10 pr-10 bg-[#1B2540] border border-[#29324C] rounded-xl text-xs text-[#F5F7FF] placeholder:text-[#627299] focus:border-[#8B5CF6] focus:ring-1 focus:ring-[#8B5CF6] transition-all"
+                  className="w-full h-11 pl-10 pr-10 bg-white border border-[#E2E8F0] rounded-xl text-xs text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#2563EB] focus:ring-1 focus:ring-[#2563EB] transition-all"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#627299] hover:text-[#F5F7FF]"
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#94A3B8] hover:text-[#0F172A]"
                   aria-label="Toggle password visibility"
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -464,38 +464,38 @@ export const AuthPages: React.FC = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 bg-[#8B5CF6] hover:bg-[#7C3AED] text-white text-xs font-bold rounded-xl shadow-md shadow-violet-950/40 transition-all flex items-center justify-center gap-2 disabled:opacity-50 active:scale-[0.98]"
+              className="w-full py-3 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold rounded-xl shadow-xs transition-all flex items-center justify-center gap-2 disabled:opacity-50 active:scale-[0.98]"
             >
               {loading ? 'Authenticating...' : 'Sign In to CampusLost'}
             </button>
 
             {/* Quick Demo Selector */}
-            <div className="pt-3 border-t border-[#29324C] space-y-2">
+            <div className="pt-3 border-t border-[#E2E8F0] space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-bold text-[#22D3EE] uppercase tracking-wider block">
+                <span className="text-[11px] font-bold text-[#2563EB] uppercase tracking-wider block">
                   Quick Demo Access:
                 </span>
-                <span className="text-[10px] text-[#A7B2CE] font-mono">Password: demo123</span>
+                <span className="text-[10px] text-[#64748B] font-mono">Password: demo123</span>
               </div>
               <div className="grid grid-cols-3 gap-2 text-[11px]">
                 <button
                   type="button"
                   onClick={() => handleQuickDemoFill('aditya.r@easwari.ac.in', 'Student')}
-                  className="p-2.5 rounded-xl bg-[#1B2540] hover:bg-[#222D4D] text-[#F5F7FF] text-center font-medium border border-[#29324C] hover:border-[#8B5CF6]/40 transition-all"
+                  className="p-2.5 rounded-xl bg-slate-50 hover:bg-blue-50 text-[#0F172A] text-center font-medium border border-[#E2E8F0] hover:border-[#2563EB]/40 transition-all"
                 >
                   🎓 Student
                 </button>
                 <button
                   type="button"
                   onClick={() => handleQuickDemoFill('p.sundaram@easwari.ac.in', 'Staff')}
-                  className="p-2.5 rounded-xl bg-[#1B2540] hover:bg-[#222D4D] text-[#F5F7FF] text-center font-medium border border-[#29324C] hover:border-[#8B5CF6]/40 transition-all"
+                  className="p-2.5 rounded-xl bg-slate-50 hover:bg-blue-50 text-[#0F172A] text-center font-medium border border-[#E2E8F0] hover:border-[#2563EB]/40 transition-all"
                 >
                   🛡️ Staff Guard
                 </button>
                 <button
                   type="button"
                   onClick={() => handleQuickDemoFill('admin@easwari.ac.in', 'Admin')}
-                  className="p-2.5 rounded-xl bg-[#1B2540] hover:bg-[#222D4D] text-[#F5F7FF] text-center font-medium border border-[#29324C] hover:border-[#8B5CF6]/40 transition-all"
+                  className="p-2.5 rounded-xl bg-slate-50 hover:bg-blue-50 text-[#0F172A] text-center font-medium border border-[#E2E8F0] hover:border-[#2563EB]/40 transition-all"
                 >
                   ⚙️ Admin
                 </button>
@@ -507,90 +507,90 @@ export const AuthPages: React.FC = () => {
         {/* 2. STUDENT REGISTRATION FORM */}
         {activeTab === 'student' && (
           <form onSubmit={handleStudentRegister} className="space-y-4">
-            <div className="flex items-center gap-2 pb-1 border-b border-[#29324C] text-[#C4B5FD] font-semibold text-xs">
-              <GraduationCap className="w-4 h-4 text-[#8B5CF6]" />
+            <div className="flex items-center gap-2 pb-1 border-b border-[#E2E8F0] text-[#2563EB] font-semibold text-xs">
+              <GraduationCap className="w-4 h-4 text-[#2563EB]" />
               <span>Student Account Registration</span>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#F5F7FF] mb-1">
+              <label className="block text-xs font-semibold text-[#0F172A] mb-1">
                 Full Name *
               </label>
               <div className="relative">
-                <UserIcon className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#627299]" />
+                <UserIcon className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94A3B8]" />
                 <input
                   type="text"
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="e.g. Karthik V."
-                  className="w-full h-10 pl-10 pr-3 bg-[#1B2540] border border-[#29324C] rounded-xl text-xs text-[#F5F7FF] placeholder:text-[#627299] focus:border-[#8B5CF6]"
+                  className="w-full h-10 pl-10 pr-3 bg-white border border-[#E2E8F0] rounded-xl text-xs text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#2563EB] focus:ring-1 focus:ring-[#2563EB]"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#F5F7FF] mb-1">
+              <label className="block text-xs font-semibold text-[#0F172A] mb-1">
                 Official College Email *
               </label>
               <div className="relative">
-                <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#627299]" />
+                <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94A3B8]" />
                 <input
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="e.g. karthik.v@easwari.ac.in"
-                  className="w-full h-10 pl-10 pr-3 bg-[#1B2540] border border-[#29324C] rounded-xl text-xs text-[#F5F7FF] placeholder:text-[#627299] focus:border-[#8B5CF6]"
+                  className="w-full h-10 pl-10 pr-3 bg-white border border-[#E2E8F0] rounded-xl text-xs text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#2563EB] focus:ring-1 focus:ring-[#2563EB]"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-semibold text-[#F5F7FF] mb-1">
+                <label className="block text-xs font-semibold text-[#0F172A] mb-1">
                   Roll / Register Number *
                 </label>
                 <div className="relative">
-                  <BadgeCheck className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#627299]" />
+                  <BadgeCheck className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94A3B8]" />
                   <input
                     type="text"
                     required
                     value={rollNumber}
                     onChange={(e) => setRollNumber(e.target.value)}
                     placeholder="e.g. 310622104050"
-                    className="w-full h-10 pl-10 pr-3 bg-[#1B2540] border border-[#29324C] rounded-xl text-xs font-mono text-[#F5F7FF] placeholder:text-[#627299] focus:border-[#8B5CF6]"
+                    className="w-full h-10 pl-10 pr-3 bg-white border border-[#E2E8F0] rounded-xl text-xs font-mono text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#2563EB] focus:ring-1 focus:ring-[#2563EB]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#F5F7FF] mb-1">
+                <label className="block text-xs font-semibold text-[#0F172A] mb-1">
                   Contact Phone
                 </label>
                 <div className="relative">
-                  <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#627299]" />
+                  <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94A3B8]" />
                   <input
                     type="tel"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+91 98402 12345"
-                    className="w-full h-10 pl-10 pr-3 bg-[#1B2540] border border-[#29324C] rounded-xl text-xs text-[#F5F7FF] placeholder:text-[#627299] focus:border-[#8B5CF6]"
+                    className="w-full h-10 pl-10 pr-3 bg-white border border-[#E2E8F0] rounded-xl text-xs text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#2563EB] focus:ring-1 focus:ring-[#2563EB]"
                   />
                 </div>
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#F5F7FF] mb-1">
+              <label className="block text-xs font-semibold text-[#0F172A] mb-1">
                 Department
               </label>
               <div className="relative">
-                <Building className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#627299]" />
+                <Building className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94A3B8]" />
                 <select
                   value={studentDepartment}
                   onChange={(e) => setStudentDepartment(e.target.value)}
-                  className="w-full h-10 pl-10 pr-3 bg-[#1B2540] border border-[#29324C] rounded-xl text-xs text-[#F5F7FF] focus:border-[#8B5CF6]"
+                  className="w-full h-10 pl-10 pr-3 bg-white border border-[#E2E8F0] rounded-xl text-xs text-[#0F172A] focus:border-[#2563EB] focus:ring-1 focus:ring-[#2563EB]"
                 >
                   <option value="Computer Science & Engineering">Computer Science &amp; Engineering</option>
                   <option value="Information Technology">Information Technology</option>
@@ -604,23 +604,23 @@ export const AuthPages: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-semibold text-[#F5F7FF] mb-1">
+                <label className="block text-xs font-semibold text-[#0F172A] mb-1">
                   Password *
                 </label>
                 <div className="relative">
-                  <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#627299]" />
+                  <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94A3B8]" />
                   <input
                     type={showPassword ? 'text' : 'password'}
                     required
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Min 6 characters"
-                    className="w-full h-10 pl-10 pr-9 bg-[#1B2540] border border-[#29324C] rounded-xl text-xs text-[#F5F7FF] placeholder:text-[#627299] focus:border-[#8B5CF6]"
+                    className="w-full h-10 pl-10 pr-9 bg-white border border-[#E2E8F0] rounded-xl text-xs text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#2563EB] focus:ring-1 focus:ring-[#2563EB]"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#627299] hover:text-[#F5F7FF]"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#94A3B8] hover:text-[#0F172A]"
                   >
                     {showPassword ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                   </button>
@@ -628,23 +628,23 @@ export const AuthPages: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#F5F7FF] mb-1">
+                <label className="block text-xs font-semibold text-[#0F172A] mb-1">
                   Confirm Password *
                 </label>
                 <div className="relative">
-                  <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#627299]" />
+                  <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94A3B8]" />
                   <input
                     type={showConfirmPassword ? 'text' : 'password'}
                     required
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     placeholder="Re-enter password"
-                    className="w-full h-10 pl-10 pr-9 bg-[#1B2540] border border-[#29324C] rounded-xl text-xs text-[#F5F7FF] placeholder:text-[#627299] focus:border-[#8B5CF6]"
+                    className="w-full h-10 pl-10 pr-9 bg-white border border-[#E2E8F0] rounded-xl text-xs text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#2563EB] focus:ring-1 focus:ring-[#2563EB]"
                   />
                   <button
                     type="button"
                     onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#627299] hover:text-[#F5F7FF]"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#94A3B8] hover:text-[#0F172A]"
                   >
                     {showConfirmPassword ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                   </button>
@@ -655,17 +655,17 @@ export const AuthPages: React.FC = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 bg-[#8B5CF6] hover:bg-[#7C3AED] text-white text-xs font-bold rounded-xl shadow-md shadow-violet-950/40 transition-all disabled:opacity-50"
+              className="w-full py-3 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold rounded-xl shadow-xs transition-all disabled:opacity-50"
             >
               {loading ? 'Creating Student Account...' : 'Register Student Account'}
             </button>
 
-            <div className="pt-2 text-center text-xs text-[#A7B2CE]">
+            <div className="pt-2 text-center text-xs text-[#64748B]">
               Already have an account?{' '}
               <button
                 type="button"
                 onClick={() => setSearchParams({ mode: 'signin' })}
-                className="text-[#8B5CF6] hover:text-[#A78BFA] font-bold hover:underline"
+                className="text-[#2563EB] hover:text-[#1D4ED8] font-bold hover:underline"
               >
                 Sign In
               </button>
@@ -676,76 +676,76 @@ export const AuthPages: React.FC = () => {
         {/* 3. STAFF REGISTRATION FORM */}
         {activeTab === 'staff' && (
           <form onSubmit={handleStaffRegister} className="space-y-4">
-            <div className="flex items-center gap-2 pb-1 border-b border-[#29324C] text-[#22D3EE] font-semibold text-xs">
-              <Shield className="w-4 h-4 text-[#22D3EE]" />
+            <div className="flex items-center gap-2 pb-1 border-b border-[#E2E8F0] text-[#2563EB] font-semibold text-xs">
+              <Shield className="w-4 h-4 text-[#2563EB]" />
               <span>Campus Custody &amp; Staff Registration</span>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#F5F7FF] mb-1">
+              <label className="block text-xs font-semibold text-[#0F172A] mb-1">
                 Full Name *
               </label>
               <div className="relative">
-                <UserIcon className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#627299]" />
+                <UserIcon className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94A3B8]" />
                 <input
                   type="text"
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="e.g. Dr. M. Kavitha / Officer R. Sundaram"
-                  className="w-full h-10 pl-10 pr-3 bg-[#1B2540] border border-[#29324C] rounded-xl text-xs text-[#F5F7FF] placeholder:text-[#627299] focus:border-[#8B5CF6]"
+                  className="w-full h-10 pl-10 pr-3 bg-white border border-[#E2E8F0] rounded-xl text-xs text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#2563EB] focus:ring-1 focus:ring-[#2563EB]"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#F5F7FF] mb-1">
+              <label className="block text-xs font-semibold text-[#0F172A] mb-1">
                 Official College Email *
               </label>
               <div className="relative">
-                <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#627299]" />
+                <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94A3B8]" />
                 <input
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="e.g. kavitha.m@easwari.ac.in"
-                  className="w-full h-10 pl-10 pr-3 bg-[#1B2540] border border-[#29324C] rounded-xl text-xs text-[#F5F7FF] placeholder:text-[#627299] focus:border-[#8B5CF6]"
+                  className="w-full h-10 pl-10 pr-3 bg-white border border-[#E2E8F0] rounded-xl text-xs text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#2563EB] focus:ring-1 focus:ring-[#2563EB]"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-semibold text-[#F5F7FF] mb-1">
+                <label className="block text-xs font-semibold text-[#0F172A] mb-1">
                   Staff ID / Employee ID *
                 </label>
                 <div className="relative">
-                  <BadgeCheck className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#627299]" />
+                  <BadgeCheck className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94A3B8]" />
                   <input
                     type="text"
                     required
                     value={staffId}
                     onChange={(e) => setStaffId(e.target.value)}
                     placeholder="e.g. EEC-SEC-404"
-                    className="w-full h-10 pl-10 pr-3 bg-[#1B2540] border border-[#29324C] rounded-xl text-xs font-mono text-[#F5F7FF] placeholder:text-[#627299] focus:border-[#8B5CF6]"
+                    className="w-full h-10 pl-10 pr-3 bg-white border border-[#E2E8F0] rounded-xl text-xs font-mono text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#2563EB] focus:ring-1 focus:ring-[#2563EB]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#F5F7FF] mb-1">
+                <label className="block text-xs font-semibold text-[#0F172A] mb-1">
                   Designation *
                 </label>
                 <div className="relative">
-                  <Briefcase className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#627299]" />
+                  <Briefcase className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94A3B8]" />
                   <input
                     type="text"
                     required
                     value={designation}
                     onChange={(e) => setDesignation(e.target.value)}
                     placeholder="e.g. Custody Guard, Lab Officer"
-                    className="w-full h-10 pl-10 pr-3 bg-[#1B2540] border border-[#29324C] rounded-xl text-xs text-[#F5F7FF] placeholder:text-[#627299] focus:border-[#8B5CF6]"
+                    className="w-full h-10 pl-10 pr-3 bg-white border border-[#E2E8F0] rounded-xl text-xs text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#2563EB] focus:ring-1 focus:ring-[#2563EB]"
                   />
                 </div>
               </div>
@@ -753,15 +753,15 @@ export const AuthPages: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-semibold text-[#F5F7FF] mb-1">
+                <label className="block text-xs font-semibold text-[#0F172A] mb-1">
                   Department *
                 </label>
                 <div className="relative">
-                  <Building className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#627299]" />
+                  <Building className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94A3B8]" />
                   <select
                     value={staffDepartment}
                     onChange={(e) => setStaffDepartment(e.target.value)}
-                    className="w-full h-10 pl-10 pr-3 bg-[#1B2540] border border-[#29324C] rounded-xl text-xs text-[#F5F7FF] focus:border-[#8B5CF6]"
+                    className="w-full h-10 pl-10 pr-3 bg-white border border-[#E2E8F0] rounded-xl text-xs text-[#0F172A] focus:border-[#2563EB] focus:ring-1 focus:ring-[#2563EB]"
                   >
                     <option value="Campus Security & Property Custody Division">
                       Campus Security &amp; Custody
@@ -787,17 +787,17 @@ export const AuthPages: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#F5F7FF] mb-1">
+                <label className="block text-xs font-semibold text-[#0F172A] mb-1">
                   Staff Contact Phone
                 </label>
                 <div className="relative">
-                  <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#627299]" />
+                  <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94A3B8]" />
                   <input
                     type="tel"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+91 44 4392 3004"
-                    className="w-full h-10 pl-10 pr-3 bg-[#1B2540] border border-[#29324C] rounded-xl text-xs text-[#F5F7FF] placeholder:text-[#627299] focus:border-[#8B5CF6]"
+                    className="w-full h-10 pl-10 pr-3 bg-white border border-[#E2E8F0] rounded-xl text-xs text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#2563EB] focus:ring-1 focus:ring-[#2563EB]"
                   />
                 </div>
               </div>
@@ -805,23 +805,23 @@ export const AuthPages: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-semibold text-[#F5F7FF] mb-1">
+                <label className="block text-xs font-semibold text-[#0F172A] mb-1">
                   Password *
                 </label>
                 <div className="relative">
-                  <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#627299]" />
+                  <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94A3B8]" />
                   <input
                     type={showPassword ? 'text' : 'password'}
                     required
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Min 6 characters"
-                    className="w-full h-10 pl-10 pr-9 bg-[#1B2540] border border-[#29324C] rounded-xl text-xs text-[#F5F7FF] placeholder:text-[#627299] focus:border-[#8B5CF6]"
+                    className="w-full h-10 pl-10 pr-9 bg-white border border-[#E2E8F0] rounded-xl text-xs text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#2563EB] focus:ring-1 focus:ring-[#2563EB]"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#627299] hover:text-[#F5F7FF]"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#94A3B8] hover:text-[#0F172A]"
                   >
                     {showPassword ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                   </button>
@@ -829,23 +829,23 @@ export const AuthPages: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#F5F7FF] mb-1">
+                <label className="block text-xs font-semibold text-[#0F172A] mb-1">
                   Confirm Password *
                 </label>
                 <div className="relative">
-                  <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#627299]" />
+                  <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94A3B8]" />
                   <input
                     type={showConfirmPassword ? 'text' : 'password'}
                     required
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     placeholder="Re-enter password"
-                    className="w-full h-10 pl-10 pr-9 bg-[#1B2540] border border-[#29324C] rounded-xl text-xs text-[#F5F7FF] placeholder:text-[#627299] focus:border-[#8B5CF6]"
+                    className="w-full h-10 pl-10 pr-9 bg-white border border-[#E2E8F0] rounded-xl text-xs text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#2563EB] focus:ring-1 focus:ring-[#2563EB]"
                   />
                   <button
                     type="button"
                     onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#627299] hover:text-[#F5F7FF]"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#94A3B8] hover:text-[#0F172A]"
                   >
                     {showConfirmPassword ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                   </button>
@@ -856,17 +856,17 @@ export const AuthPages: React.FC = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 bg-[#8B5CF6] hover:bg-[#7C3AED] text-white text-xs font-bold rounded-xl shadow-md shadow-violet-950/40 transition-all disabled:opacity-50"
+              className="w-full py-3 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold rounded-xl shadow-xs transition-all disabled:opacity-50"
             >
               {loading ? 'Creating Staff Custody Account...' : 'Register Staff Member'}
             </button>
 
-            <div className="pt-2 text-center text-xs text-[#A7B2CE]">
+            <div className="pt-2 text-center text-xs text-[#64748B]">
               Already have an account?{' '}
               <button
                 type="button"
                 onClick={() => setSearchParams({ mode: 'signin' })}
-                className="text-[#8B5CF6] hover:text-[#A78BFA] font-bold hover:underline"
+                className="text-[#2563EB] hover:text-[#1D4ED8] font-bold hover:underline"
               >
                 Sign In
               </button>
@@ -877,86 +877,86 @@ export const AuthPages: React.FC = () => {
         {/* 4. ADMIN REGISTRATION FORM */}
         {activeTab === 'admin' && (
           <form onSubmit={handleAdminRegister} className="space-y-4">
-            <div className="flex items-center gap-2 pb-1 border-b border-[#29324C] text-[#FBBF24] font-semibold text-xs">
-              <Key className="w-4 h-4 text-[#FBBF24]" />
+            <div className="flex items-center gap-2 pb-1 border-b border-[#E2E8F0] text-[#B45309] font-semibold text-xs">
+              <Key className="w-4 h-4 text-[#B45309]" />
               <span>Privileged Administrator Provisioning</span>
             </div>
 
             {/* Security Protocol Alert */}
-            <div className="p-3.5 bg-[#1B2540] border border-[#29324C] rounded-xl text-[11px] text-[#A7B2CE] space-y-1.5">
-              <div className="flex items-center gap-1.5 text-[#FBBF24] font-bold">
-                <Info className="w-4 h-4 shrink-0 text-[#FBBF24]" />
+            <div className="p-3.5 bg-amber-50 border border-amber-200 rounded-xl text-[11px] text-[#64748B] space-y-1.5">
+              <div className="flex items-center gap-1.5 text-[#B45309] font-bold">
+                <Info className="w-4 h-4 shrink-0 text-[#B45309]" />
                 <span>Restricted Provisioning Policy</span>
               </div>
-              <p className="leading-relaxed">
+              <p className="leading-relaxed text-amber-900">
                 Administrator access grants privileged oversight over custody records and item moderation. To prevent unauthorized role assignment, registration requires an authorized one-time invitation token generated by Dean / IT Administration from the Admin Console.
               </p>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#F5F7FF] mb-1">
+              <label className="block text-xs font-semibold text-[#0F172A] mb-1">
                 Full Name *
               </label>
               <div className="relative">
-                <UserIcon className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#627299]" />
+                <UserIcon className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94A3B8]" />
                 <input
                   type="text"
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="e.g. Prof. Rajesh Kumar"
-                  className="w-full h-10 pl-10 pr-3 bg-[#1B2540] border border-[#29324C] rounded-xl text-xs text-[#F5F7FF] placeholder:text-[#627299] focus:border-[#8B5CF6]"
+                  className="w-full h-10 pl-10 pr-3 bg-white border border-[#E2E8F0] rounded-xl text-xs text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#2563EB] focus:ring-1 focus:ring-[#2563EB]"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#F5F7FF] mb-1">
+              <label className="block text-xs font-semibold text-[#0F172A] mb-1">
                 Official College Email *
               </label>
               <div className="relative">
-                <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#627299]" />
+                <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94A3B8]" />
                 <input
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="e.g. r.kumar@easwari.ac.in"
-                  className="w-full h-10 pl-10 pr-3 bg-[#1B2540] border border-[#29324C] rounded-xl text-xs text-[#F5F7FF] placeholder:text-[#627299] focus:border-[#8B5CF6]"
+                  className="w-full h-10 pl-10 pr-3 bg-white border border-[#E2E8F0] rounded-xl text-xs text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#2563EB] focus:ring-1 focus:ring-[#2563EB]"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-semibold text-[#F5F7FF] mb-1">
+                <label className="block text-xs font-semibold text-[#0F172A] mb-1">
                   Administrator ID *
                 </label>
                 <div className="relative">
-                  <BadgeCheck className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#627299]" />
+                  <BadgeCheck className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94A3B8]" />
                   <input
                     type="text"
                     required
                     value={adminId}
                     onChange={(e) => setAdminId(e.target.value)}
                     placeholder="e.g. EEC-ADM-012"
-                    className="w-full h-10 pl-10 pr-3 bg-[#1B2540] border border-[#29324C] rounded-xl text-xs font-mono text-[#F5F7FF] placeholder:text-[#627299] focus:border-[#8B5CF6]"
+                    className="w-full h-10 pl-10 pr-3 bg-white border border-[#E2E8F0] rounded-xl text-xs font-mono text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#2563EB] focus:ring-1 focus:ring-[#2563EB]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#F5F7FF] mb-1">
+                <label className="block text-xs font-semibold text-[#0F172A] mb-1">
                   Department / Administrative Unit
                 </label>
                 <div className="relative">
-                  <Building className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#627299]" />
+                  <Building className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94A3B8]" />
                   <input
                     type="text"
                     value={adminDepartment}
                     onChange={(e) => setAdminDepartment(e.target.value)}
                     placeholder="e.g. Dean Office / IT Administration"
-                    className="w-full h-10 pl-10 pr-3 bg-[#1B2540] border border-[#29324C] rounded-xl text-xs text-[#F5F7FF] placeholder:text-[#627299] focus:border-[#8B5CF6]"
+                    className="w-full h-10 pl-10 pr-3 bg-white border border-[#E2E8F0] rounded-xl text-xs text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#2563EB] focus:ring-1 focus:ring-[#2563EB]"
                   />
                 </div>
               </div>
@@ -965,55 +965,55 @@ export const AuthPages: React.FC = () => {
             {/* Admin Registration Code / Invitation Code */}
             <div>
               <div className="flex items-center justify-between mb-1">
-                <label className="text-xs font-semibold text-[#F5F7FF] flex items-center gap-1.5">
-                  <Key className="w-3.5 h-3.5 text-[#FBBF24]" />
+                <label className="text-xs font-semibold text-[#0F172A] flex items-center gap-1.5">
+                  <Key className="w-3.5 h-3.5 text-[#B45309]" />
                   <span>Admin Registration Code or Invitation Code *</span>
                 </label>
-                <span className="text-[10px] text-[#A7B2CE]">Required for Admin Role</span>
+                <span className="text-[10px] text-[#64748B]">Required for Admin Role</span>
               </div>
               <div className="relative">
-                <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#FBBF24]" />
+                <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#B45309]" />
                 <input
                   type={showInviteCode ? 'text' : 'password'}
                   required
                   value={inviteCode}
                   onChange={(e) => setInviteCode(e.target.value)}
                   placeholder="Enter authorized Dean/IT invitation token"
-                  className="w-full h-11 pl-10 pr-10 bg-[#1B2540] border border-[#29324C] rounded-xl text-xs font-mono text-[#F5F7FF] placeholder:text-[#627299] focus:border-[#FBBF24] focus:ring-1 focus:ring-[#FBBF24] transition-all"
+                  className="w-full h-11 pl-10 pr-10 bg-white border border-[#E2E8F0] rounded-xl text-xs font-mono text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#B45309] focus:ring-1 focus:ring-[#B45309] transition-all"
                 />
                 <button
                   type="button"
                   onClick={() => setShowInviteCode(!showInviteCode)}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#627299] hover:text-[#F5F7FF]"
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#94A3B8] hover:text-[#0F172A]"
                   aria-label="Toggle code visibility"
                 >
                   {showInviteCode ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
               </div>
-              <p className="text-[11px] text-[#A7B2CE] mt-1">
+              <p className="text-[11px] text-[#64748B] mt-1">
                 Demonstration note: Invitation tokens are generated by Dean Dr. Nathan via the Admin Console &gt; Accounts tab. Codes are verified via SHA-256 hash without plaintext exposure.
               </p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-semibold text-[#F5F7FF] mb-1">
+                <label className="block text-xs font-semibold text-[#0F172A] mb-1">
                   Administrator Password *
                 </label>
                 <div className="relative">
-                  <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#627299]" />
+                  <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94A3B8]" />
                   <input
                     type={showPassword ? 'text' : 'password'}
                     required
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Min 6 characters"
-                    className="w-full h-10 pl-10 pr-9 bg-[#1B2540] border border-[#29324C] rounded-xl text-xs text-[#F5F7FF] placeholder:text-[#627299] focus:border-[#8B5CF6]"
+                    className="w-full h-10 pl-10 pr-9 bg-white border border-[#E2E8F0] rounded-xl text-xs text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#2563EB] focus:ring-1 focus:ring-[#2563EB]"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#627299] hover:text-[#F5F7FF]"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#94A3B8] hover:text-[#0F172A]"
                   >
                     {showPassword ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                   </button>
@@ -1021,23 +1021,23 @@ export const AuthPages: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#F5F7FF] mb-1">
+                <label className="block text-xs font-semibold text-[#0F172A] mb-1">
                   Confirm Password *
                 </label>
                 <div className="relative">
-                  <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#627299]" />
+                  <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94A3B8]" />
                   <input
                     type={showConfirmPassword ? 'text' : 'password'}
                     required
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     placeholder="Re-enter password"
-                    className="w-full h-10 pl-10 pr-9 bg-[#1B2540] border border-[#29324C] rounded-xl text-xs text-[#F5F7FF] placeholder:text-[#627299] focus:border-[#8B5CF6]"
+                    className="w-full h-10 pl-10 pr-9 bg-white border border-[#E2E8F0] rounded-xl text-xs text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#2563EB] focus:ring-1 focus:ring-[#2563EB]"
                   />
                   <button
                     type="button"
                     onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#627299] hover:text-[#F5F7FF]"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#94A3B8] hover:text-[#0F172A]"
                   >
                     {showConfirmPassword ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                   </button>
@@ -1048,17 +1048,17 @@ export const AuthPages: React.FC = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 bg-[#8B5CF6] hover:bg-[#7C3AED] text-white text-xs font-bold rounded-xl shadow-md shadow-violet-950/40 transition-all disabled:opacity-50"
+              className="w-full py-3 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold rounded-xl shadow-xs transition-all disabled:opacity-50"
             >
               {loading ? 'Verifying Authorization & Provisioning...' : 'Provision Administrator Account'}
             </button>
 
-            <div className="pt-2 text-center text-xs text-[#A7B2CE]">
+            <div className="pt-2 text-center text-xs text-[#64748B]">
               Already have an administrator account?{' '}
               <button
                 type="button"
                 onClick={() => setSearchParams({ mode: 'signin' })}
-                className="text-[#8B5CF6] hover:text-[#A78BFA] font-bold hover:underline"
+                className="text-[#2563EB] hover:text-[#1D4ED8] font-bold hover:underline"
               >
                 Sign In
               </button>
@@ -1069,15 +1069,15 @@ export const AuthPages: React.FC = () => {
         {/* 5. FORGOT PASSWORD */}
         {activeTab === 'forgot' && (
           <form onSubmit={handleForgotPassword} className="space-y-4">
-            <div className="p-3.5 bg-[#1B2540] border border-[#29324C] rounded-xl text-[11px] text-[#A7B2CE] flex items-start gap-2">
-              <Info className="w-4 h-4 text-[#22D3EE] shrink-0 mt-0.5" />
+            <div className="p-3.5 bg-slate-50 border border-[#E2E8F0] rounded-xl text-[11px] text-[#64748B] flex items-start gap-2">
+              <Info className="w-4 h-4 text-[#2563EB] shrink-0 mt-0.5" />
               <span>
                 Enter your registered Easwari demonstration email to verify your mock account. Since this application runs without a backend mail server, you will proceed directly to choose a new password.
               </span>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#F5F7FF] mb-1">
+              <label className="block text-xs font-semibold text-[#0F172A] mb-1">
                 College Email Address
               </label>
               <input
@@ -1086,14 +1086,14 @@ export const AuthPages: React.FC = () => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="e.g. aditya.r@easwari.ac.in"
-                className="w-full h-10 px-3 bg-[#1B2540] border border-[#29324C] rounded-xl text-xs text-[#F5F7FF] placeholder:text-[#627299] focus:border-[#8B5CF6]"
+                className="w-full h-10 px-3 bg-white border border-[#E2E8F0] rounded-xl text-xs text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#2563EB] focus:ring-1 focus:ring-[#2563EB]"
               />
             </div>
 
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-2.5 bg-[#8B5CF6] hover:bg-[#7C3AED] text-white text-xs font-bold rounded-xl shadow-md shadow-violet-950/40"
+              className="w-full py-2.5 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold rounded-xl shadow-xs"
             >
               {loading ? 'Verifying Account...' : 'Verify Demo Account'}
             </button>
@@ -1102,14 +1102,14 @@ export const AuthPages: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setSearchParams({ mode: 'reset', email })}
-                className="text-[#8B5CF6] hover:text-[#A78BFA] hover:underline font-semibold"
+                className="text-[#2563EB] hover:text-[#1D4ED8] hover:underline font-semibold"
               >
                 Enter New Password &rarr;
               </button>
               <button
                 type="button"
                 onClick={() => setSearchParams({ mode: 'signin' })}
-                className="text-[#A7B2CE] hover:text-[#F5F7FF]"
+                className="text-[#64748B] hover:text-[#0F172A]"
               >
                 Back to Sign In
               </button>
@@ -1120,15 +1120,15 @@ export const AuthPages: React.FC = () => {
         {/* 6. RESET PASSWORD */}
         {activeTab === 'reset' && (
           <form onSubmit={handleResetPassword} className="space-y-4">
-            <div className="p-3.5 bg-[#1B2540] border border-[#29324C] rounded-xl text-[11px] text-[#A7B2CE] flex items-start gap-2">
-              <Info className="w-4 h-4 text-[#22D3EE] shrink-0 mt-0.5" />
+            <div className="p-3.5 bg-slate-50 border border-[#E2E8F0] rounded-xl text-[11px] text-[#64748B] flex items-start gap-2">
+              <Info className="w-4 h-4 text-[#2563EB] shrink-0 mt-0.5" />
               <span>
                 Set a new simulated password for your demo account. Changes are saved directly in browser storage and will take effect for subsequent sign-ins.
               </span>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#F5F7FF] mb-1">
+              <label className="block text-xs font-semibold text-[#0F172A] mb-1">
                 College Email Address *
               </label>
               <input
@@ -1137,12 +1137,12 @@ export const AuthPages: React.FC = () => {
                 value={resetEmail || email}
                 onChange={(e) => setResetEmail(e.target.value)}
                 placeholder="e.g. aditya.r@easwari.ac.in"
-                className="w-full h-10 px-3 bg-[#1B2540] border border-[#29324C] rounded-xl text-xs text-[#F5F7FF] placeholder:text-[#627299] focus:border-[#8B5CF6]"
+                className="w-full h-10 px-3 bg-white border border-[#E2E8F0] rounded-xl text-xs text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#2563EB] focus:ring-1 focus:ring-[#2563EB]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#F5F7FF] mb-1">
+              <label className="block text-xs font-semibold text-[#0F172A] mb-1">
                 New Demonstration Password *
               </label>
               <input
@@ -1151,14 +1151,14 @@ export const AuthPages: React.FC = () => {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="At least 6 characters"
-                className="w-full h-10 px-3 bg-[#1B2540] border border-[#29324C] rounded-xl text-xs text-[#F5F7FF] placeholder:text-[#627299] focus:border-[#8B5CF6]"
+                className="w-full h-10 px-3 bg-white border border-[#E2E8F0] rounded-xl text-xs text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#2563EB] focus:ring-1 focus:ring-[#2563EB]"
               />
             </div>
 
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-2.5 bg-[#8B5CF6] hover:bg-[#7C3AED] text-white text-xs font-bold rounded-xl shadow-md shadow-violet-950/40"
+              className="w-full py-2.5 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold rounded-xl shadow-xs"
             >
               {loading ? 'Saving...' : 'Update Demonstration Password'}
             </button>
@@ -1167,7 +1167,7 @@ export const AuthPages: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setSearchParams({ mode: 'signin' })}
-                className="text-xs text-[#8B5CF6] hover:text-[#A78BFA] font-bold hover:underline"
+                className="text-xs text-[#2563EB] hover:text-[#1D4ED8] font-bold hover:underline"
               >
                 Back to Sign In
               </button>
@@ -1179,16 +1179,16 @@ export const AuthPages: React.FC = () => {
       </div>
 
       {/* Security Architecture Notice */}
-      <div className="p-4 bg-[#151D32] border border-[#29324C] rounded-2xl text-[11px] text-[#A7B2CE] space-y-2">
-        <div className="flex items-center gap-2 text-[#22D3EE] font-bold text-xs">
-          <Shield className="w-4 h-4 text-[#22D3EE]" />
+      <div className="p-4 bg-white border border-[#E2E8F0] rounded-2xl text-[11px] text-[#64748B] space-y-2 shadow-xs">
+        <div className="flex items-center gap-2 text-[#2563EB] font-bold text-xs">
+          <Shield className="w-4 h-4 text-[#2563EB]" />
           <span>Security Architecture &amp; Privilege Separation Notice</span>
         </div>
         <p className="leading-relaxed">
-          <strong className="text-[#F5F7FF]">Frontend Demonstration Safeguards:</strong> In this individual student project, administrative provisioning uses client-side SHA-256 token verification. Plaintext secrets are never stored in browser storage or hardcoded in source code.
+          <strong className="text-[#0F172A]">Frontend Demonstration Safeguards:</strong> In this individual student project, administrative provisioning uses client-side SHA-256 token verification. Plaintext secrets are never stored in browser storage or hardcoded in source code.
         </p>
         <p className="leading-relaxed">
-          <strong className="text-[#F5F7FF]">Production Backend Requirement:</strong> Client-side code running in browser storage cannot enforce tamper-proof privilege separation against technical users who inspect localStorage. In a production institutional deployment, true security requires a trusted backend (e.g. Node.js/Java API with database row-level security and campus LDAP/SSO) to enforce role assignments.
+          <strong className="text-[#0F172A]">Production Backend Requirement:</strong> Client-side code running in browser storage cannot enforce tamper-proof privilege separation against technical users who inspect localStorage. In a production institutional deployment, true security requires a trusted backend (e.g. Node.js/Java API with database row-level security and campus LDAP/SSO) to enforce role assignments.
         </p>
       </div>
     </div>

@@ -7,86 +7,86 @@ interface StatusBadgeProps {
 }
 
 export const StatusBadge: React.FC<StatusBadgeProps> = ({ status, size = 'md' }) => {
-  let bg = 'bg-[#1B2540]';
-  let border = 'border-[#29324C]';
-  let text = 'text-[#A7B2CE]';
-  let dot = 'bg-[#627299]';
+  let bg = 'bg-slate-100';
+  let border = 'border-slate-200';
+  let text = 'text-slate-700';
+  let dot = 'bg-slate-400';
   let label = status.replace(/_/g, ' ');
 
   switch (status) {
     case 'reported':
     case 'submitted':
-      bg = 'bg-[#22D3EE]/10';
-      border = 'border-[#22D3EE]/30';
-      text = 'text-[#22D3EE]';
-      dot = 'bg-[#22D3EE] shadow-[0_0_8px_rgba(34,211,238,0.5)]';
+      bg = 'bg-blue-50';
+      border = 'border-blue-200';
+      text = 'text-blue-700';
+      dot = 'bg-blue-600';
       label = status === 'submitted' ? 'Claim Submitted' : 'Reported';
       break;
 
     case 'awaiting_intake':
-      bg = 'bg-[#FBBF24]/10';
-      border = 'border-[#FBBF24]/30';
-      text = 'text-[#FBBF24]';
-      dot = 'bg-[#FBBF24] animate-pulse shadow-[0_0_8px_rgba(251,191,36,0.5)]';
+      bg = 'bg-amber-50';
+      border = 'border-amber-200';
+      text = 'text-amber-800';
+      dot = 'bg-amber-600';
       label = 'Awaiting Intake';
       break;
 
     case 'in_custody':
-      bg = 'bg-[#34D399]/10';
-      border = 'border-[#34D399]/30';
-      text = 'text-[#34D399]';
-      dot = 'bg-[#34D399] shadow-[0_0_8px_rgba(52,211,153,0.5)]';
+      bg = 'bg-emerald-50';
+      border = 'border-emerald-200';
+      text = 'text-emerald-700';
+      dot = 'bg-emerald-600';
       label = 'In Campus Custody';
       break;
 
     case 'potential_match':
-      bg = 'bg-[#8B5CF6]/15';
-      border = 'border-[#8B5CF6]/40';
-      text = 'text-[#C4B5FD]';
-      dot = 'bg-[#8B5CF6] animate-ping shadow-[0_0_8px_rgba(139,92,246,0.6)]';
+      bg = 'bg-indigo-50';
+      border = 'border-indigo-200';
+      text = 'text-indigo-700';
+      dot = 'bg-indigo-600 animate-ping';
       label = 'Potential Match Found';
       break;
 
     case 'claim_pending':
     case 'under_review':
-      bg = 'bg-[#FBBF24]/15';
-      border = 'border-[#FBBF24]/40';
-      text = 'text-[#FDE68A]';
-      dot = 'bg-[#FBBF24] shadow-[0_0_8px_rgba(251,191,36,0.5)]';
+      bg = 'bg-amber-50';
+      border = 'border-amber-200';
+      text = 'text-amber-800';
+      dot = 'bg-amber-600';
       label = status === 'under_review' ? 'Under Review' : 'Claim Pending';
       break;
 
     case 'evidence_requested':
-      bg = 'bg-[#FB923C]/15';
-      border = 'border-[#FB923C]/40';
-      text = 'text-[#FDBA74]';
-      dot = 'bg-[#FB923C] animate-pulse shadow-[0_0_8px_rgba(251,146,60,0.5)]';
+      bg = 'bg-orange-50';
+      border = 'border-orange-200';
+      text = 'text-orange-800';
+      dot = 'bg-orange-600';
       label = 'Evidence Requested';
       break;
 
     case 'ready_for_pickup':
     case 'approved':
-      bg = 'bg-[#34D399]/15';
-      border = 'border-[#34D399]/40';
-      text = 'text-[#6EE7B7]';
-      dot = 'bg-[#34D399] shadow-[0_0_8px_rgba(52,211,153,0.5)]';
+      bg = 'bg-emerald-50';
+      border = 'border-emerald-200';
+      text = 'text-emerald-700';
+      dot = 'bg-emerald-600';
       label = status === 'approved' ? 'Claim Approved' : 'Ready for Pickup';
       break;
 
     case 'returned':
-      bg = 'bg-[#1B2540]';
-      border = 'border-[#29324C]';
-      text = 'text-[#A7B2CE]';
-      dot = 'bg-[#627299]';
+      bg = 'bg-slate-100';
+      border = 'border-slate-200';
+      text = 'text-slate-600';
+      dot = 'bg-slate-400';
       label = 'Returned / Resolved';
       break;
 
     case 'rejected':
     case 'cancelled':
-      bg = 'bg-[#F87171]/15';
-      border = 'border-[#F87171]/35';
-      text = 'text-[#FCA5A5]';
-      dot = 'bg-[#F87171]';
+      bg = 'bg-rose-50';
+      border = 'border-rose-200';
+      text = 'text-rose-700';
+      dot = 'bg-rose-600';
       label = status === 'rejected' ? 'Claim Declined' : 'Cancelled';
       break;
   }

@@ -18,7 +18,7 @@ import { AuthPages } from './pages/AuthPages';
 
 export const App: React.FC = () => {
   return (
-    <div className="min-h-screen flex flex-col bg-surface text-on-surface antialiased">
+    <div className="min-h-screen flex flex-col bg-[#F1F5F9] text-[#0F172A] antialiased">
       {/* Navigation */}
       <Navbar />
 

@@ -21,28 +21,28 @@ export const NotificationDrawer: React.FC<NotificationDrawerProps> = ({ isOpen, 
   const getIcon = (type: string) => {
     switch (type) {
       case 'match':
-        return <Sparkles className="w-4 h-4 text-[#8B5CF6]" />;
+        return <Sparkles className="w-4 h-4 text-[#2563EB]" />;
       case 'claim':
-        return <ShieldCheck className="w-4 h-4 text-[#34D399]" />;
+        return <ShieldCheck className="w-4 h-4 text-[#15803D]" />;
       case 'custody':
-        return <FileText className="w-4 h-4 text-[#22D3EE]" />;
+        return <FileText className="w-4 h-4 text-[#2563EB]" />;
       default:
-        return <AlertTriangle className="w-4 h-4 text-[#FBBF24]" />;
+        return <AlertTriangle className="w-4 h-4 text-[#B45309]" />;
     }
   };
 
   return (
     <div className="fixed inset-0 z-50 overflow-hidden">
-      <div className="absolute inset-0 bg-[#0B1020]/80 backdrop-blur-sm transition-opacity" onClick={onClose} />
+      <div className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm transition-opacity" onClick={onClose} />
       <div className="fixed inset-y-0 right-0 max-w-full flex pl-10">
-        <div className="w-screen max-w-md bg-[#151D32] border-l border-[#29324C] shadow-2xl flex flex-col">
+        <div className="w-screen max-w-md bg-white border-l border-[#E2E8F0] shadow-2xl flex flex-col">
           {/* Header */}
-          <div className="p-4 border-b border-[#29324C] flex items-center justify-between bg-[#1B2540]">
+          <div className="p-4 border-b border-[#E2E8F0] flex items-center justify-between bg-[#F8FAFC]">
             <div className="flex items-center gap-2">
-              <Bell className="w-5 h-5 text-[#8B5CF6]" />
-              <h2 className="text-base font-semibold text-[#F5F7FF]">Campus Notifications</h2>
+              <Bell className="w-5 h-5 text-[#2563EB]" />
+              <h2 className="text-base font-semibold text-[#0F172A]">Campus Notifications</h2>
               {unreadCount > 0 && (
-                <span className="bg-[#8B5CF6] text-white text-xs px-2 py-0.5 rounded-full font-bold shadow-[0_0_8px_rgba(139,92,246,0.6)]">
+                <span className="bg-[#2563EB] text-white text-xs px-2 py-0.5 rounded-full font-bold shadow-sm">
                   {unreadCount} new
                 </span>
               )}
@@ -51,14 +51,14 @@ export const NotificationDrawer: React.FC<NotificationDrawerProps> = ({ isOpen, 
               {unreadCount > 0 && (
                 <button
                   onClick={markAllNotificationsRead}
-                  className="text-xs text-[#8B5CF6] hover:text-[#A78BFA] hover:underline flex items-center gap-1 font-medium"
+                  className="text-xs text-[#2563EB] hover:text-[#1D4ED8] hover:underline flex items-center gap-1 font-medium"
                 >
                   <CheckCheck className="w-3.5 h-3.5" /> Mark all read
                 </button>
               )}
               <button
                 onClick={onClose}
-                className="p-1 rounded-lg text-[#A7B2CE] hover:text-[#F5F7FF] hover:bg-[#151D32] transition-colors"
+                className="p-1 rounded-lg text-[#64748B] hover:text-[#0F172A] hover:bg-slate-100 transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -66,12 +66,12 @@ export const NotificationDrawer: React.FC<NotificationDrawerProps> = ({ isOpen, 
           </div>
 
           {/* List */}
-          <div className="flex-1 overflow-y-auto divide-y divide-[#29324C] p-2">
+          <div className="flex-1 overflow-y-auto divide-y divide-[#E2E8F0] p-3 space-y-2">
             {userNotifs.length === 0 ? (
               <div className="text-center py-16 px-4">
-                <Bell className="w-10 h-10 text-[#627299] mx-auto mb-2 opacity-40" />
-                <p className="text-sm font-semibold text-[#F5F7FF]">No notifications</p>
-                <p className="text-xs text-[#A7B2CE] mt-1">
+                <Bell className="w-10 h-10 text-[#94A3B8] mx-auto mb-2 opacity-50" />
+                <p className="text-sm font-semibold text-[#0F172A]">No notifications</p>
+                <p className="text-xs text-[#64748B] mt-1">
                   You are all caught up with campus match and claim activities.
                 </p>
               </div>
@@ -80,27 +80,27 @@ export const NotificationDrawer: React.FC<NotificationDrawerProps> = ({ isOpen, 
                 <div
                   key={notif.id}
                   className={`p-3.5 rounded-xl transition-colors ${
-                    notif.read ? 'bg-transparent' : 'bg-[#8B5CF6]/10 border border-[#8B5CF6]/25'
+                    notif.read ? 'bg-white border border-[#E2E8F0]' : 'bg-[#EFF6FF] border border-[#BFDBFE]'
                   }`}
                 >
                   <div className="flex items-start gap-3">
-                    <div className="w-8 h-8 rounded-lg bg-[#1B2540] border border-[#29324C] flex items-center justify-center shrink-0 mt-0.5">
+                    <div className="w-8 h-8 rounded-lg bg-white border border-[#E2E8F0] flex items-center justify-center shrink-0 mt-0.5 shadow-xs">
                       {getIcon(notif.type)}
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between gap-2">
-                        <h3 className={`text-xs font-semibold ${notif.read ? 'text-[#F5F7FF]' : 'text-[#C4B5FD]'}`}>
+                        <h3 className={`text-xs font-semibold ${notif.read ? 'text-[#0F172A]' : 'text-[#1E40AF] font-bold'}`}>
                           {notif.title}
                         </h3>
                         {!notif.read && (
-                          <span className="w-2 h-2 rounded-full bg-[#8B5CF6] shadow-[0_0_6px_rgba(139,92,246,0.8)] shrink-0" />
+                          <span className="w-2 h-2 rounded-full bg-[#2563EB] shrink-0" />
                         )}
                       </div>
-                      <p className="text-xs text-[#A7B2CE] mt-1 leading-relaxed">
+                      <p className="text-xs text-[#64748B] mt-1 leading-relaxed">
                         {notif.message}
                       </p>
-                      <div className="flex items-center justify-between mt-2 pt-1 border-t border-[#29324C]">
-                        <span className="text-[10px] text-[#627299] font-mono">
+                      <div className="flex items-center justify-between mt-2 pt-1 border-t border-[#E2E8F0]">
+                        <span className="text-[10px] text-[#94A3B8] font-mono">
                           {new Date(notif.createdAt).toLocaleDateString([], {
                             month: 'short',
                             day: 'numeric',
@@ -116,7 +116,7 @@ export const NotificationDrawer: React.FC<NotificationDrawerProps> = ({ isOpen, 
                                 markNotificationRead(notif.id);
                                 onClose();
                               }}
-                              className="text-[11px] text-[#22D3EE] font-semibold hover:underline"
+                              className="text-[11px] text-[#2563EB] font-semibold hover:underline"
                             >
                               View &rarr;
                             </Link>
@@ -124,7 +124,7 @@ export const NotificationDrawer: React.FC<NotificationDrawerProps> = ({ isOpen, 
                           {!notif.read && (
                             <button
                               onClick={() => markNotificationRead(notif.id)}
-                              className="text-[10px] text-[#A7B2CE] hover:text-[#F5F7FF]"
+                              className="text-[10px] text-[#64748B] hover:text-[#0F172A]"
                             >
                               Mark read
                             </button>
@@ -139,7 +139,7 @@ export const NotificationDrawer: React.FC<NotificationDrawerProps> = ({ isOpen, 
           </div>
 
           {/* Footer Notice */}
-          <div className="p-3 bg-[#1B2540] border-t border-[#29324C] text-[11px] text-[#A7B2CE] text-center">
+          <div className="p-3 bg-[#F8FAFC] border-t border-[#E2E8F0] text-[11px] text-[#64748B] text-center">
             Demonstration alert node: updates trigger from local browser events.
           </div>
         </div>

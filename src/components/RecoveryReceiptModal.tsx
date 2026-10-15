@@ -20,24 +20,24 @@ export const RecoveryReceiptModal: React.FC<RecoveryReceiptModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#0B1020]/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-      <div className="bg-[#151D32] border border-[#29324C] rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl space-y-6 my-8 animate-in fade-in zoom-in-95 duration-150">
+    <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+      <div className="bg-white border border-[#E2E8F0] rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl space-y-6 my-8 animate-in fade-in zoom-in-95 duration-150">
         {/* Actions bar (hidden in print) */}
-        <div className="flex items-center justify-between pb-3 border-b border-[#29324C] print:hidden">
-          <div className="flex items-center gap-2 text-[#34D399] font-bold text-sm">
-            <CheckCircle className="w-5 h-5 text-[#34D399]" />
-            <span className="text-[#F5F7FF]">Campus Property Custody Handover Certificate</span>
+        <div className="flex items-center justify-between pb-3 border-b border-[#E2E8F0] print:hidden">
+          <div className="flex items-center gap-2 text-[#15803D] font-bold text-sm">
+            <CheckCircle className="w-5 h-5 text-[#15803D]" />
+            <span className="text-[#0F172A]">Campus Property Custody Handover Certificate</span>
           </div>
           <div className="flex items-center gap-2">
             <button
               onClick={handlePrint}
-              className="px-3.5 py-1.5 bg-[#1B2540] hover:bg-[#222D4D] text-[#22D3EE] border border-[#29324C] rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-colors"
+              className="px-3.5 py-1.5 bg-blue-50 hover:bg-blue-100 text-[#1E40AF] border border-blue-200 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-colors"
             >
               <Printer className="w-4 h-4" /> Print Receipt
             </button>
             <button
               onClick={onClose}
-              className="p-1.5 rounded-xl text-[#A7B2CE] hover:text-[#F5F7FF] hover:bg-[#1B2540] transition-colors"
+              className="p-1.5 rounded-xl text-[#64748B] hover:text-[#0F172A] hover:bg-slate-100 transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
@@ -47,17 +47,17 @@ export const RecoveryReceiptModal: React.FC<RecoveryReceiptModalProps> = ({
         {/* Printable Receipt Certificate Container (White for crisp physical printing) */}
         <div
           id="printable-receipt"
-          className="bg-white p-6 sm:p-8 rounded-2xl border-2 border-violet-200 space-y-6 text-slate-900 shadow-md"
+          className="bg-white p-6 sm:p-8 rounded-2xl border-2 border-blue-200 space-y-6 text-slate-900 shadow-sm"
         >
           {/* Institutional Header */}
-          <div className="text-center pb-4 border-b-2 border-violet-100 space-y-1">
-            <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-violet-600 text-white mb-2 shadow-sm">
+          <div className="text-center pb-4 border-b-2 border-slate-100 space-y-1">
+            <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-[#101F3C] text-white mb-2 shadow-xs">
               <Shield className="w-7 h-7" />
             </div>
-            <h1 className="text-base font-bold text-violet-900 tracking-wide uppercase">
+            <h1 className="text-base font-bold text-[#101F3C] tracking-wide uppercase">
               Easwari Engineering College
             </h1>
-            <p className="text-xs font-semibold text-cyan-800">
+            <p className="text-xs font-semibold text-[#2563EB]">
               Campus Security &amp; Property Custody Division
             </p>
             <p className="text-[11px] text-slate-500">
@@ -72,7 +72,7 @@ export const RecoveryReceiptModal: React.FC<RecoveryReceiptModalProps> = ({
           <div className="grid grid-cols-2 gap-4 text-xs bg-slate-50 p-4 rounded-xl border border-slate-200">
             <div>
               <span className="text-slate-500 font-medium block">Voucher Reference:</span>
-              <span className="font-mono font-bold text-violet-700 text-sm">
+              <span className="font-mono font-bold text-[#2563EB] text-sm">
                 {receipt.receiptNumber}
               </span>
             </div>
@@ -171,7 +171,7 @@ export const RecoveryReceiptModal: React.FC<RecoveryReceiptModalProps> = ({
         <div className="flex items-center justify-end gap-3 pt-2 print:hidden">
           <button
             onClick={onClose}
-            className="px-5 py-2.5 bg-[#8B5CF6] hover:bg-[#7C3AED] text-white text-xs font-semibold rounded-xl shadow-md shadow-violet-950/40 transition-all"
+            className="px-5 py-2.5 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold rounded-xl shadow-xs transition-all"
           >
             Done
           </button>

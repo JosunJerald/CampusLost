@@ -4,29 +4,29 @@
 
 @layer base {
   html {
-    color-scheme: dark;
+    color-scheme: light;
   }
   body {
-    @apply bg-background text-on-surface font-sans antialiased;
-    background-color: #0B1020;
-    color: #F5F7FF;
+    background-color: #F1F5F9;
+    color: #0F172A;
+    font-family: 'Inter', sans-serif;
   }
 }
 
-/* Custom dark scrollbars */
+/* Custom navy / slate scrollbars */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #0B1020;
+  background: #F1F5F9;
 }
 ::-webkit-scrollbar-thumb {
-  background: #29324C;
+  background: #CBD5E1;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #3E4B70;
+  background: #94A3B8;
 }
 
 /* Print styling for official campus demonstration handover receipts */

@@ -8,64 +8,64 @@ export default {
   theme: {
     extend: {
       colors: {
-        // SaaS Dark Theme Colors
-        "background": "#0B1020",
-        "on-background": "#F5F7FF",
-        "surface": "#0B1020",
-        "surface-container-lowest": "#151D32", // elevated panels
-        "surface-container-low": "#1B2540",    // secondary surfaces
-        "surface-container": "#1B2540",
-        "surface-container-high": "#222D4D",
-        "surface-container-highest": "#29365C",
-        "surface-bright": "#1F2B49",
-        "surface-dim": "#0B1020",
-        "surface-variant": "#1B2540",
-        "inverse-surface": "#F5F7FF",
-        "inverse-on-surface": "#0B1020",
+        // Navy Blue and White SaaS Design System
+        navy: {
+          DEFAULT: "#101F3C",
+          50: "#F0F4FA",
+          100: "#DCE6F5",
+          200: "#B8CCE9",
+          700: "#1A2F57",
+          800: "#142546",
+          900: "#101F3C",
+          950: "#0A1427",
+        },
+        background: "#F1F5F9",
+        surface: "#FFFFFF",
+        "surface-container": "#F8FAFC",
+        "surface-container-low": "#F1F5F9",
+        "surface-container-high": "#E2E8F0",
+        "on-background": "#0F172A",
+        "on-surface": "#0F172A",
+        "on-surface-variant": "#64748B",
+        outline: "#94A3B8",
+        "outline-variant": "#E2E8F0",
 
-        // Primary Accent: Vibrant Violet
-        "primary": "#8B5CF6",
-        "primary-container": "#7C3AED",
+        // Primary Accent: Blue #2563EB
+        primary: {
+          DEFAULT: "#2563EB",
+          hover: "#1D4ED8",
+          light: "#EFF6FF",
+          container: "#EFF6FF",
+        },
         "on-primary": "#FFFFFF",
-        "on-primary-container": "#EDE9FE",
-        "primary-fixed": "#4C1D95",
-        "primary-fixed-dim": "#2E1065",
-        "on-primary-fixed": "#EDE9FE",
-        "on-primary-fixed-variant": "#DDD6FE",
-        "inverse-primary": "#A78BFA",
-        "surface-tint": "#8B5CF6",
+        "on-primary-container": "#1E40AF",
 
-        // Secondary Accent: Cyan
-        "secondary": "#22D3EE",
-        "secondary-container": "#0E7490",
-        "on-secondary": "#0B1020",
-        "on-secondary-container": "#CFFAFE",
-        "secondary-fixed": "#164E63",
-        "secondary-fixed-dim": "#083344",
-        "on-secondary-fixed": "#CFFAFE",
-        "on-secondary-fixed-variant": "#A5F3FC",
-
-        // Tertiary: Cyan / Sky variant
-        "tertiary": "#06B6D4",
-        "tertiary-container": "#155E75",
-        "on-tertiary": "#0B1020",
-        "on-tertiary-container": "#E0F2FE",
-        "tertiary-fixed": "#155E75",
-        "tertiary-fixed-dim": "#083344",
-        "on-tertiary-fixed": "#CFFAFE",
-        "on-tertiary-fixed-variant": "#A5F3FC",
-
-        // Text & Borders
-        "on-surface": "#F5F7FF",         // primary text
-        "on-surface-variant": "#A7B2CE", // secondary text
-        "outline": "#627299",            // tertiary / muted text
-        "outline-variant": "#29324C",    // subtle borders
+        // Secondary: Navy #101F3C
+        secondary: {
+          DEFAULT: "#101F3C",
+          container: "#F0F4FA",
+        },
+        "on-secondary": "#FFFFFF",
 
         // Semantic Alerts
-        "error": "#F87171",
-        "error-container": "#450A0A",
-        "on-error": "#FFFFFF",
-        "on-error-container": "#FECACA",
+        success: {
+          DEFAULT: "#15803D",
+          container: "#F0FDF4",
+          border: "#BBF7D0",
+          text: "#15803D",
+        },
+        warning: {
+          DEFAULT: "#B45309",
+          container: "#FFFBEB",
+          border: "#FDE68A",
+          text: "#B45309",
+        },
+        error: {
+          DEFAULT: "#B91C1C",
+          container: "#FEF2F2",
+          border: "#FECACA",
+          text: "#B91C1C",
+        },
       },
       fontFamily: {
         sans: ["Inter", "sans-serif"],
