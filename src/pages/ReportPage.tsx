@@ -9,6 +9,8 @@ import {
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { ItemCategory, CampusBuilding, ItemType } from '../types';
+import { motion, AnimatePresence } from 'framer-motion';
+import { springTransition, buttonPressProps } from '../utils/motion';
 
 export const ReportPage: React.FC = () => {
   const { addItem, currentUser } = useApp();
@@ -164,19 +166,24 @@ export const ReportPage: React.FC = () => {
       </div>
 
       {/* Mode Switcher Toggle */}
-      <div className="bg-slate-100 border border-[#E2E8F0] rounded-2xl p-1.5 flex gap-2 shadow-xs">
+      <div className="bg-slate-100 border border-[#E2E8F0] rounded-2xl p-1.5 flex gap-2 shadow-xs relative">
         <button
           type="button"
           onClick={() => {
             setMode('lost');
             setSubmittedNotice(null);
           }}
-          className={`flex-1 py-3 px-4 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all ${
-            mode === 'lost'
-              ? 'bg-[#2563EB] text-white shadow-xs'
-              : 'text-[#64748B] hover:bg-white hover:text-[#0F172A]'
+          className={`relative z-10 flex-1 py-3 px-4 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer ${
+            mode === 'lost' ? 'text-white' : 'text-[#64748B] hover:text-[#0F172A]'
           }`}
         >
+          {mode === 'lost' && (
+            <motion.div
+              layoutId="reportModeIndicator"
+              transition={springTransition}
+              className="absolute inset-0 bg-[#2563EB] rounded-xl shadow-xs -z-10"
+            />
+          )}
           <Search className="w-4 h-4" />
           <span>I Lost Something on Campus</span>
         </button>
@@ -187,59 +194,78 @@ export const ReportPage: React.FC = () => {
             setMode('found');
             setSubmittedNotice(null);
           }}
-          className={`flex-1 py-3 px-4 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all ${
-            mode === 'found'
-              ? 'bg-[#2563EB] text-white shadow-xs'
-              : 'text-[#64748B] hover:bg-white hover:text-[#0F172A]'
+          className={`relative z-10 flex-1 py-3 px-4 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer ${
+            mode === 'found' ? 'text-white' : 'text-[#64748B] hover:text-[#0F172A]'
           }`}
         >
+          {mode === 'found' && (
+            <motion.div
+              layoutId="reportModeIndicator"
+              transition={springTransition}
+              className="absolute inset-0 bg-[#2563EB] rounded-xl shadow-xs -z-10"
+            />
+          )}
           <Package className="w-4 h-4" />
           <span>I Found an Unattended Item</span>
         </button>
       </div>
 
       {/* Success Notification Banner */}
-      {submittedNotice && (
-        <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-6 space-y-3 animate-in fade-in zoom-in-95 shadow-xs">
-          <div className="flex items-center gap-2 text-emerald-800 font-bold text-base">
-            <CheckCircle className="w-6 h-6 text-emerald-600" />
-            <span>
-              {submittedNotice.type === 'lost' ? 'Lost Item Report' : 'Found Item Record'} Published!
-            </span>
-          </div>
-          <p className="text-xs text-emerald-900 leading-relaxed">
-            Your report has been logged under reference{' '}
-            <strong className="font-mono text-[#2563EB]">{submittedNotice.id}</strong>. The Smart Match Engine will cross-reference this report with all campus records.
-          </p>
-          <div className="pt-2 flex flex-wrap gap-2">
-            <button
-              onClick={() => navigate('/smart-match')}
-              className="px-4 py-2 bg-[#2563EB] text-white text-xs font-semibold rounded-xl hover:bg-[#1D4ED8] transition-colors shadow-xs"
-            >
-              Check Smart Match Center
-            </button>
-            <button
-              onClick={() => navigate('/my-reports')}
-              className="px-4 py-2 border border-[#E2E8F0] bg-white text-[#0F172A] text-xs font-semibold rounded-xl hover:bg-slate-50 transition-colors shadow-xs"
-            >
-              View in My Reports
-            </button>
-            <button
-              onClick={() => {
-                setSubmittedNotice(null);
-                setTitle('');
-                setDescription('');
-                setPrivateProof('');
-                setSpecificLocation('');
-                setImagePreview(null);
-              }}
-              className="px-4 py-2 text-[#2563EB] text-xs font-semibold hover:underline"
-            >
-              Log Another Item
-            </button>
-          </div>
-        </div>
-      )}
+      <AnimatePresence>
+        {submittedNotice && (
+          <motion.div
+            initial={{ opacity: 0, y: -12, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -12, scale: 0.98 }}
+            transition={springTransition}
+            className="bg-emerald-50 border border-emerald-200 rounded-2xl p-6 space-y-3 shadow-xs"
+          >
+            <div className="flex items-center gap-2 text-emerald-800 font-bold text-base">
+              <CheckCircle className="w-6 h-6 text-emerald-600" />
+              <span>
+                {submittedNotice.type === 'lost' ? 'Lost Item Report' : 'Found Item Record'} Published!
+              </span>
+            </div>
+            <p className="text-xs text-emerald-900 leading-relaxed">
+              Your report has been logged under reference{' '}
+              <strong className="font-mono text-[#2563EB]">{submittedNotice.id}</strong>. The Smart Match Engine will cross-reference this report with all campus records.
+            </p>
+            <div className="pt-2 flex flex-wrap gap-2">
+              <motion.button
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                onClick={() => navigate('/smart-match')}
+                className="px-4 py-2 bg-[#2563EB] text-white text-xs font-semibold rounded-xl hover:bg-[#1D4ED8] transition-colors shadow-xs cursor-pointer"
+              >
+                Check Smart Match Center
+              </motion.button>
+              <motion.button
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                onClick={() => navigate('/my-reports')}
+                className="px-4 py-2 border border-[#E2E8F0] bg-white text-[#0F172A] text-xs font-semibold rounded-xl hover:bg-slate-50 transition-colors shadow-xs cursor-pointer"
+              >
+                View in My Reports
+              </motion.button>
+              <motion.button
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                onClick={() => {
+                  setSubmittedNotice(null);
+                  setTitle('');
+                  setDescription('');
+                  setPrivateProof('');
+                  setSpecificLocation('');
+                  setImagePreview(null);
+                }}
+                className="px-4 py-2 text-[#2563EB] text-xs font-semibold hover:underline cursor-pointer"
+              >
+                Log Another Item
+              </motion.button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Form Container */}
       <form
@@ -328,18 +354,20 @@ export const ReportPage: React.FC = () => {
               {colorOptions.map((c) => {
                 const isSelected = selectedColors.includes(c);
                 return (
-                  <button
+                  <motion.button
                     key={c}
                     type="button"
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
                     onClick={() => toggleColor(c)}
-                    className={`px-3 py-1.5 rounded-lg border text-xs font-medium transition-all ${
+                    className={`px-3 py-1.5 rounded-lg border text-xs font-medium transition-all cursor-pointer ${
                       isSelected
                         ? 'bg-[#2563EB] text-white border-[#2563EB] shadow-xs'
                         : 'bg-slate-50 text-[#64748B] border-[#E2E8F0] hover:bg-slate-100 hover:text-[#0F172A]'
                     }`}
                   >
                     {c}
-                  </button>
+                  </motion.button>
                 );
               })}
             </div>
@@ -435,7 +463,7 @@ export const ReportPage: React.FC = () => {
                 id="staff-handover-checkbox"
                 checked={isHandedToStaff}
                 onChange={(e) => setIsHandedToStaff(e.target.checked)}
-                className="w-4 h-4 mt-1 rounded text-[#2563EB] focus:ring-[#2563EB] bg-white border-[#E2E8F0]"
+                className="w-4 h-4 mt-1 rounded text-[#2563EB] focus:ring-[#2563EB] bg-white border-[#E2E8F0] cursor-pointer"
               />
               <div>
                 <label
@@ -450,22 +478,30 @@ export const ReportPage: React.FC = () => {
               </div>
             </div>
 
-            {isHandedToStaff && (
-              <div className="pt-2 border-t border-amber-200 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                <div>
-                  <label className="block font-semibold text-amber-900 mb-1">
-                    Staff Deposit Location / Desk
-                  </label>
-                  <input
-                    type="text"
-                    value={custodyLocker}
-                    onChange={(e) => setCustodyLocker(e.target.value)}
-                    placeholder="e.g. Admin Block Rm 104 or Security Guard Ext 404"
-                    className="w-full h-9 px-3 bg-white border border-amber-300 rounded-lg text-xs text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#2563EB] outline-hidden"
-                  />
-                </div>
-              </div>
-            )}
+            <AnimatePresence>
+              {isHandedToStaff && (
+                <motion.div
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: 'auto' }}
+                  exit={{ opacity: 0, height: 0 }}
+                  transition={{ duration: 0.2 }}
+                  className="pt-2 border-t border-amber-200 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs overflow-hidden"
+                >
+                  <div>
+                    <label className="block font-semibold text-amber-900 mb-1">
+                      Staff Deposit Location / Desk
+                    </label>
+                    <input
+                      type="text"
+                      value={custodyLocker}
+                      onChange={(e) => setCustodyLocker(e.target.value)}
+                      placeholder="e.g. Admin Block Rm 104 or Security Guard Ext 404"
+                      className="w-full h-9 px-3 bg-white border border-amber-300 rounded-lg text-xs text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#2563EB] outline-hidden"
+                    />
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
         )}
 
@@ -557,24 +593,28 @@ export const ReportPage: React.FC = () => {
 
         {/* Submit Bar */}
         <div className="pt-4 border-t border-[#E2E8F0] flex items-center justify-between">
-          <button
+          <motion.button
             type="button"
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
             onClick={() => navigate('/dashboard')}
-            className="px-5 py-2.5 rounded-xl border border-[#E2E8F0] bg-white text-[#0F172A] text-xs font-semibold hover:bg-slate-50 transition-colors shadow-xs"
+            className="px-5 py-2.5 rounded-xl border border-[#E2E8F0] bg-white text-[#0F172A] text-xs font-semibold hover:bg-slate-50 transition-colors shadow-xs cursor-pointer"
           >
             Cancel
-          </button>
+          </motion.button>
 
-          <button
+          <motion.button
             type="submit"
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
             disabled={isSubmitting}
-            className="px-6 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold shadow-xs flex items-center gap-2 transition-all disabled:opacity-50 active:scale-[0.98]"
+            className="px-6 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold shadow-xs flex items-center gap-2 transition-all disabled:opacity-50 cursor-pointer"
           >
             <CheckCircle className="w-4 h-4" />
             <span>
               {isSubmitting ? 'Publishing...' : `Publish ${mode === 'lost' ? 'Lost' : 'Found'} Report`}
             </span>
-          </button>
+          </motion.button>
         </div>
       </form>
     </div>

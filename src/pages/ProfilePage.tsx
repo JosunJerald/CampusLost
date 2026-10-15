@@ -4,6 +4,8 @@ import { Lock, Bell, CheckCircle, AlertCircle, LogOut } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { storageService } from '../services/storageService';
 import { authService } from '../services/authService';
+import { motion, AnimatePresence } from 'framer-motion';
+import { springTransition } from '../utils/motion';
 
 export const ProfilePage: React.FC = () => {
   const { currentUser, setCurrentUser, logout } = useApp();
@@ -125,12 +127,20 @@ export const ProfilePage: React.FC = () => {
         </p>
       </div>
 
-      {savedSuccess && (
-        <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-2xl text-emerald-800 text-xs font-semibold flex items-center gap-2 shadow-xs">
-          <CheckCircle className="w-4 h-4 text-emerald-600 shrink-0" />
-          <span>Profile preferences updated successfully in browser storage!</span>
-        </div>
-      )}
+      <AnimatePresence>
+        {savedSuccess && (
+          <motion.div
+            initial={{ opacity: 0, y: -8, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -8, scale: 0.98 }}
+            transition={springTransition}
+            className="p-4 bg-emerald-50 border border-emerald-200 rounded-2xl text-emerald-800 text-xs font-semibold flex items-center gap-2 shadow-xs"
+          >
+            <CheckCircle className="w-4 h-4 text-emerald-600 shrink-0" />
+            <span>Profile preferences updated successfully in browser storage!</span>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* User Information Card */}
       <form
@@ -253,65 +263,83 @@ export const ProfilePage: React.FC = () => {
               Simulated credential settings stored in browser localStorage.
             </p>
           </div>
-          <button
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
             onClick={() => setShowPasswordSection(!showPasswordSection)}
-            className="px-3.5 py-1.5 border border-[#E2E8F0] bg-white hover:bg-slate-50 text-[#0F172A] text-xs font-semibold rounded-xl transition-colors shadow-xs"
+            className="px-3.5 py-1.5 border border-[#E2E8F0] bg-white hover:bg-slate-50 text-[#0F172A] text-xs font-semibold rounded-xl transition-colors shadow-xs cursor-pointer"
           >
             {showPasswordSection ? 'Hide' : 'Change Password'}
-          </button>
+          </motion.button>
         </div>
 
-        {passwordMsg && (
-          <div
-            className={`p-3.5 rounded-xl text-xs flex items-center gap-2 ${
-              passwordMsg.isError
-                ? 'bg-rose-50 border border-rose-200 text-rose-700'
-                : 'bg-emerald-50 border border-emerald-200 text-emerald-800'
-            }`}
-          >
-            {passwordMsg.isError ? (
-              <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />
-            ) : (
-              <CheckCircle className="w-4 h-4 shrink-0 text-emerald-600" />
-            )}
-            <span>{passwordMsg.text}</span>
-          </div>
-        )}
+        <AnimatePresence>
+          {passwordMsg && (
+            <motion.div
+              initial={{ opacity: 0, y: -6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              className={`p-3.5 rounded-xl text-xs flex items-center gap-2 ${
+                passwordMsg.isError
+                  ? 'bg-rose-50 border border-rose-200 text-rose-700'
+                  : 'bg-emerald-50 border border-emerald-200 text-emerald-800'
+              }`}
+            >
+              {passwordMsg.isError ? (
+                <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />
+              ) : (
+                <CheckCircle className="w-4 h-4 shrink-0 text-emerald-600" />
+              )}
+              <span>{passwordMsg.text}</span>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
-        {showPasswordSection && (
-          <form onSubmit={handlePasswordChange} className="pt-3 border-t border-[#E2E8F0] space-y-3 text-xs">
-            <div>
-              <label className="block font-semibold text-[#0F172A] mb-1">Current Demonstration Password *</label>
-              <input
-                type="password"
-                required
-                value={currentPassword}
-                onChange={(e) => setCurrentPassword(e.target.value)}
-                placeholder="Enter current password"
-                className="w-full h-10 px-3 bg-slate-50 border border-[#E2E8F0] rounded-xl text-xs text-[#0F172A] placeholder:text-[#94A3B8] focus:bg-white focus:border-[#2563EB] outline-hidden"
-              />
-            </div>
-            <div>
-              <label className="block font-semibold text-[#0F172A] mb-1">New Demonstration Password *</label>
-              <input
-                type="password"
-                required
-                value={newPassword}
-                onChange={(e) => setNewPassword(e.target.value)}
-                placeholder="Enter at least 6 characters"
-                className="w-full h-10 px-3 bg-slate-50 border border-[#E2E8F0] rounded-xl text-xs text-[#0F172A] placeholder:text-[#94A3B8] focus:bg-white focus:border-[#2563EB] outline-hidden"
-              />
-            </div>
-            <div className="flex justify-end pt-1">
-              <button
-                type="submit"
-                className="px-4 py-2 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold rounded-xl shadow-xs transition-all"
-              >
-                Update Password
-              </button>
-            </div>
-          </form>
-        )}
+        <AnimatePresence>
+          {showPasswordSection && (
+            <motion.form
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.25 }}
+              onSubmit={handlePasswordChange}
+              className="pt-3 border-t border-[#E2E8F0] space-y-3 text-xs overflow-hidden"
+            >
+              <div>
+                <label className="block font-semibold text-[#0F172A] mb-1">Current Demonstration Password *</label>
+                <input
+                  type="password"
+                  required
+                  value={currentPassword}
+                  onChange={(e) => setCurrentPassword(e.target.value)}
+                  placeholder="Enter current password"
+                  className="w-full h-10 px-3 bg-slate-50 border border-[#E2E8F0] rounded-xl text-xs text-[#0F172A] placeholder:text-[#94A3B8] focus:bg-white focus:border-[#2563EB] outline-hidden"
+                />
+              </div>
+              <div>
+                <label className="block font-semibold text-[#0F172A] mb-1">New Demonstration Password *</label>
+                <input
+                  type="password"
+                  required
+                  value={newPassword}
+                  onChange={(e) => setNewPassword(e.target.value)}
+                  placeholder="Enter at least 6 characters"
+                  className="w-full h-10 px-3 bg-slate-50 border border-[#E2E8F0] rounded-xl text-xs text-[#0F172A] placeholder:text-[#94A3B8] focus:bg-white focus:border-[#2563EB] outline-hidden"
+                />
+              </div>
+              <div className="flex justify-end pt-1">
+                <motion.button
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  type="submit"
+                  className="px-4 py-2 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold rounded-xl shadow-xs transition-all cursor-pointer"
+                >
+                  Update Password
+                </motion.button>
+              </div>
+            </motion.form>
+          )}
+        </AnimatePresence>
       </div>
 
       {/* Session Card */}
@@ -322,13 +350,15 @@ export const ProfilePage: React.FC = () => {
             Signed in as <strong className="text-[#0F172A]">{currentUser.name}</strong> ({currentUser.email}).
           </p>
         </div>
-        <button
+        <motion.button
+          whileHover={{ scale: 1.02 }}
+          whileTap={{ scale: 0.98 }}
           onClick={handleLogout}
-          className="px-4 py-2 bg-rose-50 border border-rose-200 hover:bg-rose-100 text-rose-700 font-semibold text-xs rounded-xl flex items-center gap-1.5 self-start sm:self-auto transition-colors shadow-xs"
+          className="px-4 py-2 bg-rose-50 border border-rose-200 hover:bg-rose-100 text-rose-700 font-semibold text-xs rounded-xl flex items-center gap-1.5 self-start sm:self-auto transition-colors shadow-xs cursor-pointer"
         >
           <LogOut className="w-4 h-4" />
           <span>Sign Out</span>
-        </button>
+        </motion.button>
       </div>
     </div>
   );

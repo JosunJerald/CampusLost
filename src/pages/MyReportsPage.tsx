@@ -16,6 +16,8 @@ import { StatusBadge } from '../components/StatusBadge';
 import { ItemDetailModal } from '../components/ItemDetailModal';
 import { RecoveryReceiptModal } from '../components/RecoveryReceiptModal';
 import { ItemReport, HandoverReceipt } from '../types';
+import { motion, AnimatePresence } from 'framer-motion';
+import { springTransition, buttonPressProps } from '../utils/motion';
 
 export const MyReportsPage: React.FC = () => {
   const { currentUser, items, claims, deleteItem, receipts, updateClaim } = useApp();
@@ -113,29 +115,43 @@ export const MyReportsPage: React.FC = () => {
       </div>
 
       {/* Tabs */}
-      <div className="border-b border-[#E2E8F0] flex gap-6 text-xs font-bold">
+      <div className="border-b border-[#E2E8F0] flex gap-6 text-xs font-bold relative">
         <button
           onClick={() => handleTabChange('reports')}
-          className={`pb-3 flex items-center gap-2 border-b-2 transition-all ${
+          className={`pb-3 relative flex items-center gap-2 transition-colors cursor-pointer ${
             activeTab === 'reports'
-              ? 'border-[#2563EB] text-[#2563EB] font-bold'
-              : 'border-transparent text-[#64748B] hover:text-[#0F172A]'
+              ? 'text-[#2563EB] font-bold'
+              : 'text-[#64748B] hover:text-[#0F172A]'
           }`}
         >
           <FileText className="w-4 h-4" />
           <span>My Reports ({userItems.length})</span>
+          {activeTab === 'reports' && (
+            <motion.div
+              layoutId="myReportsTabIndicator"
+              transition={springTransition}
+              className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#2563EB]"
+            />
+          )}
         </button>
 
         <button
           onClick={() => handleTabChange('claims')}
-          className={`pb-3 flex items-center gap-2 border-b-2 transition-all ${
+          className={`pb-3 relative flex items-center gap-2 transition-colors cursor-pointer ${
             activeTab === 'claims'
-              ? 'border-[#2563EB] text-[#2563EB] font-bold'
-              : 'border-transparent text-[#64748B] hover:text-[#0F172A]'
+              ? 'text-[#2563EB] font-bold'
+              : 'text-[#64748B] hover:text-[#0F172A]'
           }`}
         >
           <ShieldCheck className="w-4 h-4" />
           <span>My Claims ({userClaims.length})</span>
+          {activeTab === 'claims' && (
+            <motion.div
+              layoutId="myReportsTabIndicator"
+              transition={springTransition}
+              className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#2563EB]"
+            />
+          )}
         </button>
       </div>
 
@@ -486,30 +502,47 @@ export const MyReportsPage: React.FC = () => {
       )}
 
       {/* Confirmation Dialog for Delete/Cancel */}
-      {confirmDeleteId && (
-        <div className="fixed inset-0 z-50 bg-[#0F172A]/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white border border-[#E2E8F0] rounded-2xl sm:rounded-3xl max-w-sm w-full p-6 shadow-xl space-y-4 animate-in fade-in zoom-in-95">
-            <h3 className="font-bold text-base text-[#0F172A]">Cancel this report?</h3>
-            <p className="text-xs text-[#64748B] leading-relaxed">
-              Are you sure you want to remove report #{confirmDeleteId}? This will remove it from search listings and matching algorithms.
-            </p>
-            <div className="flex items-center justify-end gap-2 pt-2">
-              <button
-                onClick={() => setConfirmDeleteId(null)}
-                className="px-3 py-1.5 border border-[#E2E8F0] text-[#0F172A] bg-white rounded-lg text-xs font-semibold hover:bg-slate-50 transition-colors shadow-xs"
-              >
-                Keep Report
-              </button>
-              <button
-                onClick={() => handleDeleteReport(confirmDeleteId)}
-                className="px-3 py-1.5 bg-rose-600 hover:bg-rose-700 text-white rounded-lg text-xs font-semibold transition-colors shadow-xs"
-              >
-                Yes, Cancel Report
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      <AnimatePresence>
+        {confirmDeleteId && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 bg-[#0F172A]/60 backdrop-blur-xs flex items-center justify-center p-4"
+          >
+            <motion.div
+              initial={{ scale: 0.95, opacity: 0, y: 16 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              exit={{ scale: 0.95, opacity: 0, y: 16 }}
+              transition={springTransition}
+              className="bg-white border border-[#E2E8F0] rounded-2xl sm:rounded-3xl max-w-sm w-full p-6 shadow-xl space-y-4"
+            >
+              <h3 className="font-bold text-base text-[#0F172A]">Cancel this report?</h3>
+              <p className="text-xs text-[#64748B] leading-relaxed">
+                Are you sure you want to remove report #{confirmDeleteId}? This will remove it from search listings and matching algorithms.
+              </p>
+              <div className="flex items-center justify-end gap-2 pt-2">
+                <motion.button
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  onClick={() => setConfirmDeleteId(null)}
+                  className="px-3.5 py-1.5 border border-[#E2E8F0] text-[#0F172A] bg-white rounded-xl text-xs font-semibold hover:bg-slate-50 transition-colors shadow-xs cursor-pointer"
+                >
+                  Keep Report
+                </motion.button>
+                <motion.button
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  onClick={() => handleDeleteReport(confirmDeleteId)}
+                  className="px-3.5 py-1.5 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-semibold transition-colors shadow-xs cursor-pointer"
+                >
+                  Yes, Cancel Report
+                </motion.button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Detail Modal */}
       <ItemDetailModal

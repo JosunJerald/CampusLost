@@ -1,5 +1,6 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
   Search,
   X,
@@ -12,6 +13,7 @@ import { ItemCard } from '../components/ItemCard';
 import { ItemDetailModal } from '../components/ItemDetailModal';
 import { ClaimModal } from '../components/ClaimModal';
 import { ItemReport, ItemCategory, CampusBuilding } from '../types';
+import { AnimatedCounter, staggerFast, itemFadeUp } from '../utils/motion';
 
 export const SearchPage: React.FC = () => {
   const { items, currentUser } = useApp();
@@ -164,7 +166,12 @@ export const SearchPage: React.FC = () => {
   return (
     <div className="space-y-6 pb-12">
       {/* FILTER PANEL */}
-      <section className="bg-white border border-[#E2E8F0] rounded-2xl sm:rounded-3xl p-5 sm:p-6 shadow-xs space-y-5">
+      <motion.section
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.3 }}
+        className="bg-white border border-[#E2E8F0] rounded-2xl sm:rounded-3xl p-5 sm:p-6 shadow-xs space-y-5"
+      >
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
             <h1 className="text-xl sm:text-2xl font-bold text-[#0F172A]">
@@ -176,13 +183,13 @@ export const SearchPage: React.FC = () => {
           </div>
 
           {/* Type Toggle: All / Lost / Found */}
-          <div className="inline-flex p-1 bg-slate-100 rounded-xl text-xs font-semibold border border-[#E2E8F0] shrink-0">
+          <div className="inline-flex p-1 bg-slate-100 rounded-xl text-xs font-semibold border border-[#E2E8F0] shrink-0 relative">
             <button
               onClick={() => {
                 setTypeFilter('all');
                 setPage(1);
               }}
-              className={`px-4 py-2 rounded-lg transition-all ${
+              className={`px-4 py-2 rounded-lg transition-all relative ${
                 typeFilter === 'all'
                   ? 'bg-[#2563EB] text-white font-bold shadow-xs'
                   : 'text-[#64748B] hover:text-[#0F172A]'
@@ -195,7 +202,7 @@ export const SearchPage: React.FC = () => {
                 setTypeFilter('lost');
                 setPage(1);
               }}
-              className={`px-4 py-2 rounded-lg transition-all ${
+              className={`px-4 py-2 rounded-lg transition-all relative ${
                 typeFilter === 'lost'
                   ? 'bg-[#2563EB] text-white font-bold shadow-xs'
                   : 'text-[#64748B] hover:text-[#0F172A]'
@@ -208,7 +215,7 @@ export const SearchPage: React.FC = () => {
                 setTypeFilter('found');
                 setPage(1);
               }}
-              className={`px-4 py-2 rounded-lg transition-all ${
+              className={`px-4 py-2 rounded-lg transition-all relative ${
                 typeFilter === 'found'
                   ? 'bg-[#2563EB] text-white font-bold shadow-xs'
                   : 'text-[#64748B] hover:text-[#0F172A]'
@@ -233,12 +240,13 @@ export const SearchPage: React.FC = () => {
             className="w-full h-11 pl-10 pr-10 bg-slate-50 border border-[#E2E8F0] focus:bg-white focus:border-[#2563EB] focus:ring-1 focus:ring-[#2563EB] rounded-xl text-xs text-[#0F172A] placeholder:text-[#94A3B8] transition-all outline-hidden"
           />
           {searchQuery && (
-            <button
+            <motion.button
+              whileTap={{ scale: 0.9 }}
               onClick={() => setSearchQuery('')}
               className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#94A3B8] hover:text-[#0F172A]"
             >
               <X className="w-4 h-4" />
-            </button>
+            </motion.button>
           )}
         </div>
 
@@ -255,7 +263,7 @@ export const SearchPage: React.FC = () => {
                 setCategoryFilter(e.target.value);
                 setPage(1);
               }}
-              className="w-full h-9 bg-slate-50 border border-[#E2E8F0] rounded-xl px-2.5 text-xs text-[#0F172A] focus:bg-white focus:border-[#2563EB] outline-hidden"
+              className="w-full h-9 bg-slate-50 border border-[#E2E8F0] rounded-xl px-2.5 text-xs text-[#0F172A] focus:bg-white focus:border-[#2563EB] outline-hidden transition-colors"
             >
               <option value="all">All Categories</option>
               {categories.map((c) => (
@@ -277,7 +285,7 @@ export const SearchPage: React.FC = () => {
                 setBuildingFilter(e.target.value);
                 setPage(1);
               }}
-              className="w-full h-9 bg-slate-50 border border-[#E2E8F0] rounded-xl px-2.5 text-xs text-[#0F172A] focus:bg-white focus:border-[#2563EB] outline-hidden"
+              className="w-full h-9 bg-slate-50 border border-[#E2E8F0] rounded-xl px-2.5 text-xs text-[#0F172A] focus:bg-white focus:border-[#2563EB] outline-hidden transition-colors"
             >
               <option value="all">All Campus Locations</option>
               {buildings.map((b) => (
@@ -299,7 +307,7 @@ export const SearchPage: React.FC = () => {
                 setDateFilter(e.target.value);
                 setPage(1);
               }}
-              className="w-full h-9 bg-slate-50 border border-[#E2E8F0] rounded-xl px-2.5 text-xs text-[#0F172A] focus:bg-white focus:border-[#2563EB] outline-hidden"
+              className="w-full h-9 bg-slate-50 border border-[#E2E8F0] rounded-xl px-2.5 text-xs text-[#0F172A] focus:bg-white focus:border-[#2563EB] outline-hidden transition-colors"
             >
               <option value="all">All Dates</option>
               <option value="24h">Past 24 Hours</option>
@@ -319,7 +327,7 @@ export const SearchPage: React.FC = () => {
                 setStatusFilter(e.target.value);
                 setPage(1);
               }}
-              className="w-full h-9 bg-slate-50 border border-[#E2E8F0] rounded-xl px-2.5 text-xs text-[#0F172A] focus:bg-white focus:border-[#2563EB] outline-hidden"
+              className="w-full h-9 bg-slate-50 border border-[#E2E8F0] rounded-xl px-2.5 text-xs text-[#0F172A] focus:bg-white focus:border-[#2563EB] outline-hidden transition-colors"
             >
               <option value="all">All Active Statuses</option>
               <option value="in_custody">In Campus Custody</option>
@@ -337,7 +345,7 @@ export const SearchPage: React.FC = () => {
         <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#E2E8F0] text-xs">
           <div className="flex items-center gap-2 text-[#64748B]">
             <span>
-              Showing <strong className="text-[#0F172A]">{filteredItems.length}</strong> matching item
+              Showing <strong className="text-[#0F172A]"><AnimatedCounter value={filteredItems.length} /></strong> matching item
               {filteredItems.length === 1 ? '' : 's'}
             </span>
             {hasActiveFilters && (
@@ -366,11 +374,15 @@ export const SearchPage: React.FC = () => {
             </select>
           </div>
         </div>
-      </section>
+      </motion.section>
 
-      {/* ITEMS REPOSITORY GRID */}
+      {/* ITEMS REPOSITORY GRID WITH STAGGER ANIMATION */}
       {filteredItems.length === 0 ? (
-        <section className="bg-white border border-[#E2E8F0] rounded-2xl sm:rounded-3xl p-12 text-center space-y-4 shadow-xs">
+        <motion.section
+          initial={{ opacity: 0, scale: 0.98 }}
+          animate={{ opacity: 1, scale: 1 }}
+          className="bg-white border border-[#E2E8F0] rounded-2xl sm:rounded-3xl p-12 text-center space-y-4 shadow-xs"
+        >
           <div className="w-16 h-16 rounded-2xl bg-blue-50 border border-blue-100 text-[#2563EB] flex items-center justify-center mx-auto">
             <PackageOpen className="w-8 h-8" />
           </div>
@@ -381,39 +393,46 @@ export const SearchPage: React.FC = () => {
             </p>
           </div>
           {hasActiveFilters && (
-            <button
+            <motion.button
+              whileTap={{ scale: 0.98 }}
               onClick={handleClearFilters}
               className="px-5 py-2.5 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold rounded-xl shadow-xs transition-colors"
             >
               Reset Search Filters
-            </button>
+            </motion.button>
           )}
-        </section>
+        </motion.section>
       ) : (
         <section className="space-y-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <motion.div
+            variants={staggerFast}
+            initial="hidden"
+            animate="visible"
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+          >
             {paginatedItems.map((item) => (
-              <ItemCard
-                key={item.id}
-                item={item}
-                onClaim={(item) => handleInitiateClaim(item)}
-                onViewDetails={(item) => setSelectedItemForDetails(item)}
-                onFoundAction={(item) =>
-                  setSelectedItemForDetails(item)
-                }
-              />
+              <motion.div key={item.id} variants={itemFadeUp}>
+                <ItemCard
+                  item={item}
+                  onClaim={(item) => handleInitiateClaim(item)}
+                  onViewDetails={(item) => setSelectedItemForDetails(item)}
+                  onFoundAction={(item) => setSelectedItemForDetails(item)}
+                />
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
 
           {/* Load More Pagination */}
           {hasMore && (
             <div className="text-center pt-4">
-              <button
+              <motion.button
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
                 onClick={() => setPage((p) => p + 1)}
                 className="px-6 py-2.5 bg-white hover:bg-slate-50 text-[#2563EB] border border-[#E2E8F0] hover:border-[#2563EB]/40 font-bold text-xs rounded-xl transition-all shadow-xs"
               >
                 Load More Items ({filteredItems.length - paginatedItems.length} remaining)
-              </button>
+              </motion.button>
             </div>
           )}
         </section>

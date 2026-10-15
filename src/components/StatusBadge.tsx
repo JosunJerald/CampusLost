@@ -11,6 +11,7 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({ status, size = 'md' })
   let border = 'border-slate-200';
   let text = 'text-slate-700';
   let dot = 'bg-slate-400';
+  let isPulsing = false;
   let label = status.replace(/_/g, ' ');
 
   switch (status) {
@@ -43,7 +44,8 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({ status, size = 'md' })
       bg = 'bg-indigo-50';
       border = 'border-indigo-200';
       text = 'text-indigo-700';
-      dot = 'bg-indigo-600 animate-ping';
+      dot = 'bg-indigo-600';
+      isPulsing = true;
       label = 'Potential Match Found';
       break;
 
@@ -61,6 +63,7 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({ status, size = 'md' })
       border = 'border-orange-200';
       text = 'text-orange-800';
       dot = 'bg-orange-600';
+      isPulsing = true;
       label = 'Evidence Requested';
       break;
 
@@ -70,6 +73,7 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({ status, size = 'md' })
       border = 'border-emerald-200';
       text = 'text-emerald-700';
       dot = 'bg-emerald-600';
+      isPulsing = true;
       label = status === 'approved' ? 'Claim Approved' : 'Ready for Pickup';
       break;
 
@@ -95,9 +99,14 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({ status, size = 'md' })
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full font-medium border ${bg} ${border} ${text} ${paddingClass} capitalize backdrop-blur-sm`}
+      className={`inline-flex items-center gap-1.5 rounded-full font-medium border ${bg} ${border} ${text} ${paddingClass} capitalize backdrop-blur-xs transition-colors`}
     >
-      <span className={`w-1.5 h-1.5 rounded-full ${dot}`} />
+      <span className="relative flex h-1.5 w-1.5">
+        {isPulsing && (
+          <span className={`animate-ping absolute inline-flex h-full w-full rounded-full ${dot} opacity-75`} />
+        )}
+        <span className={`relative inline-flex rounded-full h-1.5 w-1.5 ${dot}`} />
+      </span>
       {label}
     </span>
   );

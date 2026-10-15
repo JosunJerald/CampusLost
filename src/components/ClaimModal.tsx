@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { X, ShieldAlert, CheckCircle2, Lock } from 'lucide-react';
 import { ItemReport } from '../types';
 import { useApp } from '../context/AppContext';
@@ -18,10 +19,11 @@ export const ClaimModal: React.FC<ClaimModalProps> = ({ item, isOpen, onClose, o
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  if (!isOpen || !item || !currentUser) return null;
+  if (!currentUser) return null;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!item) return;
     if (!proof.trim()) {
       setError('Please provide secret identifying proof so custody staff can verify ownership.');
       return;
@@ -58,118 +60,133 @@ export const ClaimModal: React.FC<ClaimModalProps> = ({ item, isOpen, onClose, o
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-white border border-[#E2E8F0] rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-5 animate-in fade-in zoom-in-95 duration-150">
-        {/* Header */}
-        <div className="flex items-center justify-between pb-3 border-b border-[#E2E8F0]">
-          <div className="flex items-center gap-2 font-bold text-base">
-            <CheckCircle2 className="w-5 h-5 text-[#2563EB]" />
-            <span className="text-[#0F172A]">Initiate Ownership Claim</span>
-          </div>
-          <button
+    <AnimatePresence>
+      {isOpen && item && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+          {/* Backdrop */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
+            className="fixed inset-0 bg-slate-900/50 backdrop-blur-xs"
             onClick={onClose}
-            className="p-1.5 text-[#64748B] hover:text-[#0F172A] rounded-lg hover:bg-slate-100 transition-colors"
+          />
+
+          {/* Modal Card */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95, y: 12 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.95, y: 8 }}
+            transition={{ type: 'spring', damping: 28, stiffness: 380 }}
+            className="relative z-10 bg-white border border-[#E2E8F0] rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-5"
           >
-            <X className="w-5 h-5" />
-          </button>
-        </div>
-
-        {/* Item context */}
-        <div className="bg-slate-50 p-3.5 rounded-xl border border-[#E2E8F0]">
-          <div className="text-[11px] text-[#2563EB] font-semibold uppercase tracking-wider">
-            Claiming Property Item
-          </div>
-          <div className="text-sm font-bold text-[#0F172A] mt-0.5">
-            {item.title} <span className="text-xs text-[#2563EB] font-mono">({item.id})</span>
-          </div>
-          <div className="text-xs text-[#64748B] mt-0.5">
-            Reported found at: {item.building} — {item.specificLocation}
-          </div>
-        </div>
-
-        {/* Anti-fraud guidance */}
-        <div className="p-3 bg-blue-50/80 border border-blue-200 rounded-xl text-xs space-y-1">
-          <div className="font-bold text-[#1E40AF] flex items-center gap-1.5">
-            <Lock className="w-3.5 h-3.5 text-[#2563EB]" />
-            Anti-Fraud Verification Protocol
-          </div>
-          <p className="text-[#1E40AF]/90 leading-relaxed text-[11px]">
-            To prevent unauthorized claims, describe a unique physical identifier (scratch, engraving, stickers, inside serial digits, or case contents) that was concealed from the public listing.
-          </p>
-        </div>
-
-        {/* Form */}
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label className="block text-xs font-semibold text-[#0F172A] mb-1">
-              Your Secret Identifying Proof *
-            </label>
-            <textarea
-              required
-              rows={3}
-              value={proof}
-              onChange={(e) => setProof(e.target.value)}
-              placeholder="e.g. Sticker inside the battery lid / Hairline scratch on top-right corner / Specific contents inside..."
-              className="w-full px-3.5 py-2.5 bg-white border border-[#E2E8F0] rounded-xl text-xs text-[#0F172A] focus:border-[#2563EB] focus:ring-1 focus:ring-[#2563EB] placeholder:text-[#94A3B8] transition-all"
-            />
-          </div>
-
-          <div>
-            <label className="block text-xs font-semibold text-[#0F172A] mb-1">
-              Circumstances of Loss (Optional)
-            </label>
-            <input
-              type="text"
-              value={explanation}
-              onChange={(e) => setExplanation(e.target.value)}
-              placeholder="e.g. Lost after 10 AM Heat Transfer lecture in Audi 2"
-              className="w-full h-10 px-3.5 bg-white border border-[#E2E8F0] rounded-xl text-xs text-[#0F172A] focus:border-[#2563EB] focus:ring-1 focus:ring-[#2563EB] placeholder:text-[#94A3B8] transition-all"
-            />
-          </div>
-
-          <div>
-            <label className="block text-xs font-semibold text-[#0F172A] mb-1">
-              Additional Supporting Reference (Optional)
-            </label>
-            <input
-              type="text"
-              value={supportingInfo}
-              onChange={(e) => setSupportingInfo(e.target.value)}
-              placeholder="e.g. College bookstall purchase invoice available / Serial ends in 4028"
-              className="w-full h-10 px-3.5 bg-white border border-[#E2E8F0] rounded-xl text-xs text-[#0F172A] focus:border-[#2563EB] focus:ring-1 focus:ring-[#2563EB] placeholder:text-[#94A3B8] transition-all"
-            />
-          </div>
-
-          {error && (
-            <div className="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-center gap-2">
-              <ShieldAlert className="w-4 h-4 shrink-0 text-rose-600" />
-              <span>{error}</span>
-            </div>
-          )}
-
-          <div className="pt-3 border-t border-[#E2E8F0] flex items-center justify-between">
-            <span className="text-[10px] text-[#64748B]">
-              Demonstration submission: logs locally for staff verification.
-            </span>
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
+            {/* Header */}
+            <div className="flex items-center justify-between pb-3 border-b border-[#E2E8F0]">
+              <div className="flex items-center gap-2 font-bold text-base">
+                <CheckCircle2 className="w-5 h-5 text-[#2563EB]" />
+                <span className="text-[#0F172A]">Initiate Ownership Claim</span>
+              </div>
+              <motion.button
+                whileTap={{ scale: 0.9 }}
                 onClick={onClose}
-                className="px-4 py-2 border border-[#E2E8F0] rounded-xl text-xs font-semibold text-[#0F172A] hover:bg-slate-50 transition-colors"
+                className="p-1.5 text-[#64748B] hover:text-[#0F172A] rounded-lg hover:bg-slate-100 transition-colors"
               >
-                Cancel
-              </button>
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="px-5 py-2 bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold text-xs rounded-xl shadow-xs transition-all flex items-center gap-1.5 disabled:opacity-50 active:scale-[0.98]"
-              >
-                {isSubmitting ? 'Submitting...' : 'Submit Claim for Review'}
-              </button>
+                <X className="w-5 h-5" />
+              </motion.button>
             </div>
-          </div>
-        </form>
-      </div>
-    </div>
+
+            {/* Item context */}
+            <div className="bg-slate-50 p-3.5 rounded-xl border border-[#E2E8F0]">
+              <div className="text-[11px] text-[#2563EB] font-semibold uppercase tracking-wider">
+                Target Physical Custody Property
+              </div>
+              <div className="font-bold text-sm text-[#0F172A] mt-0.5">{item.title}</div>
+              <div className="text-xs text-[#64748B] mt-0.5">
+                Custody Reference: <strong className="font-mono text-[#0F172A]">#{item.id}</strong> • Location: {item.building}
+              </div>
+            </div>
+
+            {/* Form */}
+            <form onSubmit={handleSubmit} className="space-y-4">
+              {/* Private Secret Proof Field */}
+              <div className="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-2">
+                <div className="flex items-center gap-1.5 text-xs font-bold text-amber-900">
+                  <Lock className="w-4 h-4 text-amber-700" />
+                  <span>Confidential Distinguishing Proof *</span>
+                </div>
+                <p className="text-[11px] text-amber-800 leading-relaxed">
+                  Describe unique features not displayed in public photos (e.g. sticker under cover, scratch on edge, serial digits, wallpaper).
+                </p>
+                <textarea
+                  required
+                  rows={3}
+                  value={proof}
+                  onChange={(e) => setProof(e.target.value)}
+                  placeholder="Describe secret marks known only to the true owner..."
+                  className="w-full p-2.5 bg-white border border-amber-300 rounded-xl text-xs text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-hidden focus:ring-1 focus:ring-[#2563EB]"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-[#0F172A] mb-1">
+                  Circumstance of Loss / Explanation (Optional)
+                </label>
+                <input
+                  type="text"
+                  value={explanation}
+                  onChange={(e) => setExplanation(e.target.value)}
+                  placeholder="e.g. Left on desk after Physics practical exam around 11:30 AM"
+                  className="w-full h-10 px-3 bg-slate-50 border border-[#E2E8F0] rounded-xl text-xs text-[#0F172A] placeholder:text-[#94A3B8] focus:bg-white focus:outline-hidden focus:border-[#2563EB]"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-[#0F172A] mb-1">
+                  Purchase Invoice Ref / Identification Number (Optional)
+                </label>
+                <input
+                  type="text"
+                  value={supportingInfo}
+                  onChange={(e) => setSupportingInfo(e.target.value)}
+                  placeholder="e.g. Serial #849204 or Store Receipt / ID Roll Tag"
+                  className="w-full h-10 px-3 bg-slate-50 border border-[#E2E8F0] rounded-xl text-xs text-[#0F172A] placeholder:text-[#94A3B8] focus:bg-white focus:outline-hidden focus:border-[#2563EB]"
+                />
+              </div>
+
+              {error && (
+                <div className="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-center gap-2">
+                  <ShieldAlert className="w-4 h-4 shrink-0 text-rose-600" />
+                  <span>{error}</span>
+                </div>
+              )}
+
+              <div className="pt-3 border-t border-[#E2E8F0] flex items-center justify-between">
+                <span className="text-[10px] text-[#64748B]">
+                  Demonstration submission: logs locally for staff verification.
+                </span>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={onClose}
+                    className="px-4 py-2 border border-[#E2E8F0] rounded-xl text-xs font-semibold text-[#0F172A] hover:bg-slate-50 transition-colors"
+                  >
+                    Cancel
+                  </button>
+                  <motion.button
+                    whileTap={{ scale: 0.98 }}
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="px-5 py-2 bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold text-xs rounded-xl shadow-xs transition-colors flex items-center gap-1.5 disabled:opacity-50"
+                  >
+                    {isSubmitting ? 'Submitting...' : 'Submit Claim for Review'}
+                  </motion.button>
+                </div>
+              </div>
+            </form>
+          </motion.div>
+        </div>
+      )}
+    </AnimatePresence>
   );
 };

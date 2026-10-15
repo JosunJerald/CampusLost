@@ -1,5 +1,6 @@
 import React from 'react';
-import { Routes, Route, Navigate } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
 import { Navbar } from './components/Navbar';
 import { ProtectedRoute } from './components/ProtectedRoute';
 
@@ -17,104 +18,117 @@ import { HelpSafetyPage } from './pages/HelpSafetyPage';
 import { AuthPages } from './pages/AuthPages';
 
 export const App: React.FC = () => {
+  const location = useLocation();
+
   return (
-    <div className="min-h-screen flex flex-col bg-[#F1F5F9] text-[#0F172A] antialiased">
+    <div className="min-h-screen flex flex-col bg-[#F1F5F9] text-[#0F172A] antialiased selection:bg-[#2563EB] selection:text-white">
       {/* Navigation */}
       <Navbar />
 
-      {/* Main Content */}
+      {/* Main Content with Route Transition */}
       <main className="flex-1 max-w-[1360px] w-full mx-auto p-4 md:p-8">
-        <Routes>
-          {/* Public Routes */}
-          <Route path="/" element={<LandingPage />} />
-          <Route path="/search" element={<SearchPage />} />
-          <Route path="/help" element={<HelpSafetyPage />} />
-          <Route path="/login" element={<AuthPages />} />
-          <Route path="/register" element={<AuthPages />} />
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={location.pathname}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.2, ease: [0.25, 0.1, 0.25, 1.0] }}
+            className="w-full"
+          >
+            <Routes location={location}>
+              {/* Public Routes */}
+              <Route path="/" element={<LandingPage />} />
+              <Route path="/search" element={<SearchPage />} />
+              <Route path="/help" element={<HelpSafetyPage />} />
+              <Route path="/login" element={<AuthPages />} />
+              <Route path="/register" element={<AuthPages />} />
 
-          {/* Student Dashboard */}
-          <Route
-            path="/dashboard"
-            element={
-              <ProtectedRoute allowedRoles={['student']}>
-                <DashboardPage />
-              </ProtectedRoute>
-            }
-          />
+              {/* Student Dashboard */}
+              <Route
+                path="/dashboard"
+                element={
+                  <ProtectedRoute allowedRoles={['student']}>
+                    <DashboardPage />
+                  </ProtectedRoute>
+                }
+              />
 
-          {/* Protected Campus User Features */}
-          <Route
-            path="/smart-match"
-            element={
-              <ProtectedRoute>
-                <SmartMatchPage />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/report"
-            element={
-              <ProtectedRoute>
-                <ReportPage />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/my-reports"
-            element={
-              <ProtectedRoute>
-                <MyReportsPage />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/claims"
-            element={
-              <ProtectedRoute>
-                <MyReportsPage />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/profile"
-            element={
-              <ProtectedRoute>
-                <ProfilePage />
-              </ProtectedRoute>
-            }
-          />
+              {/* Protected Campus User Features */}
+              <Route
+                path="/smart-match"
+                element={
+                  <ProtectedRoute>
+                    <SmartMatchPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/report"
+                element={
+                  <ProtectedRoute>
+                    <ReportPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/my-reports"
+                element={
+                  <ProtectedRoute>
+                    <MyReportsPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/claims"
+                element={
+                  <ProtectedRoute>
+                    <MyReportsPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/profile"
+                element={
+                  <ProtectedRoute>
+                    <ProfilePage />
+                  </ProtectedRoute>
+                }
+              />
 
-          {/* Staff Custody Terminal */}
-          <Route
-            path="/staff"
-            element={
-              <ProtectedRoute allowedRoles={['staff']}>
-                <StaffDashboardPage />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/staff/*"
-            element={
-              <ProtectedRoute allowedRoles={['staff']}>
-                <StaffDashboardPage />
-              </ProtectedRoute>
-            }
-          />
+              {/* Staff Custody Terminal */}
+              <Route
+                path="/staff"
+                element={
+                  <ProtectedRoute allowedRoles={['staff']}>
+                    <StaffDashboardPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/staff/*"
+                element={
+                  <ProtectedRoute allowedRoles={['staff']}>
+                    <StaffDashboardPage />
+                  </ProtectedRoute>
+                }
+              />
 
-          {/* Admin Console */}
-          <Route
-            path="/admin"
-            element={
-              <ProtectedRoute allowedRoles={['admin']}>
-                <AdminDashboardPage />
-              </ProtectedRoute>
-            }
-          />
+              {/* Admin Console */}
+              <Route
+                path="/admin"
+                element={
+                  <ProtectedRoute allowedRoles={['admin']}>
+                    <AdminDashboardPage />
+                  </ProtectedRoute>
+                }
+              />
 
-          {/* Fallback */}
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
+              {/* Fallback */}
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </motion.div>
+        </AnimatePresence>
       </main>
     </div>
   );

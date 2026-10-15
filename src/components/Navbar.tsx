@@ -23,6 +23,8 @@ import {
 import { useApp } from '../context/AppContext';
 import { NotificationDrawer } from './NotificationDrawer';
 import { UserRole } from '../types';
+import { motion, AnimatePresence } from 'framer-motion';
+import { springTransition } from '../utils/motion';
 
 export const Navbar: React.FC = () => {
   const { currentUser, switchRole, logout, notifications } = useApp();
@@ -247,88 +249,96 @@ export const Navbar: React.FC = () => {
                 </button>
 
                 {/* Role switch menu */}
-                {isRoleMenuOpen && (
-                  <div className="absolute right-0 mt-2 w-72 bg-white border border-[#E2E8F0] rounded-2xl shadow-xl p-2 z-50 animate-in fade-in zoom-in-95 duration-100">
-                    <div className="px-3 py-2 border-b border-[#E2E8F0]">
-                      <p className="text-[11px] font-semibold text-[#2563EB] uppercase tracking-wider">
-                        Demo Role Switcher
-                      </p>
-                      <p className="text-xs text-[#64748B] mt-0.5">
-                        Explore CampusLost perspectives:
-                      </p>
-                    </div>
+                <AnimatePresence>
+                  {isRoleMenuOpen && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 8, scale: 0.95 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: 8, scale: 0.95 }}
+                      transition={springTransition}
+                      className="absolute right-0 mt-2 w-72 bg-white border border-[#E2E8F0] rounded-2xl shadow-xl p-2 z-50"
+                    >
+                      <div className="px-3 py-2 border-b border-[#E2E8F0]">
+                        <p className="text-[11px] font-semibold text-[#2563EB] uppercase tracking-wider">
+                          Demo Role Switcher
+                        </p>
+                        <p className="text-xs text-[#64748B] mt-0.5">
+                          Explore CampusLost perspectives:
+                        </p>
+                      </div>
 
-                    <div className="py-1 space-y-1">
-                      <button
-                        onClick={() => handleRoleSelect('student')}
-                        className={`w-full text-left px-3 py-2 rounded-xl text-xs flex items-center justify-between transition-colors ${
-                          currentUser.role === 'student'
-                            ? 'bg-[#EFF6FF] text-[#1E40AF] font-semibold border border-[#BFDBFE]'
-                            : 'hover:bg-slate-50 text-[#0F172A]'
-                        }`}
-                      >
-                        <div>
-                          <div className="font-semibold">Student Account</div>
-                          <div className={`text-[11px] ${currentUser.role === 'student' ? 'text-[#2563EB]' : 'text-[#64748B]'}`}>
-                            Aditya R. (CSE Dept Year III)
+                      <div className="py-1 space-y-1">
+                        <button
+                          onClick={() => handleRoleSelect('student')}
+                          className={`w-full text-left px-3 py-2 rounded-xl text-xs flex items-center justify-between transition-colors cursor-pointer ${
+                            currentUser.role === 'student'
+                              ? 'bg-[#EFF6FF] text-[#1E40AF] font-semibold border border-[#BFDBFE]'
+                              : 'hover:bg-slate-50 text-[#0F172A]'
+                          }`}
+                        >
+                          <div>
+                            <div className="font-semibold">Student Account</div>
+                            <div className={`text-[11px] ${currentUser.role === 'student' ? 'text-[#2563EB]' : 'text-[#64748B]'}`}>
+                              Aditya R. (CSE Dept Year III)
+                            </div>
                           </div>
-                        </div>
-                        {currentUser.role === 'student' && <UserCheck className="w-4 h-4 text-[#2563EB]" />}
-                      </button>
+                          {currentUser.role === 'student' && <UserCheck className="w-4 h-4 text-[#2563EB]" />}
+                        </button>
 
-                      <button
-                        onClick={() => handleRoleSelect('staff')}
-                        className={`w-full text-left px-3 py-2 rounded-xl text-xs flex items-center justify-between transition-colors ${
-                          currentUser.role === 'staff'
-                            ? 'bg-[#EFF6FF] text-[#1E40AF] font-semibold border border-[#BFDBFE]'
-                            : 'hover:bg-slate-50 text-[#0F172A]'
-                        }`}
-                      >
-                        <div>
-                          <div className="font-semibold">Staff Custody Officer</div>
-                          <div className={`text-[11px] ${currentUser.role === 'staff' ? 'text-[#2563EB]' : 'text-[#64748B]'}`}>
-                            P. Sundaram (Admin Rm 104)
+                        <button
+                          onClick={() => handleRoleSelect('staff')}
+                          className={`w-full text-left px-3 py-2 rounded-xl text-xs flex items-center justify-between transition-colors cursor-pointer ${
+                            currentUser.role === 'staff'
+                              ? 'bg-[#EFF6FF] text-[#1E40AF] font-semibold border border-[#BFDBFE]'
+                              : 'hover:bg-slate-50 text-[#0F172A]'
+                          }`}
+                        >
+                          <div>
+                            <div className="font-semibold">Staff Custody Officer</div>
+                            <div className={`text-[11px] ${currentUser.role === 'staff' ? 'text-[#2563EB]' : 'text-[#64748B]'}`}>
+                              P. Sundaram (Admin Rm 104)
+                            </div>
                           </div>
-                        </div>
-                        {currentUser.role === 'staff' && <UserCheck className="w-4 h-4 text-[#2563EB]" />}
-                      </button>
+                          {currentUser.role === 'staff' && <UserCheck className="w-4 h-4 text-[#2563EB]" />}
+                        </button>
 
-                      <button
-                        onClick={() => handleRoleSelect('admin')}
-                        className={`w-full text-left px-3 py-2 rounded-xl text-xs flex items-center justify-between transition-colors ${
-                          currentUser.role === 'admin'
-                            ? 'bg-[#EFF6FF] text-[#1E40AF] font-semibold border border-[#BFDBFE]'
-                            : 'hover:bg-slate-50 text-[#0F172A]'
-                        }`}
-                      >
-                        <div>
-                          <div className="font-semibold">Campus Administrator</div>
-                          <div className={`text-[11px] ${currentUser.role === 'admin' ? 'text-[#2563EB]' : 'text-[#64748B]'}`}>
-                            Dr. K. Senthil Nathan (Dean/IT)
+                        <button
+                          onClick={() => handleRoleSelect('admin')}
+                          className={`w-full text-left px-3 py-2 rounded-xl text-xs flex items-center justify-between transition-colors cursor-pointer ${
+                            currentUser.role === 'admin'
+                              ? 'bg-[#EFF6FF] text-[#1E40AF] font-semibold border border-[#BFDBFE]'
+                              : 'hover:bg-slate-50 text-[#0F172A]'
+                          }`}
+                        >
+                          <div>
+                            <div className="font-semibold">Campus Administrator</div>
+                            <div className={`text-[11px] ${currentUser.role === 'admin' ? 'text-[#2563EB]' : 'text-[#64748B]'}`}>
+                              Dr. K. Senthil Nathan (Dean/IT)
+                            </div>
                           </div>
-                        </div>
-                        {currentUser.role === 'admin' && <UserCheck className="w-4 h-4 text-[#2563EB]" />}
-                      </button>
-                    </div>
+                          {currentUser.role === 'admin' && <UserCheck className="w-4 h-4 text-[#2563EB]" />}
+                        </button>
+                      </div>
 
-                    <div className="pt-2 border-t border-[#E2E8F0] flex items-center justify-between px-2">
-                      <Link
-                        to="/profile"
-                        onClick={() => setIsRoleMenuOpen(false)}
-                        className="text-xs text-[#2563EB] hover:text-[#1D4ED8] hover:underline font-medium"
-                      >
-                        Profile &amp; Settings
-                      </Link>
+                      <div className="pt-2 border-t border-[#E2E8F0] flex items-center justify-between px-2">
+                        <Link
+                          to="/profile"
+                          onClick={() => setIsRoleMenuOpen(false)}
+                          className="text-xs text-[#2563EB] hover:text-[#1D4ED8] hover:underline font-medium"
+                        >
+                          Profile &amp; Settings
+                        </Link>
 
-                      <button
-                        onClick={handleSignOut}
-                        className="text-xs text-[#B91C1C] hover:text-red-700 hover:underline font-semibold flex items-center gap-1"
-                      >
-                        <LogOut className="w-3.5 h-3.5" /> Sign Out
-                      </button>
-                    </div>
-                  </div>
-                )}
+                        <button
+                          onClick={handleSignOut}
+                          className="text-xs text-[#B91C1C] hover:text-red-700 hover:underline font-semibold flex items-center gap-1 cursor-pointer"
+                        >
+                          <LogOut className="w-3.5 h-3.5" /> Sign Out
+                        </button>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             ) : (
               <Link
@@ -345,7 +355,7 @@ export const Navbar: React.FC = () => {
         {/* Primary horizontal navigation tabs */}
         <nav
           aria-label="CampusLost Primary Views"
-          className="max-w-[1360px] mx-auto hidden lg:flex items-center space-x-1 sm:space-x-4 overflow-x-auto border-t border-[#1E3663] pt-1"
+          className="max-w-[1360px] mx-auto hidden lg:flex items-center space-x-1 sm:space-x-4 overflow-x-auto border-t border-[#1E3663] pt-1 relative"
         >
           {navLinks.map((link) => {
             const isActive = location.pathname === link.to;
@@ -353,12 +363,19 @@ export const Navbar: React.FC = () => {
               <Link
                 key={link.to}
                 to={link.to}
-                className={`py-2.5 px-3 flex items-center gap-2 whitespace-nowrap text-xs font-semibold transition-all border-b-2 ${
+                className={`relative py-2.5 px-3 flex items-center gap-2 whitespace-nowrap text-xs font-semibold transition-colors ${
                   isActive
-                    ? 'border-[#38BDF8] text-white font-bold'
-                    : 'border-transparent text-slate-300 hover:text-white hover:border-slate-400'
+                    ? 'text-white font-bold'
+                    : 'text-slate-300 hover:text-white'
                 }`}
               >
+                {isActive && (
+                  <motion.div
+                    layoutId="navTabIndicator"
+                    transition={springTransition}
+                    className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#38BDF8]"
+                  />
+                )}
                 {link.icon}
                 <span>{link.label}</span>
                 {link.badge && (

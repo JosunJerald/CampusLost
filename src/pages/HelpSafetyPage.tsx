@@ -11,6 +11,8 @@ import {
   Clock,
   CheckCircle2,
 } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { springTransition } from '../utils/motion';
 
 export const HelpSafetyPage: React.FC = () => {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
@@ -59,7 +61,11 @@ export const HelpSafetyPage: React.FC = () => {
 
       {/* 4 Guidelines Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="bg-white border border-[#E2E8F0] hover:border-[#2563EB]/40 rounded-2xl sm:rounded-3xl p-6 shadow-xs space-y-2 transition-all">
+        <motion.div
+          whileHover={{ y: -4 }}
+          transition={springTransition}
+          className="bg-white border border-[#E2E8F0] hover:border-[#2563EB]/40 rounded-2xl sm:rounded-3xl p-6 shadow-xs space-y-2 transition-shadow hover:shadow-md"
+        >
           <div className="flex items-center gap-2 text-[#2563EB] font-bold text-sm">
             <Lock className="w-5 h-5 text-[#2563EB]" />
             <h3 className="text-[#0F172A]">1. The Secret Identifying Proof Rule</h3>
@@ -67,9 +73,13 @@ export const HelpSafetyPage: React.FC = () => {
           <p className="text-xs text-[#64748B] leading-relaxed">
             When reporting lost property, always specify one unique physical clue that a bystander wouldn't easily guess (e.g., sticker under battery lid, scratched edge, specific wallpaper). This remains hidden and verifies you as the true owner.
           </p>
-        </div>
+        </motion.div>
 
-        <div className="bg-white border border-[#E2E8F0] hover:border-emerald-500/40 rounded-2xl sm:rounded-3xl p-6 shadow-xs space-y-2 transition-all">
+        <motion.div
+          whileHover={{ y: -4 }}
+          transition={springTransition}
+          className="bg-white border border-[#E2E8F0] hover:border-emerald-500/40 rounded-2xl sm:rounded-3xl p-6 shadow-xs space-y-2 transition-shadow hover:shadow-md"
+        >
           <div className="flex items-center gap-2 text-emerald-600 font-bold text-sm">
             <Shield className="w-5 h-5 text-emerald-600" />
             <h3 className="text-[#0F172A]">2. Secure Campus Handover Protocol</h3>
@@ -77,9 +87,13 @@ export const HelpSafetyPage: React.FC = () => {
           <p className="text-xs text-[#64748B] leading-relaxed">
             Never agree to meet unverified individuals in secluded locations or outside campus gates. Complete all property exchanges inside the Campus Custody Office (Room 104) in the presence of an authorized officer.
           </p>
-        </div>
+        </motion.div>
 
-        <div className="bg-white border border-[#E2E8F0] hover:border-[#2563EB]/40 rounded-2xl sm:rounded-3xl p-6 shadow-xs space-y-2 transition-all">
+        <motion.div
+          whileHover={{ y: -4 }}
+          transition={springTransition}
+          className="bg-white border border-[#E2E8F0] hover:border-[#2563EB]/40 rounded-2xl sm:rounded-3xl p-6 shadow-xs space-y-2 transition-shadow hover:shadow-md"
+        >
           <div className="flex items-center gap-2 text-[#2563EB] font-bold text-sm">
             <CheckCircle2 className="w-5 h-5 text-[#2563EB]" />
             <h3 className="text-[#0F172A]">3. Algorithmic Match Recommendations</h3>
@@ -87,9 +101,13 @@ export const HelpSafetyPage: React.FC = () => {
           <p className="text-xs text-[#64748B] leading-relaxed">
             Scores generated in the Smart Match Center are mathematical suggestions based on category, date, and location similarity. They help narrow down candidates but require physical verification before release.
           </p>
-        </div>
+        </motion.div>
 
-        <div className="bg-white border border-[#E2E8F0] hover:border-amber-500/40 rounded-2xl sm:rounded-3xl p-6 shadow-xs space-y-2 transition-all">
+        <motion.div
+          whileHover={{ y: -4 }}
+          transition={springTransition}
+          className="bg-white border border-[#E2E8F0] hover:border-amber-500/40 rounded-2xl sm:rounded-3xl p-6 shadow-xs space-y-2 transition-shadow hover:shadow-md"
+        >
           <div className="flex items-center gap-2 text-amber-600 font-bold text-sm">
             <AlertTriangle className="w-5 h-5 text-amber-600" />
             <h3 className="text-[#0F172A]">4. Anti-Scam &amp; Fraud Warnings</h3>
@@ -97,7 +115,7 @@ export const HelpSafetyPage: React.FC = () => {
           <p className="text-xs text-[#64748B] leading-relaxed">
             No college staff member will ever ask for money, UPI transfers, or personal passwords to return found belongings. The campus lost and found service is completely free of charge.
           </p>
-        </div>
+        </motion.div>
       </div>
 
       {/* Accordion FAQs */}
@@ -113,20 +131,32 @@ export const HelpSafetyPage: React.FC = () => {
               <div key={idx} className="py-3.5">
                 <button
                   onClick={() => setOpenFaq(isOpen ? null : idx)}
-                  className="w-full flex items-center justify-between text-left font-semibold text-xs sm:text-sm text-[#0F172A] hover:text-[#2563EB] transition-colors gap-4"
+                  className="w-full flex items-center justify-between text-left font-semibold text-xs sm:text-sm text-[#0F172A] hover:text-[#2563EB] transition-colors gap-4 cursor-pointer"
                 >
                   <span>{faq.q}</span>
-                  {isOpen ? (
-                    <ChevronUp className="w-4 h-4 text-[#2563EB] shrink-0" />
-                  ) : (
-                    <ChevronDown className="w-4 h-4 text-[#94A3B8] shrink-0" />
-                  )}
+                  <motion.div
+                    animate={{ rotate: isOpen ? 180 : 0 }}
+                    transition={{ duration: 0.2 }}
+                    className="shrink-0 text-[#2563EB]"
+                  >
+                    <ChevronDown className="w-4 h-4" />
+                  </motion.div>
                 </button>
-                {isOpen && (
-                  <p className="mt-2.5 text-xs text-[#64748B] leading-relaxed animate-in fade-in duration-150">
-                    {faq.a}
-                  </p>
-                )}
+                <AnimatePresence>
+                  {isOpen && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.25, ease: 'easeOut' }}
+                      className="overflow-hidden"
+                    >
+                      <p className="mt-2.5 text-xs text-[#64748B] leading-relaxed">
+                        {faq.a}
+                      </p>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             );
           })}

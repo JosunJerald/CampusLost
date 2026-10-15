@@ -12,6 +12,8 @@ import { useApp } from '../context/AppContext';
 import { StatusBadge } from '../components/StatusBadge';
 import { RecoveryReceiptModal } from '../components/RecoveryReceiptModal';
 import { Claim, HandoverReceipt } from '../types';
+import { motion, AnimatePresence } from 'framer-motion';
+import { springTransition, buttonPressProps } from '../utils/motion';
 
 export const StaffDashboardPage: React.FC = () => {
   const { currentUser, items, updateItem, claims, updateClaim, addReceipt } = useApp();
@@ -202,41 +204,62 @@ export const StaffDashboardPage: React.FC = () => {
         </div>
 
         {/* Quick Staff Sub-Navigation */}
-        <div className="flex flex-wrap items-center gap-2 pt-2 text-xs font-bold">
+        <div className="flex flex-wrap items-center gap-2 pt-2 text-xs font-bold relative">
           <button
             onClick={() => setActiveStaffTab('terminal')}
-            className={`px-4 py-2.5 rounded-xl transition-all flex items-center gap-2 ${
+            className={`relative px-4 py-2.5 rounded-xl transition-colors flex items-center gap-2 cursor-pointer ${
               activeStaffTab === 'terminal'
-                ? 'bg-[#2563EB] text-white shadow-xs'
-                : 'bg-[#1A2E56] hover:bg-[#233B6E] text-white border border-[#2B467D]'
+                ? 'text-white'
+                : 'text-slate-300 hover:text-white bg-[#1A2E56] border border-[#2B467D]'
             }`}
           >
+            {activeStaffTab === 'terminal' && (
+              <motion.div
+                layoutId="staffSubTabIndicator"
+                transition={springTransition}
+                className="absolute inset-0 bg-[#2563EB] rounded-xl shadow-xs -z-10"
+              />
+            )}
             <Key className="w-4 h-4" />
-            Token Handover Desk
+            <span>Token Handover Desk</span>
           </button>
 
           <button
             onClick={() => setActiveStaffTab('claims')}
-            className={`px-4 py-2.5 rounded-xl transition-all flex items-center gap-2 ${
+            className={`relative px-4 py-2.5 rounded-xl transition-colors flex items-center gap-2 cursor-pointer ${
               activeStaffTab === 'claims'
-                ? 'bg-[#2563EB] text-white shadow-xs'
-                : 'bg-[#1A2E56] hover:bg-[#233B6E] text-white border border-[#2B467D]'
+                ? 'text-white'
+                : 'text-slate-300 hover:text-white bg-[#1A2E56] border border-[#2B467D]'
             }`}
           >
+            {activeStaffTab === 'claims' && (
+              <motion.div
+                layoutId="staffSubTabIndicator"
+                transition={springTransition}
+                className="absolute inset-0 bg-[#2563EB] rounded-xl shadow-xs -z-10"
+              />
+            )}
             <Clock className="w-4 h-4" />
-            Claim Review Queue ({pendingClaimsQueue.length})
+            <span>Claim Review Queue ({pendingClaimsQueue.length})</span>
           </button>
 
           <button
             onClick={() => setActiveStaffTab('inventory')}
-            className={`px-4 py-2.5 rounded-xl transition-all flex items-center gap-2 ${
+            className={`relative px-4 py-2.5 rounded-xl transition-colors flex items-center gap-2 cursor-pointer ${
               activeStaffTab === 'inventory'
-                ? 'bg-[#2563EB] text-white shadow-xs'
-                : 'bg-[#1A2E56] hover:bg-[#233B6E] text-white border border-[#2B467D]'
+                ? 'text-white'
+                : 'text-slate-300 hover:text-white bg-[#1A2E56] border border-[#2B467D]'
             }`}
           >
+            {activeStaffTab === 'inventory' && (
+              <motion.div
+                layoutId="staffSubTabIndicator"
+                transition={springTransition}
+                className="absolute inset-0 bg-[#2563EB] rounded-xl shadow-xs -z-10"
+              />
+            )}
             <Package className="w-4 h-4" />
-            Custody Locker Inventory ({inCustodyItems.length})
+            <span>Custody Locker Inventory ({inCustodyItems.length})</span>
           </button>
         </div>
       </section>
@@ -571,107 +594,126 @@ export const StaffDashboardPage: React.FC = () => {
       )}
 
       {/* INSPECT CLAIM MODAL */}
-      {inspectingClaim && (
-        <div className="fixed inset-0 z-50 bg-[#0F172A]/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-white border border-[#E2E8F0] rounded-2xl sm:rounded-3xl max-w-xl w-full p-6 shadow-xl space-y-5 my-8 animate-in fade-in zoom-in-95">
-            <div className="flex items-center justify-between pb-3 border-b border-[#E2E8F0]">
-              <div className="flex items-center gap-2">
-                <Shield className="w-5 h-5 text-[#2563EB]" />
-                <h3 className="font-bold text-base text-[#0F172A]">
-                  Inspect Ownership Claim #{inspectingClaim.id}
-                </h3>
+      <AnimatePresence>
+        {inspectingClaim && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 bg-[#0F172A]/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto"
+          >
+            <motion.div
+              initial={{ scale: 0.95, opacity: 0, y: 16 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              exit={{ scale: 0.95, opacity: 0, y: 16 }}
+              transition={springTransition}
+              className="bg-white border border-[#E2E8F0] rounded-2xl sm:rounded-3xl max-w-xl w-full p-6 shadow-xl space-y-5 my-8"
+            >
+              <div className="flex items-center justify-between pb-3 border-b border-[#E2E8F0]">
+                <div className="flex items-center gap-2">
+                  <Shield className="w-5 h-5 text-[#2563EB]" />
+                  <h3 className="font-bold text-base text-[#0F172A]">
+                    Inspect Ownership Claim #{inspectingClaim.id}
+                  </h3>
+                </div>
+                <button
+                  onClick={() => setInspectingClaim(null)}
+                  className="p-1 text-[#64748B] hover:text-[#0F172A] rounded-lg cursor-pointer"
+                >
+                  ✕
+                </button>
               </div>
-              <button
-                onClick={() => setInspectingClaim(null)}
-                className="p-1 text-[#64748B] hover:text-[#0F172A] rounded-lg"
-              >
-                ✕
-              </button>
-            </div>
 
-            <div className="space-y-3 text-xs">
-              <div className="bg-slate-50 p-3.5 rounded-xl border border-[#E2E8F0] space-y-1">
-                <div className="text-[11px] text-[#2563EB] font-semibold">Claimant Details:</div>
-                <div className="font-bold text-[#0F172A] text-sm">
-                  {inspectingClaim.claimantName} ({inspectingClaim.claimantRoll})
+              <div className="space-y-3 text-xs">
+                <div className="bg-slate-50 p-3.5 rounded-xl border border-[#E2E8F0] space-y-1">
+                  <div className="text-[11px] text-[#2563EB] font-semibold">Claimant Details:</div>
+                  <div className="font-bold text-[#0F172A] text-sm">
+                    {inspectingClaim.claimantName} ({inspectingClaim.claimantRoll})
+                  </div>
+                  <div className="text-[#64748B]">
+                    {inspectingClaim.claimantDept} • {inspectingClaim.claimantEmail}
+                  </div>
                 </div>
-                <div className="text-[#64748B]">
-                  {inspectingClaim.claimantDept} • {inspectingClaim.claimantEmail}
-                </div>
-              </div>
 
-              {/* Secret Evidence submitted by claimant */}
-              <div className="bg-amber-50/70 border border-amber-200 p-4 rounded-xl space-y-1">
-                <div className="font-bold text-amber-900 flex items-center gap-1.5">
-                  <Lock className="w-4 h-4 text-amber-700" />
-                  Claimant's Secret Distinguishing Evidence:
-                </div>
-                <p className="text-amber-900 text-xs leading-relaxed font-medium">
-                  "{inspectingClaim.privateEvidence}"
-                </p>
-                {inspectingClaim.supportingInfo && (
-                  <p className="text-amber-700 text-[11px] pt-1">
-                    Supporting Reference: {inspectingClaim.supportingInfo}
+                {/* Secret Evidence submitted by claimant */}
+                <div className="bg-amber-50/70 border border-amber-200 p-4 rounded-xl space-y-1">
+                  <div className="font-bold text-amber-900 flex items-center gap-1.5">
+                    <Lock className="w-4 h-4 text-amber-700" />
+                    Claimant's Secret Distinguishing Evidence:
+                  </div>
+                  <p className="text-amber-900 text-xs leading-relaxed font-medium">
+                    "{inspectingClaim.privateEvidence}"
                   </p>
-                )}
+                  {inspectingClaim.supportingInfo && (
+                    <p className="text-amber-700 text-[11px] pt-1">
+                      Supporting Reference: {inspectingClaim.supportingInfo}
+                    </p>
+                  )}
+                </div>
+
+                {/* Decision reason input */}
+                <div className="space-y-1 pt-2">
+                  <label className="block font-semibold text-[#0F172A]">
+                    Decision Reason / Officer Remarks (Optional):
+                  </label>
+                  <textarea
+                    rows={2}
+                    value={decisionNotes}
+                    onChange={(e) => setDecisionNotes(e.target.value)}
+                    placeholder="e.g. Stickers and scratch markers verified against physical custody locker item."
+                    className="w-full p-2.5 bg-slate-50 border border-[#E2E8F0] rounded-xl text-xs text-[#0F172A] placeholder:text-[#94A3B8] focus:bg-white focus:border-[#2563EB] outline-hidden"
+                  />
+                </div>
+
+                {/* Request more evidence field */}
+                <div className="space-y-1 pt-1">
+                  <label className="block font-semibold text-[#0F172A]">
+                    Request More Evidence Note:
+                  </label>
+                  <input
+                    type="text"
+                    value={requestEvidenceNotes}
+                    onChange={(e) => setRequestEvidenceNotes(e.target.value)}
+                    placeholder="e.g. Please clarify what color sticker is inside the case."
+                    className="w-full h-9 px-3 bg-slate-50 border border-[#E2E8F0] rounded-xl text-xs text-[#0F172A] placeholder:text-[#94A3B8] focus:bg-white focus:border-[#2563EB] outline-hidden"
+                  />
+                </div>
               </div>
 
-              {/* Decision reason input */}
-              <div className="space-y-1 pt-2">
-                <label className="block font-semibold text-[#0F172A]">
-                  Decision Reason / Officer Remarks (Optional):
-                </label>
-                <textarea
-                  rows={2}
-                  value={decisionNotes}
-                  onChange={(e) => setDecisionNotes(e.target.value)}
-                  placeholder="e.g. Stickers and scratch markers verified against physical custody locker item."
-                  className="w-full p-2.5 bg-slate-50 border border-[#E2E8F0] rounded-xl text-xs text-[#0F172A] placeholder:text-[#94A3B8] focus:bg-white focus:border-[#2563EB] outline-hidden"
-                />
-              </div>
-
-              {/* Request more evidence field */}
-              <div className="space-y-1 pt-1">
-                <label className="block font-semibold text-[#0F172A]">
-                  Request More Evidence Note:
-                </label>
-                <input
-                  type="text"
-                  value={requestEvidenceNotes}
-                  onChange={(e) => setRequestEvidenceNotes(e.target.value)}
-                  placeholder="e.g. Please clarify what color sticker is inside the case."
-                  className="w-full h-9 px-3 bg-slate-50 border border-[#E2E8F0] rounded-xl text-xs text-[#0F172A] placeholder:text-[#94A3B8] focus:bg-white focus:border-[#2563EB] outline-hidden"
-                />
-              </div>
-            </div>
-
-            {/* Actions */}
-            <div className="pt-3 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-2">
-              <button
-                onClick={() => handleRequestMoreEvidence(inspectingClaim)}
-                className="px-3.5 py-2 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold rounded-xl transition-colors shadow-xs"
-              >
-                Request More Evidence
-              </button>
-
-              <div className="flex items-center gap-2">
-                <button
-                  onClick={() => handleRejectClaim(inspectingClaim)}
-                  className="px-3.5 py-2 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold rounded-xl transition-colors shadow-xs"
+              {/* Actions */}
+              <div className="pt-3 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-2">
+                <motion.button
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  onClick={() => handleRequestMoreEvidence(inspectingClaim)}
+                  className="px-3.5 py-2 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold rounded-xl transition-colors shadow-xs cursor-pointer"
                 >
-                  Decline Claim
-                </button>
-                <button
-                  onClick={() => handleApproveClaim(inspectingClaim)}
-                  className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold rounded-xl shadow-xs transition-all"
-                >
-                  Approve Claim &amp; Issue Token
-                </button>
+                  Request More Evidence
+                </motion.button>
+
+                <div className="flex items-center gap-2">
+                  <motion.button
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                    onClick={() => handleRejectClaim(inspectingClaim)}
+                    className="px-3.5 py-2 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold rounded-xl transition-colors shadow-xs cursor-pointer"
+                  >
+                    Decline Claim
+                  </motion.button>
+                  <motion.button
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                    onClick={() => handleApproveClaim(inspectingClaim)}
+                    className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold rounded-xl shadow-xs transition-all cursor-pointer"
+                  >
+                    Approve Claim &amp; Issue Token
+                  </motion.button>
+                </div>
               </div>
-            </div>
-          </div>
-        </div>
-      )}
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Recovery Receipt Certificate Modal */}
       <RecoveryReceiptModal

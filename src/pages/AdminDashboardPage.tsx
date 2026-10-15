@@ -19,6 +19,8 @@ import { StatusBadge } from '../components/StatusBadge';
 import { storageService } from '../services/storageService';
 import { authService } from '../services/authService';
 import { User, ItemReport, AdminInvitation } from '../types';
+import { motion, AnimatePresence } from 'framer-motion';
+import { AnimatedCounter, springTransition } from '../utils/motion';
 
 export const AdminDashboardPage: React.FC = () => {
   const { items, updateItem, deleteItem, claims, currentUser } = useApp();
@@ -124,65 +126,100 @@ export const AdminDashboardPage: React.FC = () => {
       </section>
 
       {/* Admin Tabs */}
-      <div className="border-b border-[#E2E8F0] flex gap-6 text-xs font-bold overflow-x-auto">
+      <div className="border-b border-[#E2E8F0] flex gap-6 text-xs font-bold overflow-x-auto relative">
         <button
           onClick={() => setActiveTab('overview')}
-          className={`pb-3 flex items-center gap-2 border-b-2 whitespace-nowrap transition-all ${
+          className={`pb-3 relative flex items-center gap-2 whitespace-nowrap transition-colors cursor-pointer ${
             activeTab === 'overview'
-              ? 'border-[#2563EB] text-[#2563EB] font-bold'
-              : 'border-transparent text-[#64748B] hover:text-[#0F172A]'
+              ? 'text-[#2563EB] font-bold'
+              : 'text-[#64748B] hover:text-[#0F172A]'
           }`}
         >
           <BarChart3 className="w-4 h-4" />
           <span>Overview &amp; Metrics</span>
+          {activeTab === 'overview' && (
+            <motion.div
+              layoutId="adminTabIndicator"
+              transition={springTransition}
+              className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#2563EB]"
+            />
+          )}
         </button>
 
         <button
           onClick={() => setActiveTab('users')}
-          className={`pb-3 flex items-center gap-2 border-b-2 whitespace-nowrap transition-all ${
+          className={`pb-3 relative flex items-center gap-2 whitespace-nowrap transition-colors cursor-pointer ${
             activeTab === 'users'
-              ? 'border-[#2563EB] text-[#2563EB] font-bold'
-              : 'border-transparent text-[#64748B] hover:text-[#0F172A]'
+              ? 'text-[#2563EB] font-bold'
+              : 'text-[#64748B] hover:text-[#0F172A]'
           }`}
         >
           <Users className="w-4 h-4" />
           <span>User Accounts ({userList.length})</span>
+          {activeTab === 'users' && (
+            <motion.div
+              layoutId="adminTabIndicator"
+              transition={springTransition}
+              className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#2563EB]"
+            />
+          )}
         </button>
 
         <button
           onClick={() => setActiveTab('moderation')}
-          className={`pb-3 flex items-center gap-2 border-b-2 whitespace-nowrap transition-all ${
+          className={`pb-3 relative flex items-center gap-2 whitespace-nowrap transition-colors cursor-pointer ${
             activeTab === 'moderation'
-              ? 'border-[#2563EB] text-[#2563EB] font-bold'
-              : 'border-transparent text-[#64748B] hover:text-[#0F172A]'
+              ? 'text-[#2563EB] font-bold'
+              : 'text-[#64748B] hover:text-[#0F172A]'
           }`}
         >
           <ShieldAlert className="w-4 h-4" />
           <span>Item Moderation ({items.length})</span>
+          {activeTab === 'moderation' && (
+            <motion.div
+              layoutId="adminTabIndicator"
+              transition={springTransition}
+              className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#2563EB]"
+            />
+          )}
         </button>
 
         <button
           onClick={() => setActiveTab('categories')}
-          className={`pb-3 flex items-center gap-2 border-b-2 whitespace-nowrap transition-all ${
+          className={`pb-3 relative flex items-center gap-2 whitespace-nowrap transition-colors cursor-pointer ${
             activeTab === 'categories'
-              ? 'border-[#2563EB] text-[#2563EB] font-bold'
-              : 'border-transparent text-[#64748B] hover:text-[#0F172A]'
+              ? 'text-[#2563EB] font-bold'
+              : 'text-[#64748B] hover:text-[#0F172A]'
           }`}
         >
           <Layers className="w-4 h-4" />
           <span>Category Analytics</span>
+          {activeTab === 'categories' && (
+            <motion.div
+              layoutId="adminTabIndicator"
+              transition={springTransition}
+              className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#2563EB]"
+            />
+          )}
         </button>
 
         <button
           onClick={() => setActiveTab('audit')}
-          className={`pb-3 flex items-center gap-2 border-b-2 whitespace-nowrap transition-all ${
+          className={`pb-3 relative flex items-center gap-2 whitespace-nowrap transition-colors cursor-pointer ${
             activeTab === 'audit'
-              ? 'border-[#2563EB] text-[#2563EB] font-bold'
-              : 'border-transparent text-[#64748B] hover:text-[#0F172A]'
+              ? 'text-[#2563EB] font-bold'
+              : 'text-[#64748B] hover:text-[#0F172A]'
           }`}
         >
           <Activity className="w-4 h-4" />
           <span>System Audit Log</span>
+          {activeTab === 'audit' && (
+            <motion.div
+              layoutId="adminTabIndicator"
+              transition={springTransition}
+              className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#2563EB]"
+            />
+          )}
         </button>
       </div>
 
@@ -190,29 +227,53 @@ export const AdminDashboardPage: React.FC = () => {
       {activeTab === 'overview' && (
         <section className="space-y-6">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="bg-white p-5 rounded-2xl sm:rounded-3xl border border-[#E2E8F0] shadow-xs space-y-1">
+            <motion.div
+              whileHover={{ y: -3 }}
+              transition={springTransition}
+              className="bg-white p-5 rounded-2xl sm:rounded-3xl border border-[#E2E8F0] shadow-xs space-y-1 hover:shadow-md transition-shadow"
+            >
               <span className="text-xs text-[#64748B] font-semibold">Total Logged Items</span>
-              <div className="text-3xl font-extrabold text-[#2563EB]">{totalItems}</div>
+              <div className="text-3xl font-extrabold text-[#2563EB]">
+                <AnimatedCounter value={totalItems} />
+              </div>
               <p className="text-[11px] text-[#64748B]">Across all campus departments</p>
-            </div>
+            </motion.div>
 
-            <div className="bg-white p-5 rounded-2xl sm:rounded-3xl border border-[#E2E8F0] shadow-xs space-y-1">
+            <motion.div
+              whileHover={{ y: -3 }}
+              transition={springTransition}
+              className="bg-white p-5 rounded-2xl sm:rounded-3xl border border-[#E2E8F0] shadow-xs space-y-1 hover:shadow-md transition-shadow"
+            >
               <span className="text-xs text-[#64748B] font-semibold">In Physical Custody</span>
-              <div className="text-3xl font-extrabold text-emerald-700">{inCustodyCount}</div>
+              <div className="text-3xl font-extrabold text-emerald-700">
+                <AnimatedCounter value={inCustodyCount} />
+              </div>
               <p className="text-[11px] text-[#64748B]">Secured in Room 104 lockers</p>
-            </div>
+            </motion.div>
 
-            <div className="bg-white p-5 rounded-2xl sm:rounded-3xl border border-[#E2E8F0] shadow-xs space-y-1">
+            <motion.div
+              whileHover={{ y: -3 }}
+              transition={springTransition}
+              className="bg-white p-5 rounded-2xl sm:rounded-3xl border border-[#E2E8F0] shadow-xs space-y-1 hover:shadow-md transition-shadow"
+            >
               <span className="text-xs text-[#64748B] font-semibold">Open Claims Pending</span>
-              <div className="text-3xl font-extrabold text-amber-700">{pendingClaimsCount}</div>
+              <div className="text-3xl font-extrabold text-amber-700">
+                <AnimatedCounter value={pendingClaimsCount} />
+              </div>
               <p className="text-[11px] text-[#64748B]">Awaiting physical verification</p>
-            </div>
+            </motion.div>
 
-            <div className="bg-white p-5 rounded-2xl sm:rounded-3xl border border-[#E2E8F0] shadow-xs space-y-1">
+            <motion.div
+              whileHover={{ y: -3 }}
+              transition={springTransition}
+              className="bg-white p-5 rounded-2xl sm:rounded-3xl border border-[#E2E8F0] shadow-xs space-y-1 hover:shadow-md transition-shadow"
+            >
               <span className="text-xs text-[#64748B] font-semibold">Resolved / Reunited</span>
-              <div className="text-3xl font-extrabold text-blue-600">{resolvedCount}</div>
+              <div className="text-3xl font-extrabold text-blue-600">
+                <AnimatedCounter value={resolvedCount} />
+              </div>
               <p className="text-[11px] text-[#64748B]">Demonstration return rate: 83%</p>
-            </div>
+            </motion.div>
           </div>
 
           {/* Quick Notice */}
@@ -252,42 +313,52 @@ export const AdminDashboardPage: React.FC = () => {
             </div>
 
             {/* Newly Generated Code Modal/Banner */}
-            {generatedCode && (
-              <div className="p-4 bg-blue-50 border border-blue-200 rounded-2xl space-y-2 animate-in fade-in zoom-in-95">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-[#2563EB] flex items-center gap-1.5">
-                    <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                    One-Time Administrator Invitation Code Generated:
-                  </span>
-                  <span className="text-[11px] text-[#64748B]">Single-use token</span>
-                </div>
-                <div className="flex items-center gap-3 bg-white p-3 rounded-xl border border-blue-200">
-                  <code className="text-base font-mono font-bold text-[#2563EB] tracking-wider select-all">
-                    {generatedCode}
-                  </code>
-                  <button
-                    type="button"
-                    onClick={() => handleCopyCode(generatedCode)}
-                    className="ml-auto px-3 py-1.5 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-[#0F172A] rounded-lg border border-[#E2E8F0] flex items-center gap-1.5 transition-all shadow-xs"
-                  >
-                    {copiedCode ? (
-                      <>
-                        <Check className="w-3.5 h-3.5 text-emerald-600" />
-                        <span className="text-emerald-700">Copied</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="w-3.5 h-3.5" />
-                        <span>Copy Code</span>
-                      </>
-                    )}
-                  </button>
-                </div>
-                <p className="text-[11px] text-[#64748B]">
-                  Provide this code to the authorized administrator. Only its SHA-256 cryptographic hash is stored in browser state to prevent plaintext exposure.
-                </p>
-              </div>
-            )}
+            <AnimatePresence>
+              {generatedCode && (
+                <motion.div
+                  initial={{ opacity: 0, y: -10, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -10, scale: 0.98 }}
+                  transition={springTransition}
+                  className="p-4 bg-blue-50 border border-blue-200 rounded-2xl space-y-2 shadow-xs"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold text-[#2563EB] flex items-center gap-1.5">
+                      <ShieldCheck className="w-4 h-4 text-emerald-600" />
+                      One-Time Administrator Invitation Code Generated:
+                    </span>
+                    <span className="text-[11px] text-[#64748B]">Single-use token</span>
+                  </div>
+                  <div className="flex items-center gap-3 bg-white p-3 rounded-xl border border-blue-200">
+                    <code className="text-base font-mono font-bold text-[#2563EB] tracking-wider select-all">
+                      {generatedCode}
+                    </code>
+                    <motion.button
+                      whileHover={{ scale: 1.03 }}
+                      whileTap={{ scale: 0.97 }}
+                      type="button"
+                      onClick={() => handleCopyCode(generatedCode)}
+                      className="ml-auto px-3 py-1.5 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-[#0F172A] rounded-lg border border-[#E2E8F0] flex items-center gap-1.5 transition-all shadow-xs cursor-pointer"
+                    >
+                      {copiedCode ? (
+                        <>
+                          <Check className="w-3.5 h-3.5 text-emerald-600" />
+                          <span className="text-emerald-700">Copied</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="w-3.5 h-3.5" />
+                          <span>Copy Code</span>
+                        </>
+                      )}
+                    </motion.button>
+                  </div>
+                  <p className="text-[11px] text-[#64748B]">
+                    Provide this code to the authorized administrator. Only its SHA-256 cryptographic hash is stored in browser state to prevent plaintext exposure.
+                  </p>
+                </motion.div>
+              )}
+            </AnimatePresence>
 
             {/* Issued Invitations Feed */}
             <div className="space-y-2">
@@ -462,9 +533,11 @@ export const AdminDashboardPage: React.FC = () => {
                     </span>
                   </div>
                   <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
-                    <div
-                      className="h-full bg-[#2563EB] rounded-full transition-all duration-300"
-                      style={{ width: `${pct}%` }}
+                    <motion.div
+                      className="h-full bg-[#2563EB] rounded-full"
+                      initial={{ width: 0 }}
+                      animate={{ width: `${pct}%` }}
+                      transition={{ duration: 0.6, ease: 'easeOut' }}
                     />
                   </div>
                 </div>

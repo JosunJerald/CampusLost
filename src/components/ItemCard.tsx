@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import {
   MapPin,
   Clock,
@@ -53,7 +54,10 @@ export const ItemCard: React.FC<ItemCardProps> = ({
   };
 
   return (
-    <div className="bg-white border border-[#E2E8F0] hover:border-[#2563EB]/50 rounded-2xl p-5 shadow-xs hover:shadow-md transition-all duration-200 flex flex-col justify-between group">
+    <motion.div
+      whileHover={{ y: -4, transition: { duration: 0.22, ease: 'easeOut' } }}
+      className="bg-white border border-[#E2E8F0] hover:border-[#2563EB]/40 rounded-2xl p-5 shadow-xs hover:shadow-md transition-shadow duration-200 flex flex-col justify-between group relative"
+    >
       <div className="space-y-3">
         {/* Top bar with badge and timestamp */}
         <div className="flex items-center justify-between gap-2">
@@ -76,7 +80,7 @@ export const ItemCard: React.FC<ItemCardProps> = ({
               />
             </div>
           ) : (
-            <div className="w-12 h-12 rounded-xl bg-blue-50 text-[#2563EB] border border-blue-100 flex items-center justify-center shrink-0 group-hover:bg-[#2563EB] group-hover:text-white transition-colors">
+            <div className="w-12 h-12 rounded-xl bg-blue-50 text-[#2563EB] border border-blue-100 flex items-center justify-center shrink-0 group-hover:bg-[#2563EB] group-hover:text-white transition-colors duration-200">
               {getCategoryIcon(item.category)}
             </div>
           )}
@@ -124,30 +128,33 @@ export const ItemCard: React.FC<ItemCardProps> = ({
 
         <div className="flex items-center gap-2">
           {item.type === 'found' ? (
-            <button
+            <motion.button
+              whileTap={{ scale: 0.97 }}
               onClick={() => (onClaim ? onClaim(item) : onViewDetails && onViewDetails(item))}
-              className="px-3.5 py-1.5 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold rounded-xl shadow-xs transition-all active:scale-[0.98]"
+              className="px-3.5 py-1.5 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold rounded-xl shadow-xs transition-colors"
             >
               Claim Item
-            </button>
+            </motion.button>
           ) : (
-            <button
+            <motion.button
+              whileTap={{ scale: 0.97 }}
               onClick={() => (onFoundAction ? onFoundAction(item) : onViewDetails && onViewDetails(item))}
-              className="px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-[#1E40AF] border border-blue-200 text-xs font-semibold rounded-xl transition-all"
+              className="px-3.5 py-1.5 bg-blue-50 hover:bg-blue-100 text-[#1E40AF] border border-blue-200 text-xs font-semibold rounded-xl transition-colors"
             >
               I Found This
-            </button>
+            </motion.button>
           )}
 
-          <button
+          <motion.button
+            whileTap={{ scale: 0.97 }}
             onClick={() => onViewDetails && onViewDetails(item)}
-            className="px-2.5 py-1.5 border border-[#E2E8F0] hover:bg-slate-50 text-[#0F172A] text-xs font-medium rounded-xl transition-all"
+            className="px-2.5 py-1.5 border border-[#E2E8F0] hover:bg-slate-50 text-[#0F172A] text-xs font-medium rounded-xl transition-colors bg-white shadow-xs"
             title="View details"
           >
             Details
-          </button>
+          </motion.button>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 };
