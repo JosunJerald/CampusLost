@@ -88,8 +88,8 @@ export const Navbar: React.FC = () => {
           },
         ]
       : []),
-    // Only visible on the home / main landing page for non-logged-in visitors
-    ...(isHomePage && !currentUser
+    // Public Portal tab for unauthenticated visitors
+    ...(!currentUser
       ? [
           {
             to: '/',
