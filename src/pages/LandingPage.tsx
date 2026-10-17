@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { motion, AnimatePresence, Transition } from 'framer-motion';
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { motion, Transition } from 'framer-motion';
 import {
   Search,
   PlusCircle,
@@ -10,29 +10,17 @@ import {
   Lock,
   Sparkles,
   FileCheck2,
-  MapPin,
-  Clock,
-  ExternalLink,
-  ChevronRight,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import { staggerContainer, itemFadeUp, gentleSpring } from '../utils/motion';
-import { ItemDetailModal } from '../components/ItemDetailModal';
-import { ItemReport } from '../types';
+import { staggerContainer, itemFadeUp } from '../utils/motion';
 
 export const LandingPage: React.FC = () => {
-  const { items, currentUser } = useApp();
-  const navigate = useNavigate();
-  const [selectedItemForModal, setSelectedItemForModal] = useState<ItemReport | null>(null);
+  const { items } = useApp();
 
   // Real verified live figures from actual state
   const totalItemsCount = items.length;
   const inCustodyCount = items.filter((i) => i.type === 'found').length;
   const returnedCount = items.filter((i) => i.status === 'returned').length;
-
-  // Selected sample items for interactive custody preview pop-up
-  const calcItem = items.find((i) => i.id === 'FND-8841') || items.find((i) => i.type === 'found') || items[0];
-  const idItem = items.find((i) => i.id === 'LST-4412') || items[1] || items[0];
 
   const popSpring: Transition = {
     type: 'spring',
@@ -41,251 +29,110 @@ export const LandingPage: React.FC = () => {
   };
 
   return (
-    <div className="space-y-14 sm:space-y-16 pb-16">
-      {/* 1. NATURAL EDITORIAL-STYLE HERO */}
-      <section className="pt-2 sm:pt-6 pb-2">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          {/* Left Column — Editorial Content */}
+    <div className="space-y-12 sm:space-y-14 pb-16">
+      {/* 1. NATURAL EDITORIAL-STYLE HERO (SINGLE-COLUMN LAYOUT) */}
+      <section className="pt-2 sm:pt-4 pb-2">
+        <motion.div
+          variants={staggerContainer}
+          initial="hidden"
+          animate="visible"
+          className="max-w-3xl space-y-6"
+        >
+          {/* Small Institutional Eyebrow */}
           <motion.div
-            variants={staggerContainer}
-            initial="hidden"
-            animate="visible"
-            className="lg:col-span-7 space-y-6"
+            variants={itemFadeUp}
+            className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#2563EB]"
           >
-            {/* Small Institutional Eyebrow */}
+            <span className="w-1.5 h-1.5 rounded-full bg-[#2563EB]" />
+            Easwari Engineering College · Campus Lost &amp; Found
+          </motion.div>
+
+          {/* Natural Typographic Headline */}
+          <motion.h1
+            variants={itemFadeUp}
+            className="text-3xl sm:text-4xl lg:text-[44px] font-extrabold text-[#0F172A] tracking-tight leading-[1.18]"
+          >
+            Lost something on campus?{' '}
+            <span className="text-[#2563EB]">Let's bring it back.</span>
+          </motion.h1>
+
+          {/* Description */}
+          <motion.p
+            variants={itemFadeUp}
+            className="text-base sm:text-lg text-[#475569] leading-relaxed max-w-2xl"
+          >
+            Report missing belongings, discover found items, and reconnect with your belongings through one trusted campus platform.
+          </motion.p>
+
+          {/* Three Differentiated Action Buttons with Spring Pop-ups */}
+          <motion.div
+            variants={itemFadeUp}
+            className="pt-1 flex flex-wrap items-center gap-3"
+          >
             <motion.div
-              variants={itemFadeUp}
-              className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#2563EB]"
+              whileHover={{ scale: 1.04, y: -2 }}
+              whileTap={{ scale: 0.96 }}
+              transition={popSpring}
             >
-              <span className="w-1.5 h-1.5 rounded-full bg-[#2563EB]" />
-              Easwari Engineering College · Campus Lost &amp; Found
+              <Link
+                to="/report?mode=lost"
+                className="px-5 py-2.5 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-semibold rounded-xl shadow-xs hover:shadow-md transition-colors flex items-center gap-2"
+              >
+                <PlusCircle className="w-4 h-4" />
+                <span>Report Lost Item</span>
+              </Link>
             </motion.div>
 
-            {/* Natural Typographic Headline */}
-            <motion.h1
-              variants={itemFadeUp}
-              className="text-3xl sm:text-4xl lg:text-[44px] font-extrabold text-[#0F172A] tracking-tight leading-[1.18]"
-            >
-              Lost something on campus?{' '}
-              <span className="text-[#2563EB]">Let's bring it back.</span>
-            </motion.h1>
-
-            {/* Description */}
-            <motion.p
-              variants={itemFadeUp}
-              className="text-base sm:text-lg text-[#475569] leading-relaxed max-w-xl"
-            >
-              Report missing belongings, discover found items, and reconnect with your belongings through one trusted campus platform.
-            </motion.p>
-
-            {/* Three Differentiated Action Buttons with Spring Pop-ups */}
             <motion.div
-              variants={itemFadeUp}
-              className="pt-1 flex flex-wrap items-center gap-3"
+              whileHover={{ scale: 1.04, y: -2 }}
+              whileTap={{ scale: 0.96 }}
+              transition={popSpring}
             >
-              <motion.div
-                whileHover={{ scale: 1.04, y: -2 }}
-                whileTap={{ scale: 0.96 }}
-                transition={popSpring}
+              <Link
+                to="/report?mode=found"
+                className="px-5 py-2.5 bg-white hover:bg-slate-50 text-[#0F172A] border border-[#CBD5E1] hover:border-slate-400 text-sm font-semibold rounded-xl transition-colors shadow-xs flex items-center gap-2"
               >
-                <Link
-                  to="/report?mode=lost"
-                  className="px-5 py-2.5 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-semibold rounded-xl shadow-xs hover:shadow-md transition-colors flex items-center gap-2"
-                >
-                  <PlusCircle className="w-4 h-4" />
-                  <span>Report Lost Item</span>
-                </Link>
-              </motion.div>
-
-              <motion.div
-                whileHover={{ scale: 1.04, y: -2 }}
-                whileTap={{ scale: 0.96 }}
-                transition={popSpring}
-              >
-                <Link
-                  to="/report?mode=found"
-                  className="px-5 py-2.5 bg-white hover:bg-slate-50 text-[#0F172A] border border-[#CBD5E1] hover:border-slate-400 text-sm font-semibold rounded-xl transition-colors shadow-xs flex items-center gap-2"
-                >
-                  <Package className="w-4 h-4 text-[#2563EB]" />
-                  <span>Report Found Item</span>
-                </Link>
-              </motion.div>
-
-              <motion.div
-                whileHover={{ scale: 1.04, y: -1 }}
-                whileTap={{ scale: 0.96 }}
-                transition={popSpring}
-              >
-                <Link
-                  to="/search"
-                  className="px-4 py-2.5 text-[#2563EB] hover:text-[#1D4ED8] hover:bg-blue-50/70 text-sm font-semibold rounded-xl transition-colors flex items-center gap-1.5"
-                >
-                  <Search className="w-4 h-4" />
-                  <span>Find My Item</span>
-                </Link>
-              </motion.div>
+                <Package className="w-4 h-4 text-[#2563EB]" />
+                <span>Report Found Item</span>
+              </Link>
             </motion.div>
 
-            {/* Compact Real Application Metrics */}
             <motion.div
-              variants={itemFadeUp}
-              className="pt-6 border-t border-[#E2E8F0] flex flex-wrap items-center gap-6 sm:gap-8 text-xs text-[#64748B]"
+              whileHover={{ scale: 1.04, y: -1 }}
+              whileTap={{ scale: 0.96 }}
+              transition={popSpring}
             >
-              <div className="flex items-center gap-2">
-                <span className="text-base sm:text-lg font-bold text-[#0F172A]">{totalItemsCount}</span>
-                <span>Active campus records</span>
-              </div>
-              <div className="hidden sm:block w-px h-4 bg-[#E2E8F0]" />
-              <div className="flex items-center gap-2">
-                <span className="text-base sm:text-lg font-bold text-[#0F172A]">{inCustodyCount}</span>
-                <span>Items in custody</span>
-              </div>
-              <div className="hidden sm:block w-px h-4 bg-[#E2E8F0]" />
-              <div className="flex items-center gap-2">
-                <span className="text-base sm:text-lg font-bold text-[#15803D]">{returnedCount}</span>
-                <span>Verified returns</span>
-              </div>
+              <Link
+                to="/search"
+                className="px-4 py-2.5 text-[#2563EB] hover:text-[#1D4ED8] hover:bg-blue-50/70 text-sm font-semibold rounded-xl transition-colors flex items-center gap-1.5"
+              >
+                <Search className="w-4 h-4" />
+                <span>Find My Item</span>
+              </Link>
             </motion.div>
           </motion.div>
 
-          {/* Right Column — Supporting Believable Visual Composition with Interactive Pop-ups */}
+          {/* Compact Real Application Metrics */}
           <motion.div
-            initial={{ opacity: 0, y: 16, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ type: 'spring', stiffness: 320, damping: 24, delay: 0.15 }}
-            className="lg:col-span-5"
+            variants={itemFadeUp}
+            className="pt-6 border-t border-[#E2E8F0] flex flex-wrap items-center gap-6 sm:gap-8 text-xs text-[#64748B]"
           >
-            <div className="relative p-5 sm:p-6 bg-slate-200/50 border border-[#E2E8F0] rounded-3xl space-y-3.5 shadow-xs">
-              {/* Live Activity Pop-up Pill */}
-              <motion.button
-                type="button"
-                onClick={() => setSelectedItemForModal(calcItem)}
-                initial={{ opacity: 0, scale: 0.88, y: -8 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                whileHover={{ scale: 1.025 }}
-                whileTap={{ scale: 0.98 }}
-                transition={{ type: 'spring', stiffness: 420, damping: 20, delay: 0.25 }}
-                className="w-full text-left flex items-center justify-between px-3.5 py-2 rounded-2xl bg-white border border-blue-200/90 shadow-xs hover:border-[#2563EB] hover:shadow-sm transition-all cursor-pointer group"
-                title="Click to view live custody record"
-              >
-                <div className="flex items-center gap-2">
-                  <span className="relative flex h-2 w-2">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#2563EB] opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-[#2563EB]"></span>
-                  </span>
-                  <span className="text-xs font-semibold text-[#0F172A]">Live Campus Custody Feed</span>
-                </div>
-                <span className="text-[11px] font-bold text-[#2563EB] group-hover:underline flex items-center gap-0.5">
-                  Inspect Record <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-                </span>
-              </motion.button>
-
-              {/* Supporting Item Card 1: Calculator in Safe Custody (Interactive Spring Pop-up) */}
-              <motion.div
-                whileHover={{ scale: 1.025, y: -4, boxShadow: '0 10px 24px -4px rgba(15, 23, 42, 0.08)' }}
-                whileTap={{ scale: 0.98 }}
-                transition={popSpring}
-                onClick={() => setSelectedItemForModal(calcItem)}
-                className="bg-white border border-[#E2E8F0] hover:border-[#2563EB]/40 rounded-2xl p-4 sm:p-4.5 shadow-xs transition-all cursor-pointer group"
-                title="Click to view item details and custody proof"
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <motion.div
-                      whileHover={{ scale: 1.15, rotate: [0, -5, 5, 0] }}
-                      transition={{ type: 'spring', stiffness: 400, damping: 15 }}
-                      className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-[#2563EB] shrink-0 font-bold text-xs group-hover:bg-[#2563EB] group-hover:text-white transition-colors"
-                    >
-                      CASIO
-                    </motion.div>
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-                          In Safe Custody
-                        </span>
-                        <span className="text-[11px] text-[#64748B]">Mech Block</span>
-                      </div>
-                      <h4 className="text-sm font-bold text-[#0F172A] mt-0.5 group-hover:text-[#2563EB] transition-colors flex items-center gap-1.5">
-                        Casio fx-991CW Scientific Calculator
-                        <ExternalLink className="w-3 h-3 opacity-0 group-hover:opacity-100 text-[#2563EB] transition-opacity" />
-                      </h4>
-                    </div>
-                  </div>
-                  <span className="text-[10px] text-[#64748B] font-mono px-2 py-0.5 rounded-md bg-slate-50 border border-slate-200 shrink-0">
-                    Room 104
-                  </span>
-                </div>
-                <div className="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs text-[#64748B]">
-                  <span className="flex items-center gap-1.5">
-                    <MapPin className="w-3.5 h-3.5 text-[#2563EB]" /> Audi 2 Lecture Hall
-                  </span>
-                  <span className="text-[#2563EB] font-medium text-[11px] flex items-center gap-1">
-                    Locker #14B · Click to preview
-                  </span>
-                </div>
-              </motion.div>
-
-              {/* Supporting Item Card 2: Student ID Card Match (Interactive Spring Pop-up) */}
-              <motion.div
-                whileHover={{ scale: 1.025, y: -4, boxShadow: '0 10px 24px -4px rgba(15, 23, 42, 0.08)' }}
-                whileTap={{ scale: 0.98 }}
-                transition={popSpring}
-                onClick={() => setSelectedItemForModal(idItem)}
-                className="bg-white border border-[#E2E8F0] hover:border-[#2563EB]/40 rounded-2xl p-4 sm:p-4.5 shadow-xs transition-all ml-0 sm:ml-5 cursor-pointer group"
-                title="Click to view match correlation details"
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <motion.div
-                      whileHover={{ scale: 1.15, rotate: [0, -5, 5, 0] }}
-                      transition={{ type: 'spring', stiffness: 400, damping: 15 }}
-                      className="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-[#4338CA] shrink-0 font-bold text-xs group-hover:bg-[#4338CA] group-hover:text-white transition-colors"
-                    >
-                      RFID
-                    </motion.div>
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-blue-50 text-[#2563EB] border border-blue-200">
-                          Match Suggested
-                        </span>
-                        <span className="text-[11px] text-[#64748B]">Central Library</span>
-                      </div>
-                      <h4 className="text-sm font-bold text-[#0F172A] mt-0.5 group-hover:text-[#2563EB] transition-colors flex items-center gap-1.5">
-                        Student ID Card &amp; Blue Lanyard
-                        <ExternalLink className="w-3 h-3 opacity-0 group-hover:opacity-100 text-[#2563EB] transition-opacity" />
-                      </h4>
-                    </div>
-                  </div>
-                  {/* Elastic Pop-in Badge */}
-                  <motion.span
-                    initial={{ scale: 0.8 }}
-                    animate={{ scale: [0.9, 1.12, 1] }}
-                    transition={{ type: 'spring', stiffness: 450, damping: 16, delay: 0.4 }}
-                    className="text-[11px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 shrink-0"
-                  >
-                    96% match
-                  </motion.span>
-                </div>
-                <div className="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs text-[#64748B]">
-                  <span className="flex items-center gap-1.5">
-                    <Clock className="w-3.5 h-3.5 text-[#64748B]" /> Verified by Staff
-                  </span>
-                  <span className="text-slate-500 text-[11px]">
-                    Proof Protected · Click to preview
-                  </span>
-                </div>
-              </motion.div>
-
-              {/* Protocol Callout */}
-              <div className="flex items-center gap-2.5 px-3.5 py-2.5 bg-white border border-[#E2E8F0] rounded-xl text-xs text-[#475569] shadow-xs">
-                <ShieldCheck className="w-4 h-4 text-[#2563EB] shrink-0" />
-                <span>
-                  Items verified and held at <strong>Admin Block Room 104</strong> with ID authentication.
-                </span>
-              </div>
+            <div className="flex items-center gap-2">
+              <span className="text-base sm:text-lg font-bold text-[#0F172A]">{totalItemsCount}</span>
+              <span>Active campus records</span>
+            </div>
+            <div className="hidden sm:block w-px h-4 bg-[#E2E8F0]" />
+            <div className="flex items-center gap-2">
+              <span className="text-base sm:text-lg font-bold text-[#0F172A]">{inCustodyCount}</span>
+              <span>Items in custody</span>
+            </div>
+            <div className="hidden sm:block w-px h-4 bg-[#E2E8F0]" />
+            <div className="flex items-center gap-2">
+              <span className="text-base sm:text-lg font-bold text-[#15803D]">{returnedCount}</span>
+              <span>Verified returns</span>
             </div>
           </motion.div>
-        </div>
+        </motion.div>
       </section>
 
       {/* 2. HOW CAMPUSLOST WORKS (SPRING POP-UP STEPS) */}
@@ -517,21 +364,6 @@ export const LandingPage: React.FC = () => {
           </motion.div>
         </motion.div>
       </section>
-
-      {/* Interactive Custody Preview Pop-up Modal */}
-      <ItemDetailModal
-        item={selectedItemForModal}
-        isOpen={!!selectedItemForModal}
-        onClose={() => setSelectedItemForModal(null)}
-        onInitiateClaim={(item) => {
-          setSelectedItemForModal(null);
-          if (!currentUser) {
-            navigate(`/login?redirect=${encodeURIComponent('/search')}`);
-          } else {
-            navigate('/search');
-          }
-        }}
-      />
     </div>
   );
 };
